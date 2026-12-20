@@ -1,3 +1,104 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Global Theme */
+
+:root {
+  color-scheme: dark;
+  --background: #050507;
+  --foreground: #f4f4f5;
+  --gold: #f5b942;
+  --purple: #7657ff;
+  --cyan: #00d6c9;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Text Selection */
+
+::selection {
+  background: rgba(245, 185, 66, 0.35);
+  color: white;
+}
+
+/* Premium Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #f5b942,
+    #7657ff
+  );
+  border-radius: 20px;
+}
+
+/* Smooth Image Effects */
+
+img {
+  max-width: 100%;
+}
+
+/* Premium Reusable Effects */
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-amber-200 via-amber-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .premium-glow {
+    box-shadow: 0 0 40px rgba(245, 185, 66, 0.12);
+  }
+}
+
+/* Accessibility */
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #f5b942;
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
