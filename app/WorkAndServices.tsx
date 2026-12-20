@@ -4,7 +4,8 @@ const projects = [
     number: "01",
     title: "Website Development",
     category: "WEB DESIGN & DEVELOPMENT",
-    description: "Modern, responsive and high-performance websites designed to turn visitors into customers.",
+    description:
+      "Modern, responsive and high-performance websites designed to turn visitors into customers.",
     icon: "🌐",
     gradient: "from-blue-600/30 via-cyan-500/10 to-transparent",
     glow: "group-hover:shadow-cyan-500/20",
@@ -13,7 +14,8 @@ const projects = [
     number: "02",
     title: "AI & Business Automation",
     category: "ARTIFICIAL INTELLIGENCE",
-    description: "Smart AI assistants, automated workflows and intelligent business solutions.",
+    description:
+      "Smart AI assistants, automated workflows and intelligent business solutions.",
     icon: "🤖",
     gradient: "from-violet-600/35 via-purple-500/10 to-transparent",
     glow: "group-hover:shadow-purple-500/20",
@@ -22,7 +24,8 @@ const projects = [
     number: "03",
     title: "E-Commerce Solutions",
     category: "ONLINE STORES",
-    description: "Professional online stores, product experiences and e-commerce systems.",
+    description:
+      "Professional online stores, product experiences and e-commerce systems.",
     icon: "🛍️",
     gradient: "from-cyan-500/25 via-blue-500/10 to-transparent",
     glow: "group-hover:shadow-blue-500/20",
@@ -31,7 +34,8 @@ const projects = [
     number: "04",
     title: "Branding & Graphic Design",
     category: "CREATIVE DESIGN",
-    description: "Memorable brand identities, logos and marketing creatives for growing businesses.",
+    description:
+      "Memorable brand identities, logos and marketing creatives for growing businesses.",
     icon: "🎨",
     gradient: "from-fuchsia-600/30 via-purple-500/10 to-transparent",
     glow: "group-hover:shadow-fuchsia-500/20",
@@ -39,15 +43,69 @@ const projects = [
 ];
 
 const services = [
-  ["01", "Custom Web Development", "Business websites, landing pages and modern web applications.", "🌐"],
-  ["02", "AI Automation", "AI-powered workflows, chatbots and productivity solutions.", "⚡"],
-  ["03", "Digital Marketing", "SEO, content strategy and performance-focused campaigns.", "📈"],
-  ["04", "UI/UX Design", "Beautiful interfaces and user-friendly digital experiences.", "✨"],
-  ["05", "E-Commerce Development", "Online stores and e-commerce experiences for brands.", "🛒"],
-  ["06", "Brand Identity Design", "Logos, visual identities and complete brand systems.", "🎯"],
-  ["07", "Software Solutions", "Custom dashboards, web applications and business tools.", "💻"],
-  ["08", "Content Creation", "Professional social media creatives and digital content.", "🎬"],
-  ["09", "Digital Consulting", "Digital strategy and technology guidance for businesses.", "💡"],
+  {
+    num: "01",
+    title: "Custom Web Development",
+    desc: "Business websites, landing pages and modern web applications.",
+    icon: "🌐",
+    image: "/custom-web-development.png",
+  },
+  {
+    num: "02",
+    title: "AI Automation",
+    desc: "AI-powered workflows, chatbots and productivity solutions.",
+    icon: "⚡",
+    image: "/ai-automation-service.png",
+  },
+  {
+    num: "03",
+    title: "Digital Marketing",
+    desc: "SEO, content strategy and performance-focused campaigns.",
+    icon: "📈",
+    image: "/digital-marketing.png",
+  },
+  {
+    num: "04",
+    title: "UI/UX Design",
+    desc: "Beautiful interfaces and user-friendly digital experiences.",
+    icon: "✨",
+    image: "/ui-ux-design.png",
+  },
+  {
+    num: "05",
+    title: "E-Commerce Development",
+    desc: "Online stores and e-commerce experiences for brands.",
+    icon: "🛒",
+    image: "/ecommerce.png",
+  },
+  {
+    num: "06",
+    title: "Brand Identity Design",
+    desc: "Logos, visual identities and complete brand systems.",
+    icon: "🎯",
+    image: "/branding.png",
+  },
+  {
+    num: "07",
+    title: "Software Solutions",
+    desc: "Custom dashboards, web applications and business tools.",
+    icon: "💻",
+    image: "/software-solutions.png",
+  },
+  {
+    num: "08",
+    title: "Content Creation",
+    desc: "Professional social media creatives and digital content.",
+    icon: "🎬",
+    image: "/content-creation.png",
+  },
+  {
+    num: "09",
+    title: "Digital Consulting",
+    desc: "Digital strategy and technology guidance for businesses.",
+    icon: "💡",
+    image: "/work-showcase.png",
+  },
 ];
 
 export function WorkAndServices() {
@@ -76,12 +134,12 @@ export function WorkAndServices() {
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
-              Technology, creativity and innovation combined to
-              help businesses build a stronger digital presence.
+              Technology, creativity and innovation combined to help
+              businesses build a stronger digital presence.
             </p>
           </div>
 
-          {/* NEW WORK SHOWCASE IMAGE */}
+          {/* WORK SHOWCASE IMAGE */}
           <div className="relative mb-10 overflow-hidden rounded-3xl border border-purple-400/30 shadow-2xl shadow-purple-900/20">
             <img
               src="/work-showcase.png"
@@ -165,35 +223,47 @@ export function WorkAndServices() {
             explore solutions designed to move your business forward.
           </p>
 
-          {/* SERVICE CARDS */}
+          {/* SERVICE CARDS WITH IMAGES */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            {services.map(([num, title, desc, icon]) => (
+            {services.map((service) => (
               <a
-                key={num}
+                key={service.num}
                 href="#contact"
-                className="group relative overflow-hidden p-7 rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#1A1B3B] to-[#10172D] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#1A1B3B] to-[#10172D] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
               >
-                <div className="absolute -right-12 -top-12 w-36 h-36 bg-purple-500/10 rounded-full blur-[55px] group-hover:bg-cyan-400/20 transition duration-500" />
+                {/* SERVICE IMAGE */}
+                <div className="relative h-52 sm:h-56 overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
 
-                <div className="relative flex justify-between items-center">
-                  <span className="text-xs font-mono text-cyan-300">
-                    / {num}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#10172D] via-[#10172D]/10 to-transparent" />
+
+                  <span className="absolute top-4 left-4 text-xs font-mono text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
+                    / {service.num}
                   </span>
-                  <span className="text-3xl group-hover:scale-125 group-hover:rotate-6 transition duration-300">
-                    {icon}
+
+                  <span className="absolute bottom-4 right-4 text-3xl drop-shadow-lg">
+                    {service.icon}
                   </span>
                 </div>
 
-                <h3 className="relative text-xl font-semibold text-white mt-8 group-hover:text-cyan-300 transition">
-                  {title}
-                </h3>
+                {/* SERVICE DETAILS */}
+                <div className="relative p-7 pt-2">
+                  <h3 className="text-xl font-semibold text-white group-hover:text-cyan-300 transition">
+                    {service.title}
+                  </h3>
 
-                <p className="relative text-sm text-slate-300 mt-3 leading-relaxed">
-                  {desc}
-                </p>
+                  <p className="text-sm text-slate-300 mt-3 leading-relaxed">
+                    {service.desc}
+                  </p>
 
-                <div className="relative mt-7 text-xs text-cyan-300 group-hover:text-purple-300 transition">
-                  Explore Service ↗
+                  <div className="mt-7 text-xs text-cyan-300 group-hover:text-purple-300 transition">
+                    Explore Service ↗
+                  </div>
                 </div>
               </a>
             ))}
@@ -205,9 +275,11 @@ export function WorkAndServices() {
               <p className="text-cyan-300 text-xs tracking-widest uppercase">
                 Have a Project in Mind?
               </p>
+
               <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
                 Let's Build Something Great.
               </h3>
+
               <p className="text-slate-300 text-sm mt-2">
                 Tell us your vision. We'll help bring it to life.
               </p>
