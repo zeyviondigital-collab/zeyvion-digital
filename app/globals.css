@@ -3,15 +3,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Theme */
+/* ZEYVION DIGITAL — FUTURISTIC THEME */
 
 :root {
   color-scheme: dark;
-  --background: #050507;
-  --foreground: #f4f4f5;
-  --gold: #f5b942;
-  --purple: #7657ff;
-  --cyan: #00d6c9;
+  --background: #080B18;
+  --foreground: #F1F5FF;
+  --purple: #9333EA;
+  --blue: #3B82F6;
+  --cyan: #22D3EE;
+  --gold: #F5B942;
 }
 
 html {
@@ -20,7 +21,10 @@ html {
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(91, 33, 182, 0.12), transparent 35%),
+    radial-gradient(ellipse at 85% 35%, rgba(8, 145, 178, 0.09), transparent 35%),
+    #080B18;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
@@ -30,7 +34,7 @@ body {
 /* Text Selection */
 
 ::selection {
-  background: rgba(245, 185, 66, 0.35);
+  background: rgba(34, 211, 238, 0.35);
   color: white;
 }
 
@@ -41,41 +45,50 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #080B18;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
-    #f5b942,
-    #7657ff
+    #9333EA,
+    #3B82F6,
+    #22D3EE
   );
   border-radius: 20px;
 }
 
-/* Smooth Image Effects */
+/* Images */
 
 img {
   max-width: 100%;
 }
 
-/* Premium Reusable Effects */
+/* Reusable Effects */
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-amber-200 via-amber-400 to-purple-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent;
   }
 
   .glass-effect {
-    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    @apply border border-purple-400/20 bg-white/[0.04] backdrop-blur-xl;
   }
 
   .premium-glow {
-    box-shadow: 0 0 40px rgba(245, 185, 66, 0.12);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+
+  .cyan-glow {
+    box-shadow: 0 0 35px rgba(34, 211, 238, 0.18);
+  }
+
+  .purple-glow {
+    box-shadow: 0 0 40px rgba(147, 51, 234, 0.2);
   }
 }
 
-/* Accessibility */
+/* Interactive Elements */
 
 a,
 button {
@@ -87,11 +100,11 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #f5b942;
+  outline: 2px solid #22D3EE;
   outline-offset: 4px;
 }
 
-/* Reduced Motion */
+/* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   *,
