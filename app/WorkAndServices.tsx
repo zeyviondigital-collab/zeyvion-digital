@@ -6,6 +6,7 @@ const projects = [
     category: "WEB DESIGN & DEVELOPMENT",
     description: "Modern, responsive and high-performance websites designed to turn visitors into customers.",
     icon: "🌐",
+    image: "/website-project.png",
     gradient: "from-blue-600/30 via-cyan-500/10 to-transparent",
     glow: "group-hover:shadow-cyan-500/20",
   },
@@ -15,6 +16,7 @@ const projects = [
     category: "ARTIFICIAL INTELLIGENCE",
     description: "Smart AI assistants, automated workflows and intelligent business solutions.",
     icon: "🤖",
+    image: "/ai-automation.png",
     gradient: "from-violet-600/35 via-purple-500/10 to-transparent",
     glow: "group-hover:shadow-purple-500/20",
   },
@@ -24,6 +26,7 @@ const projects = [
     category: "ONLINE STORES",
     description: "Professional online stores, product experiences and e-commerce systems.",
     icon: "🛍️",
+    image: "/ecommerce.png",
     gradient: "from-cyan-500/25 via-blue-500/10 to-transparent",
     glow: "group-hover:shadow-blue-500/20",
   },
@@ -33,6 +36,7 @@ const projects = [
     category: "CREATIVE DESIGN",
     description: "Memorable brand identities, logos and marketing creatives for growing businesses.",
     icon: "🎨",
+    image: "/branding.png",
     gradient: "from-fuchsia-600/30 via-purple-500/10 to-transparent",
     glow: "group-hover:shadow-fuchsia-500/20",
   },
@@ -145,43 +149,55 @@ export function WorkAndServices() {
             {projects.map((project) => (
               <div
                 key={project.number}
-                className={`group relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br ${project.gradient} bg-[#10152B] p-7 sm:p-10 hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
+                className={`group relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br ${project.gradient} bg-[#10152B] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
-                <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-cyan-400/10 blur-[70px] group-hover:bg-purple-400/20 transition duration-500" />
+                <div className="relative h-56 sm:h-64 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
 
-                <div className="relative flex items-center justify-between">
-                  <span className="text-xs tracking-[0.25em] text-cyan-300">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#10152B] via-[#10152B]/10 to-transparent" />
+
+                  <span className="absolute top-4 left-4 text-xs tracking-[0.2em] text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
                     PROJECT TYPE / {project.number}
                   </span>
-                  <span className="text-4xl group-hover:scale-125 group-hover:rotate-6 transition duration-500">
+
+                  <span className="absolute bottom-4 right-5 text-4xl drop-shadow-lg">
                     {project.icon}
                   </span>
                 </div>
 
-                <div className="relative mt-12">
-                  <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
-                    {project.category}
-                  </p>
+                <div className="relative p-7 sm:p-10 pt-5">
+                  <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-cyan-400/10 blur-[70px] group-hover:bg-purple-400/20 transition duration-500" />
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-cyan-300 transition">
-                    {project.title}
-                  </h3>
+                  <div className="relative">
+                    <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
+                      {project.category}
+                    </p>
 
-                  <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
-                    {project.description}
-                  </p>
-                </div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-cyan-300 transition">
+                      {project.title}
+                    </h3>
 
-                <div className="relative mt-8 pt-5 border-t border-white/10 flex justify-between items-center">
-                  <span className="text-xs text-slate-400">
-                    ZEYVION DIGITAL
-                  </span>
-                  <a
-                    href="#contact"
-                    className="text-sm text-cyan-300 hover:text-white transition"
-                  >
-                    Start a Project →
-                  </a>
+                    <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="relative mt-8 pt-5 border-t border-white/10 flex justify-between items-center">
+                    <span className="text-xs text-slate-400">
+                      ZEYVION DIGITAL
+                    </span>
+                    <a
+                      href="#contact"
+                      className="text-sm text-cyan-300 hover:text-white transition"
+                    >
+                      Start a Project →
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
