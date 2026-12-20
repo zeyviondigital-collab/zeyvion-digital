@@ -6,7 +6,8 @@ const projects = [
     category: "WEB DESIGN & DEVELOPMENT",
     description: "Modern, responsive and high-performance websites designed to turn visitors into customers.",
     icon: "🌐",
-    gradient: "from-blue-500/20 to-cyan-500/5",
+    gradient: "from-blue-600/30 via-cyan-500/10 to-transparent",
+    glow: "group-hover:shadow-cyan-500/20",
   },
   {
     number: "02",
@@ -14,7 +15,8 @@ const projects = [
     category: "ARTIFICIAL INTELLIGENCE",
     description: "Smart AI assistants, automated workflows and intelligent business solutions.",
     icon: "🤖",
-    gradient: "from-violet-500/20 to-purple-500/5",
+    gradient: "from-violet-600/35 via-purple-500/10 to-transparent",
+    glow: "group-hover:shadow-purple-500/20",
   },
   {
     number: "03",
@@ -22,7 +24,8 @@ const projects = [
     category: "ONLINE STORES",
     description: "Professional online stores, product experiences and e-commerce systems.",
     icon: "🛍️",
-    gradient: "from-amber-500/20 to-orange-500/5",
+    gradient: "from-cyan-500/25 via-blue-500/10 to-transparent",
+    glow: "group-hover:shadow-blue-500/20",
   },
   {
     number: "04",
@@ -30,7 +33,8 @@ const projects = [
     category: "CREATIVE DESIGN",
     description: "Memorable brand identities, logos and marketing creatives for growing businesses.",
     icon: "🎨",
-    gradient: "from-pink-500/20 to-rose-500/5",
+    gradient: "from-fuchsia-600/30 via-purple-500/10 to-transparent",
+    glow: "group-hover:shadow-fuchsia-500/20",
   },
 ];
 
@@ -52,12 +56,13 @@ export function WorkAndServices() {
       {/* PROJECT SHOWCASE */}
       <section
         id="work"
-        className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 overflow-hidden"
       >
-        <div className="absolute top-20 right-0 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 right-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/15 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="relative">
-          <p className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">
+          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 mb-3">
             What We Create
           </p>
 
@@ -65,10 +70,12 @@ export function WorkAndServices() {
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
               Digital Solutions.
               <br />
-              <span className="text-zinc-500">Real Possibilities.</span>
+              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Real Possibilities.
+              </span>
             </h2>
 
-            <p className="text-zinc-400 text-sm sm:text-base max-w-md leading-relaxed">
+            <p className="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
               Technology, creativity and innovation combined to
               help businesses build a stronger digital presence.
             </p>
@@ -78,36 +85,40 @@ export function WorkAndServices() {
             {projects.map((project) => (
               <div
                 key={project.number}
-                className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.gradient} bg-zinc-900/70 p-7 sm:p-10 hover:border-amber-400/40 hover:-translate-y-1 transition-all duration-500`}
+                className={`group relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br ${project.gradient} bg-[#10152B] p-7 sm:p-10 hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[0.25em] text-amber-400">
+                <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-cyan-400/10 blur-[70px] group-hover:bg-purple-400/20 transition duration-500" />
+
+                <div className="relative flex items-center justify-between">
+                  <span className="text-xs tracking-[0.25em] text-cyan-300">
                     PROJECT TYPE / {project.number}
                   </span>
-                  <span className="text-3xl">{project.icon}</span>
+                  <span className="text-4xl group-hover:scale-125 group-hover:rotate-6 transition duration-500">
+                    {project.icon}
+                  </span>
                 </div>
 
-                <div className="mt-12">
-                  <p className="text-[10px] sm:text-xs tracking-[0.25em] text-zinc-500">
+                <div className="relative mt-12">
+                  <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
                     {project.category}
                   </p>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-amber-300 transition">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-cyan-300 transition">
                     {project.title}
                   </h3>
 
-                  <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+                  <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-white/10 flex justify-between items-center">
-                  <span className="text-xs text-zinc-500">
+                <div className="relative mt-8 pt-5 border-t border-white/10 flex justify-between items-center">
+                  <span className="text-xs text-slate-400">
                     ZEYVION DIGITAL
                   </span>
                   <a
                     href="#contact"
-                    className="text-sm text-amber-300 hover:text-white transition"
+                    className="text-sm text-cyan-300 hover:text-white transition"
                   >
                     Start a Project →
                   </a>
@@ -121,22 +132,25 @@ export function WorkAndServices() {
       {/* SERVICES */}
       <section
         id="services"
-        className="relative border-y border-white/10 bg-[#09090d] py-20 sm:py-28"
+        className="relative border-y border-purple-400/20 bg-gradient-to-b from-[#11152B] via-[#0B1022] to-[#10102A] py-20 sm:py-28 overflow-hidden"
       >
-        <div className="absolute left-0 top-1/3 w-80 h-80 bg-blue-600/10 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute left-0 top-1/3 w-96 h-96 bg-blue-600/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute right-0 bottom-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">
+          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 mb-3">
             Our Expertise
           </p>
 
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
             Everything Digital.
             <br />
-            <span className="text-zinc-500">One Creative Partner.</span>
+            <span className="bg-gradient-to-r from-purple-300 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              One Creative Partner.
+            </span>
           </h2>
 
-          <p className="mt-5 text-zinc-400 max-w-2xl text-sm sm:text-base leading-relaxed">
+          <p className="mt-5 text-slate-300 max-w-2xl text-sm sm:text-base leading-relaxed">
             From your first website to advanced digital systems,
             explore solutions designed to move your business forward.
           </p>
@@ -146,48 +160,50 @@ export function WorkAndServices() {
               <a
                 key={num}
                 href="#contact"
-                className="group p-7 rounded-2xl border border-white/10 bg-white/[0.025] hover:bg-white/[0.06] hover:border-amber-400/40 hover:-translate-y-1 transition-all duration-300"
+                className="group relative overflow-hidden p-7 rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#1A1B3B] to-[#10172D] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
               >
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-mono text-amber-400">
+                <div className="absolute -right-12 -top-12 w-36 h-36 bg-purple-500/10 rounded-full blur-[55px] group-hover:bg-cyan-400/20 transition duration-500" />
+
+                <div className="relative flex justify-between items-center">
+                  <span className="text-xs font-mono text-cyan-300">
                     / {num}
                   </span>
-                  <span className="text-2xl group-hover:scale-125 transition duration-300">
+                  <span className="text-3xl group-hover:scale-125 group-hover:rotate-6 transition duration-300">
                     {icon}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-semibold text-white mt-8 group-hover:text-amber-300 transition">
+                <h3 className="relative text-xl font-semibold text-white mt-8 group-hover:text-cyan-300 transition">
                   {title}
                 </h3>
 
-                <p className="text-sm text-zinc-400 mt-3 leading-relaxed">
+                <p className="relative text-sm text-slate-300 mt-3 leading-relaxed">
                   {desc}
                 </p>
 
-                <div className="mt-7 text-xs text-amber-400">
+                <div className="relative mt-7 text-xs text-cyan-300 group-hover:text-purple-300 transition">
                   Explore Service ↗
                 </div>
               </a>
             ))}
           </div>
 
-          <div className="mt-14 p-7 sm:p-10 rounded-3xl border border-amber-400/20 bg-gradient-to-r from-amber-400/10 via-purple-500/5 to-blue-500/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-cyan-400/30 bg-gradient-to-r from-purple-700/30 via-blue-700/20 to-cyan-600/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <p className="text-amber-300 text-xs tracking-widest uppercase">
+              <p className="text-cyan-300 text-xs tracking-widest uppercase">
                 Have a Project in Mind?
               </p>
               <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
                 Let's Build Something Great.
               </h3>
-              <p className="text-zinc-400 text-sm mt-2">
+              <p className="text-slate-300 text-sm mt-2">
                 Tell us your vision. We'll help bring it to life.
               </p>
             </div>
 
             <a
               href="#contact"
-              className="px-7 py-4 rounded-full bg-amber-400 text-black text-sm font-bold hover:bg-amber-300 hover:scale-105 transition"
+              className="px-7 py-4 rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white text-sm font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition"
             >
               Discuss Your Project →
             </a>
