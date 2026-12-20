@@ -1,4 +1,4 @@
-
+"use client";
 import Link from "next/link";
 import { HeroAndShowcase } from "./HeroAndShowcase";
 import { WorkAndServices } from "./WorkAndServices";
