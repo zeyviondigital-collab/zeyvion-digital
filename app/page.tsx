@@ -39,15 +39,12 @@ function StudioSection() {
   return (
     <section
       id="studio"
-      className="relative overflow-hidden border-y border-purple-400/15 bg-gradient-to-b from-[#0D1228] via-[#080B18] to-[#10102A] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden border-y border-purple-400/15 bg-gradient-to-b from-[#0D1228] via-[#080B18] to-[#10102A] py-20 sm:py-28"
     >
-      {/* Background effects */}
       <div className="absolute -top-20 left-0 h-80 w-80 rounded-full bg-purple-600/20 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-
-        {/* Section heading */}
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-xs uppercase tracking-[0.35em] text-cyan-300 mb-4">
             About Our Studio
@@ -70,9 +67,7 @@ function StudioSection() {
           </p>
         </div>
 
-        {/* Who we are */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center mt-16 sm:mt-20">
-
           <div className="relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-purple-600/20 via-blue-500/10 to-cyan-500/20 blur-2xl" />
 
@@ -147,7 +142,6 @@ function StudioSection() {
           </div>
         </div>
 
-        {/* Core values */}
         <div className="mt-20 sm:mt-28">
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
@@ -191,7 +185,6 @@ function StudioSection() {
           </div>
         </div>
 
-        {/* CTA */}
         <div className="mt-16 rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-purple-700/25 via-blue-700/20 to-cyan-600/20 p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
@@ -220,6 +213,13 @@ function StudioSection() {
 }
 
 export default function HomePage() {
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-slate-100 flex flex-col justify-between">
 
@@ -243,19 +243,54 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden md:flex gap-8 text-sm text-slate-400">
-            <a href="#studio" className="hover:text-cyan-300 transition-colors">Studio</a>
-            <a href="#work" className="hover:text-cyan-300 transition-colors">Showcase</a>
-            <a href="#services" className="hover:text-cyan-300 transition-colors">Services</a>
-            <a href="#pricing" className="hover:text-cyan-300 transition-colors">Packages</a>
-            <a href="#contact" className="hover:text-cyan-300 transition-colors">Contact</a>
+            <button
+              type="button"
+              onClick={() => scrollToSection("studio")}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Studio
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("work")}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Showcase
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("services")}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Services
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("pricing")}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Packages
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Contact
+            </button>
           </nav>
 
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => scrollToSection("contact")}
             className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase text-white bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20 hover:scale-105 transition-all"
           >
             Start Project
-          </a>
+          </button>
         </div>
       </header>
 
