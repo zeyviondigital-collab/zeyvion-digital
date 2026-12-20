@@ -40,7 +40,7 @@ function StudioSection() {
 
   return (
     <section
-      id="studio"
+      id="about-studio-section"
       className="relative scroll-mt-24 overflow-hidden border-y border-purple-400/15 bg-gradient-to-b from-[#0D1228] via-[#080B18] to-[#10102A] py-20 sm:py-28"
     >
       <div className="absolute -top-20 left-0 h-80 w-80 rounded-full bg-purple-600/20 blur-[140px] pointer-events-none" />
@@ -217,10 +217,8 @@ function StudioSection() {
 export default function HomePage() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-slate-100 flex flex-col justify-between">
-
       <header className="sticky top-0 z-50 border-b border-purple-400/15 bg-[#080B18]/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-
           <Link href="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-lg shadow-purple-500/20">
               Z
@@ -237,7 +235,10 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden md:flex gap-8 text-sm text-slate-400">
-            <a href="#studio" className="hover:text-cyan-300 transition-colors">
+            <a
+              href="#about-studio-section"
+              className="hover:text-cyan-300 transition-colors"
+            >
               Studio
             </a>
 
@@ -276,7 +277,6 @@ export default function HomePage() {
 
       <footer className="border-t border-purple-400/15 bg-[#060918] py-10 sm:py-12 text-xs text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
-
           <div>
             <p className="text-white font-semibold uppercase text-sm">
               Zeyvion Digital LLC
@@ -302,12 +302,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p>
-            © 2026 Zeyvion Digital LLC. All rights reserved.
-          </p>
+          <p>© 2026 Zeyvion Digital LLC. All rights reserved.</p>
         </div>
       </footer>
-
     </div>
   );
 }
