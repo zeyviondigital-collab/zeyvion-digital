@@ -1,310 +1,505 @@
 
 "use client";
 
-import Link from "next/link";
-import { HeroAndShowcase } from "./HeroAndShowcase";
-import { WorkAndServices } from "./WorkAndServices";
-import { PackagesAndContact } from "./Sections";
+import React, { useState } from "react";
 
-function StudioSection() {
-  const values = [
-    {
-      number: "01",
-      title: "Innovation First",
-      description:
-        "We embrace modern technologies and creative thinking to develop smarter digital solutions.",
-      icon: "✦",
-    },
-    {
-      number: "02",
-      title: "Quality Driven",
-      description:
-        "We focus on thoughtful design, reliable development and meaningful digital experiences.",
-      icon: "◇",
-    },
-    {
-      number: "03",
-      title: "Client Focused",
-      description:
-        "Every project starts with understanding your goals and building around your business needs.",
-      icon: "◎",
-    },
-    {
-      number: "04",
-      title: "Future Ready",
-      description:
-        "We create scalable digital experiences designed to support your business as it grows.",
-      icon: "↗",
-    },
-  ];
+const packages = [
+  {
+    name: "Starter",
+    subtitle: "Perfect for startups & small businesses",
+    oldPrice: "$499",
+    price: "$399",
+    discount: "20% OFF",
+    description: "Launch a professional online presence and start growing your brand.",
+    features: [
+      "Up to 5 Custom Pages",
+      "Responsive Website Design",
+      "Basic SEO Setup",
+      "Contact Form Integration",
+      "Mobile Optimization",
+      "Post-launch Support",
+    ],
+    popular: false,
+    color: "from-cyan-400 to-blue-500",
+  },
+  {
+    name: "Professional",
+    subtitle: "For growing and ambitious businesses",
+    oldPrice: "$999",
+    price: "$799",
+    discount: "20% OFF",
+    description: "A premium digital experience designed to elevate your business.",
+    features: [
+      "Up to 10 Custom Pages",
+      "Premium UI/UX Design",
+      "Brand Identity Design",
+      "Advanced SEO Setup",
+      "Payment Integration",
+      "Priority Support",
+    ],
+    popular: true,
+    color: "from-purple-400 to-cyan-400",
+  },
+  {
+    name: "Enterprise",
+    subtitle: "For established and expanding brands",
+    oldPrice: "$1,999",
+    price: "$1,599",
+    discount: "20% OFF",
+    description: "Advanced digital solutions tailored around your business goals.",
+    features: [
+      "Custom Web Application",
+      "Full-Stack Development",
+      "Database & API Integration",
+      "Admin Dashboard",
+      "Advanced Functionality",
+      "Maintenance Options",
+    ],
+    popular: false,
+    color: "from-blue-500 to-purple-500",
+  },
+];
+
+export function PackagesAndContact() {
+  const [submitted, setSubmitted] = useState(false);
+  const [pkg, setPkg] = useState("Professional - $799");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [budget, setBudget] = useState("Not decided yet");
+  const [message, setMessage] = useState("");
+
+  const pickPkg = (value: string) => {
+    setPkg(value);
+    document.getElementById("contact")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const subject = encodeURIComponent(
+      `New Project Inquiry - ${name}`
+    );
+
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPackage: ${pkg}\nBudget: ${budget}\n\nProject Details:\n${message}`
+    );
+
+    window.location.href =
+      `mailto:osama@zeyviondigital.com?subject=${subject}&body=${body}`;
+
+    setSubmitted(true);
+  };
 
   return (
-    <section
-      id="about-studio-section"
-      className="relative scroll-mt-24 overflow-hidden border-y border-purple-400/15 bg-gradient-to-b from-[#0D1228] via-[#080B18] to-[#10102A] py-20 sm:py-28"
-    >
-      <div className="absolute -top-20 left-0 h-80 w-80 rounded-full bg-purple-600/20 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />
+    <>
+      {/* PRICING SECTION */}
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto">
-          <p className="text-xs uppercase tracking-[0.35em] text-cyan-300 mb-4">
-            About Our Studio
-          </p>
+      <section
+        id="pricing"
+        className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 py-24 sm:py-32"
+      >
+        {/* Background Effects */}
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-purple-600/15 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none" />
 
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
-            We Build Digital.
-            <br />
-            <span className="bg-gradient-to-r from-purple-300 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              We Create Possibilities.
+        <div className="relative text-center max-w-3xl mx-auto mb-16">
+
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-purple-400/30 bg-purple-500/10 text-purple-300 text-xs font-bold uppercase tracking-[0.2em]">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            Special Launch Offers
+          </div>
+
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mt-7 leading-tight">
+            Invest In Your
+            <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              Digital Growth.
             </span>
           </h2>
 
-          <p className="mt-6 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Zeyvion Digital LLC is a digital solutions studio focused on
-            bringing technology, creativity and business strategy together.
-            We help businesses build a stronger digital presence through
-            modern websites, intelligent automation and creative digital
-            experiences.
+          <p className="text-zinc-400 mt-6 text-sm sm:text-base leading-relaxed">
+            Premium digital solutions at special promotional prices.
+            Choose the package that matches your business goals.
           </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center mt-16 sm:mt-20">
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-purple-600/20 via-blue-500/10 to-cyan-500/20 blur-2xl" />
-
-            <div className="relative overflow-hidden rounded-3xl border border-purple-400/25 bg-gradient-to-br from-[#171B3A] to-[#0D142B] p-8 sm:p-10 min-h-[330px] flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-400/10 blur-[80px] rounded-full" />
-
-              <div className="relative">
-                <span className="text-xs tracking-[0.3em] text-cyan-300 uppercase">
-                  Our Philosophy
-                </span>
-
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mt-6 leading-tight">
-                  Technology with
-                  <br />
-                  <span className="text-cyan-300">Purpose.</span>
-                  <br />
-                  Creativity with
-                  <br />
-                  <span className="text-purple-300">Direction.</span>
-                </h3>
-              </div>
-
-              <div className="relative mt-10 pt-6 border-t border-white/10 flex justify-between items-center">
-                <span className="text-xs text-slate-400 tracking-widest">
-                  ZEYVION DIGITAL LLC
-                </span>
-                <span className="text-2xl text-cyan-300">✦</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-8">
-            <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-purple-300">
-                Who We Are
-              </p>
-
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
-                A Creative Partner for Your Digital Journey.
-              </h3>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-4">
-                We combine web development, AI-powered automation,
-                user experience design and digital creativity to help
-                businesses move forward in an evolving digital world.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-6">
-                <span className="text-2xl text-cyan-300">◎</span>
-                <h4 className="text-lg font-bold text-white mt-4">
-                  Our Mission
-                </h4>
-                <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                  To make modern digital solutions more accessible,
-                  effective and valuable for businesses.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-purple-400/20 bg-purple-400/5 p-6">
-                <span className="text-2xl text-purple-300">✧</span>
-                <h4 className="text-lg font-bold text-white mt-4">
-                  Our Vision
-                </h4>
-                <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                  To create meaningful digital experiences that
-                  inspire innovation and long-term growth.
-                </p>
-              </div>
-            </div>
+          <div className="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-2xl border border-cyan-400/20 bg-cyan-400/5">
+            <span className="text-2xl">✦</span>
+            <span className="text-sm text-cyan-200 font-semibold">
+              Enjoy 20% promotional savings on our packages
+            </span>
           </div>
         </div>
 
-        <div className="mt-20 sm:mt-28">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
-              What Makes Us Different
-            </p>
+        {/* PACKAGE CARDS */}
 
-            <h3 className="text-2xl sm:text-4xl font-bold text-white mt-4">
-              Our Core Values.
-            </h3>
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
 
-            <p className="text-sm text-slate-400 mt-3 max-w-xl mx-auto">
-              The principles behind every digital experience we create.
-            </p>
-          </div>
+          {packages.map((p) => (
+            <div
+              key={p.name}
+              className={`relative flex flex-col justify-between rounded-[28px] p-[1px] transition-all duration-500 hover:-translate-y-2 ${
+                p.popular
+                  ? "bg-gradient-to-br from-purple-400 via-cyan-400 to-blue-500 shadow-[0_0_55px_rgba(139,92,246,0.18)] md:scale-[1.04] z-10"
+                  : "bg-gradient-to-br from-white/20 to-white/5"
+              }`}
+            >
+              <div className="relative flex flex-col justify-between h-full rounded-[27px] p-7 sm:p-8 bg-[#0B1020] overflow-hidden">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {values.map((value) => (
-              <div
-                key={value.number}
-                className="group rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#171B36] to-[#0E1428] p-7 hover:border-cyan-400/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-900/20 transition-all duration-300"
-              >
-                <div className="flex justify-between items-center">
-                  <span className="text-xs tracking-widest text-slate-500">
-                    {value.number}
-                  </span>
+                <div className={`absolute -top-24 -right-24 w-56 h-56 rounded-full blur-[90px] opacity-20 bg-gradient-to-br ${p.color} pointer-events-none`} />
 
-                  <span className="text-3xl text-cyan-300 group-hover:text-purple-300 transition">
-                    {value.icon}
-                  </span>
+                <div className="relative">
+
+                  <div className="flex items-center justify-between gap-3 mb-7">
+
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+                      {p.name} Plan
+                    </span>
+
+                    <span className="px-3 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider text-white bg-gradient-to-r from-purple-600 to-blue-500">
+                      {p.discount}
+                    </span>
+
+                  </div>
+
+                  {p.popular && (
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-400/40 text-cyan-200 text-[10px] font-bold uppercase tracking-wider mb-5">
+                      <span>★</span>
+                      Most Popular
+                    </div>
+                  )}
+
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                    {p.name === "Starter"
+                      ? "Launch Your Brand"
+                      : p.name === "Professional"
+                      ? "Scale Your Business"
+                      : "Build Without Limits"}
+                  </h3>
+
+                  <p className="text-sm text-zinc-400 mt-3 min-h-[42px]">
+                    {p.subtitle}
+                  </p>
+
+                  {/* PRICE */}
+
+                  <div className="mt-8">
+
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="text-lg text-zinc-500 line-through decoration-red-400 decoration-2">
+                        {p.oldPrice}
+                      </span>
+
+                      <span className="px-2.5 py-1 rounded-lg bg-green-400/10 border border-green-400/20 text-green-300 text-[10px] font-bold">
+                        SAVE 20%
+                      </span>
+                    </div>
+
+                    <div className="flex items-end gap-2 mt-2">
+                      <span className={`text-5xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r ${p.color} bg-clip-text text-transparent`}>
+                        {p.price}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-zinc-500 mt-2">
+                      USD · Promotional starting price
+                    </p>
+
+                  </div>
+
+                  <p className="text-sm text-zinc-400 mt-6 leading-relaxed">
+                    {p.description}
+                  </p>
+
+                  {/* FEATURES */}
+
+                  <div className="border-t border-white/10 mt-8 pt-7">
+
+                    <p className="text-xs text-zinc-300 uppercase tracking-[0.2em] font-bold mb-6">
+                      What's Included
+                    </p>
+
+                    <ul className="space-y-4">
+                      {p.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-3 text-sm text-zinc-300"
+                        >
+                          <span className="flex items-center justify-center w-5 h-5 rounded-full bg-cyan-400/10 text-cyan-300 text-xs shrink-0">
+                            ✓
+                          </span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                  </div>
+
                 </div>
 
-                <h4 className="text-lg font-bold text-white mt-8 group-hover:text-cyan-300 transition">
-                  {value.title}
-                </h4>
+                {/* BUTTON */}
 
-                <p className="text-sm text-slate-400 leading-relaxed mt-3">
-                  {value.description}
-                </p>
+                <button
+                  onClick={() =>
+                    pickPkg(`${p.name} - ${p.price} (Sale Price)`)
+                  }
+                  className={`relative mt-10 w-full py-4 rounded-full font-bold text-sm transition-all duration-300 hover:scale-[1.02] ${
+                    p.popular
+                      ? "bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 text-white shadow-lg shadow-purple-500/20 hover:shadow-cyan-400/20"
+                      : "border border-white/15 bg-white/[0.05] text-white hover:border-cyan-400/50 hover:bg-cyan-400/10"
+                  }`}
+                >
+                  Choose {p.name} →
+                </button>
+
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+
         </div>
 
-        <div className="mt-16 rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-purple-700/25 via-blue-700/20 to-cyan-600/20 p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <p className="text-center text-xs text-zinc-500 mt-10 leading-relaxed">
+          Promotional starting prices. Final quotes depend on project
+          requirements and scope. Hosting, domain, paid plugins,
+          advertising budgets and third-party API costs are quoted separately.
+        </p>
+
+      </section>
+
+      {/* CONTACT SECTION */}
+
+      <section
+        id="contact"
+        className="relative overflow-hidden border-t border-white/10 bg-[#080B18] py-24 sm:py-32"
+      >
+
+        <div className="absolute right-0 top-20 w-96 h-96 bg-purple-600/15 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute left-0 bottom-0 w-96 h-96 bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-14 lg:gap-24">
+
           <div>
+
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
               Let's Work Together
             </p>
 
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
-              Have an Idea? Let's Build It.
-            </h3>
-
-            <p className="text-sm text-slate-300 mt-2">
-              Turn your next digital idea into something meaningful.
-            </p>
-          </div>
-
-          <a
-            href="#contact"
-            className="px-7 py-4 rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white text-sm font-bold hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
-          >
-            Let's Talk →
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export default function HomePage() {
-  return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-slate-100 flex flex-col justify-between">
-      <header className="sticky top-0 z-50 border-b border-purple-400/15 bg-[#080B18]/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-lg shadow-purple-500/20">
-              Z
-            </div>
-
-            <div>
-              <span className="text-sm sm:text-base font-semibold tracking-wider text-white uppercase block">
-                Zeyvion<span className="text-cyan-400">Digital</span>
+            <h2 className="text-4xl sm:text-6xl font-bold text-white mt-6 leading-tight">
+              Your Next Big
+              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Idea Starts Here.
               </span>
-              <span className="text-[9px] sm:text-[10px] tracking-[0.2em] text-slate-500 uppercase block">
-                Wyoming, USA
-              </span>
+            </h2>
+
+            <p className="text-zinc-400 mt-7 leading-relaxed max-w-md">
+              Have a project in mind? Tell us about your vision.
+              Let's create something extraordinary together.
+            </p>
+
+            <div className="mt-10 space-y-4">
+
+              <a
+                href="mailto:osama@zeyviondigital.com"
+                className="block p-5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-cyan-400/40 transition"
+              >
+                <p className="text-xs text-zinc-500 uppercase tracking-widest">
+                  Email Us
+                </p>
+                <p className="text-white mt-2 font-medium">
+                  osama@zeyviondigital.com
+                </p>
+              </a>
+
+              <a
+                href="https://wa.me/13073461753"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block p-5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-green-400/40 transition"
+              >
+                <p className="text-xs text-zinc-500 uppercase tracking-widest">
+                  WhatsApp
+                </p>
+                <p className="text-white mt-2 font-medium">
+                  +1 307 346 1753
+                </p>
+              </a>
+
+              <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.03]">
+                <p className="text-xs text-zinc-500 uppercase tracking-widest">
+                  Business Headquarters
+                </p>
+                <p className="text-white mt-2 font-medium leading-relaxed">
+                  Zeyviondigital LLC
+                  <br />
+                  30 N Gould St Ste R
+                  <br />
+                  Sheridan, WY 82801, USA
+                </p>
+              </div>
+
             </div>
-          </Link>
-
-          <nav className="hidden md:flex gap-8 text-sm text-slate-400">
-            <a
-              href="#about-studio-section"
-              className="hover:text-cyan-300 transition-colors"
-            >
-              Studio
-            </a>
-
-            <a href="#work" className="hover:text-cyan-300 transition-colors">
-              Showcase
-            </a>
-
-            <a href="#services" className="hover:text-cyan-300 transition-colors">
-              Services
-            </a>
-
-            <a href="#pricing" className="hover:text-cyan-300 transition-colors">
-              Packages
-            </a>
-
-            <a href="#contact" className="hover:text-cyan-300 transition-colors">
-              Contact
-            </a>
-          </nav>
-
-          <a
-            href="#contact"
-            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase text-white bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20 hover:scale-105 transition-all"
-          >
-            Start Project
-          </a>
-        </div>
-      </header>
-
-      <main className="w-full flex-1">
-        <HeroAndShowcase />
-        <StudioSection />
-        <WorkAndServices />
-        <PackagesAndContact />
-      </main>
-
-      <footer className="border-t border-purple-400/15 bg-[#060918] py-10 sm:py-12 text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
-          <div>
-            <p className="text-white font-semibold uppercase text-sm">
-              Zeyvion Digital LLC
-            </p>
-            <p className="mt-1">
-              30 N Gould St Ste R, Sheridan, WY 82801, USA
-              {" "}•{" "}
-              osama@zeyviondigital.com
-            </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
-            <Link href="/privacy-policy" className="hover:text-cyan-300 transition-colors">
-              Privacy Policy
-            </Link>
+          {/* INQUIRY FORM */}
 
-            <Link href="/terms-of-service" className="hover:text-cyan-300 transition-colors">
-              Terms of Service
-            </Link>
+          <div className="p-6 sm:p-9 rounded-3xl border border-purple-400/20 bg-gradient-to-br from-purple-500/[0.08] via-white/[0.03] to-cyan-500/[0.06] backdrop-blur-xl">
 
-            <Link href="/refund-policy" className="hover:text-cyan-300 transition-colors">
-              Refund Policy
-            </Link>
+            {submitted ? (
+
+              <div className="text-center py-16">
+
+                <div className="text-5xl text-cyan-400 mb-6">
+                  ✓
+                </div>
+
+                <h3 className="text-2xl font-bold text-white">
+                  Email Draft Prepared!
+                </h3>
+
+                <p className="text-sm text-zinc-400 mt-4 leading-relaxed">
+                  Your email application should have opened with your
+                  project details. Please send the email to complete
+                  your inquiry.
+                </p>
+
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="mt-8 px-6 py-3 rounded-full border border-white/20 text-white text-sm hover:border-cyan-400 transition"
+                >
+                  Send Another Inquiry
+                </button>
+
+              </div>
+
+            ) : (
+
+              <>
+
+                <p className="text-xs text-cyan-300 uppercase tracking-widest">
+                  Project Inquiry
+                </p>
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
+                  Tell Us About Your Project.
+                </h3>
+
+                <p className="text-sm text-zinc-400 mt-3 mb-8">
+                  Share a few details and let's get started.
+                </p>
+
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-2">
+                      Full Name *
+                    </label>
+
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full px-4 py-4 rounded-xl bg-black/50 border border-white/10 text-white text-sm outline-none focus:border-cyan-400 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-2">
+                      Business Email *
+                    </label>
+
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full px-4 py-4 rounded-xl bg-black/50 border border-white/10 text-white text-sm outline-none focus:border-cyan-400 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-2">
+                      Selected Package
+                    </label>
+
+                    <select
+                      value={pkg}
+                      onChange={(e) => setPkg(e.target.value)}
+                      className="w-full px-4 py-4 rounded-xl bg-black border border-white/10 text-white text-sm outline-none focus:border-cyan-400"
+                    >
+                      {packages.map((p) => (
+                        <option
+                          key={p.name}
+                          value={`${p.name} - ${p.price} (Sale Price)`}
+                        >
+                          {p.name} - {p.price} (Sale Price)
+                        </option>
+                      ))}
+
+                      <option value="Custom Project">
+                        Custom Project
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-2">
+                      Estimated Budget
+                    </label>
+
+                    <select
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      className="w-full px-4 py-4 rounded-xl bg-black border border-white/10 text-white text-sm outline-none focus:border-cyan-400"
+                    >
+                      <option>Not decided yet</option>
+                      <option>Under $500</option>
+                      <option>$500 - $1,000</option>
+                      <option>$1,000 - $3,000</option>
+                      <option>$3,000 - $5,000</option>
+                      <option>$5,000+</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-2">
+                      Project Details *
+                    </label>
+
+                    <textarea
+                      rows={4}
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Tell us what you want to build..."
+                      className="w-full px-4 py-4 rounded-xl bg-black/50 border border-white/10 text-white text-sm outline-none focus:border-cyan-400 transition resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-4 rounded-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 text-white font-bold text-sm hover:shadow-xl hover:shadow-purple-500/20 hover:scale-[1.02] transition"
+                  >
+                    Prepare Project Inquiry →
+                  </button>
+
+                  <p className="text-center text-[11px] text-zinc-500">
+                    Your email application will open to send your inquiry.
+                  </p>
+
+                </form>
+
+              </>
+            )}
+
           </div>
-
-          <p>© 2026 Zeyvion Digital LLC. All rights reserved.</p>
         </div>
-      </footer>
-    </div>
+      </section>
+    </>
   );
 }
