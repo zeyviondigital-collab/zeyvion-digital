@@ -81,6 +81,16 @@ export function WorkAndServices() {
             </p>
           </div>
 
+          {/* NEW WORK SHOWCASE IMAGE */}
+          <div className="relative mb-10 overflow-hidden rounded-3xl border border-purple-400/30 shadow-2xl shadow-purple-900/20">
+            <img
+              src="/work-showcase.png"
+              alt="Zeyvion Digital creative project showcase"
+              className="block w-full h-auto object-cover"
+            />
+          </div>
+
+          {/* PROJECT CARDS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
             {projects.map((project) => (
               <div
@@ -155,6 +165,7 @@ export function WorkAndServices() {
             explore solutions designed to move your business forward.
           </p>
 
+          {/* SERVICE CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
             {services.map(([num, title, desc, icon]) => (
               <a
@@ -188,6 +199,7 @@ export function WorkAndServices() {
             ))}
           </div>
 
+          {/* PROJECT CTA */}
           <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-cyan-400/30 bg-gradient-to-r from-purple-700/30 via-blue-700/20 to-cyan-600/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
               <p className="text-cyan-300 text-xs tracking-widest uppercase">
