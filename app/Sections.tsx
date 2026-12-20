@@ -267,6 +267,9 @@ function formatPrice(value: number, currency: Currency) {
 export function PackagesAndContact() {
   const [currency, setCurrency] = useState<Currency>("USD");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
   const [pkg, setPkg] = useState("Business Growth - $479");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -292,23 +295,55 @@ export function PackagesAndContact() {
         : "Business Growth - $479";
 
     setPkg(defaultPackage);
+    setBudget("Not decided yet");
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // HUBSPOT CRM FORM SUBMISSION
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(
-      `New Project Inquiry - ${name}`
-    );
+    setSubmitting(true);
+    setSubmitError("");
+    setSubmitted(false);
 
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nCurrency: ${currency}\nPackage: ${pkg}\nBudget: ${budget}\n\nProject Details:\n${message}`
-    );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          currency,
+          package: pkg,
+          budget,
+          message,
+        }),
+      });
 
-    window.location.href =
-      `mailto:osama@zeyviondigital.com?subject=${subject}&body=${body}`;
+      const result = await response.json();
 
-    setSubmitted(true);
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Your inquiry could not be submitted. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+      setName("");
+      setEmail("");
+      setBudget("Not decided yet");
+      setMessage("");
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -676,7 +711,7 @@ export function PackagesAndContact() {
             </div>
           </div>
 
-          {/* INQUIRY FORM */}
+          {/* HUBSPOT CRM INQUIRY FORM */}
 
           <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.015] p-6 backdrop-blur-xl sm:p-9">
             {submitted ? (
@@ -684,18 +719,21 @@ export function PackagesAndContact() {
                 <div className="mb-6 text-5xl text-cyan-400">✓</div>
 
                 <h3 className="text-2xl font-bold text-white">
-                  Email Draft Prepared!
+                  Inquiry Submitted Successfully!
                 </h3>
 
                 <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                  Your email application should have opened with your
-                  project details. Please send the email to complete
-                  your inquiry.
+                  Thank you for contacting Zeyvion Digital. Your project
+                  inquiry has been saved in our CRM. Our team can now
+                  review your details and get back to you.
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setSubmitError("");
+                  }}
                   className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm text-white transition hover:border-cyan-400"
                 >
                   Send Another Inquiry
@@ -714,6 +752,15 @@ export function PackagesAndContact() {
                 <p className="mb-8 mt-3 text-sm text-zinc-400">
                   Share a few details and let's get started.
                 </p>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="mb-6 rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm leading-6 text-red-300"
+                  >
+                    {submitError}
+                  </div>
+                )}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
@@ -848,13 +895,16 @@ export function PackagesAndContact() {
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-600 py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/20"
+                    disabled={submitting}
+                    className="w-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-600 py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
                   >
-                    Prepare Project Inquiry →
+                    {submitting
+                      ? "Submitting Your Inquiry..."
+                      : "Submit Project Inquiry →"}
                   </button>
 
                   <p className="text-center text-[11px] leading-5 text-zinc-500">
-                    Your email application will open to send your inquiry.
+                    Your inquiry will be submitted securely to our CRM.
                   </p>
                 </form>
               </>
