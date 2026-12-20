@@ -1,4 +1,6 @@
+
 "use client";
+
 import Link from "next/link";
 import { HeroAndShowcase } from "./HeroAndShowcase";
 import { WorkAndServices } from "./WorkAndServices";
@@ -213,17 +215,9 @@ function StudioSection() {
 }
 
 export default function HomePage() {
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-slate-100 flex flex-col justify-between">
 
-      {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-purple-400/15 bg-[#080B18]/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
 
@@ -243,58 +237,36 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden md:flex gap-8 text-sm text-slate-400">
-            <button
-              type="button"
-              onClick={() => scrollToSection("studio")}
-              className="hover:text-cyan-300 transition-colors"
-            >
+            <a href="#studio" className="hover:text-cyan-300 transition-colors">
               Studio
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("work")}
-              className="hover:text-cyan-300 transition-colors"
-            >
+            <a href="#work" className="hover:text-cyan-300 transition-colors">
               Showcase
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("services")}
-              className="hover:text-cyan-300 transition-colors"
-            >
+            <a href="#services" className="hover:text-cyan-300 transition-colors">
               Services
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("pricing")}
-              className="hover:text-cyan-300 transition-colors"
-            >
+            <a href="#pricing" className="hover:text-cyan-300 transition-colors">
               Packages
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact")}
-              className="hover:text-cyan-300 transition-colors"
-            >
+            <a href="#contact" className="hover:text-cyan-300 transition-colors">
               Contact
-            </button>
+            </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("contact")}
+          <a
+            href="#contact"
             className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase text-white bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20 hover:scale-105 transition-all"
           >
             Start Project
-          </button>
+          </a>
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
       <main className="w-full flex-1">
         <HeroAndShowcase />
         <StudioSection />
@@ -302,7 +274,6 @@ export default function HomePage() {
         <PackagesAndContact />
       </main>
 
-      {/* FOOTER */}
       <footer className="border-t border-purple-400/15 bg-[#060918] py-10 sm:py-12 text-xs text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
 
@@ -321,9 +292,11 @@ export default function HomePage() {
             <Link href="/privacy-policy" className="hover:text-cyan-300 transition-colors">
               Privacy Policy
             </Link>
+
             <Link href="/terms-of-service" className="hover:text-cyan-300 transition-colors">
               Terms of Service
             </Link>
+
             <Link href="/refund-policy" className="hover:text-cyan-300 transition-colors">
               Refund Policy
             </Link>
