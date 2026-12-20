@@ -3,61 +3,278 @@
 
 import React, { useState } from "react";
 
-const packages = [
+type Currency = "PKR" | "USD";
+
+type PackageItem = {
+  name: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  originalPrice: number;
+  salePrice: number;
+  features: string[];
+  popular?: boolean;
+};
+
+const pakistanPackages: PackageItem[] = [
   {
-    name: "Starter",
+    name: "Launch",
     subtitle: "For startups & small businesses",
-    price: "$499",
-    description: "Build a powerful digital presence for your business.",
+    title: "Launch Your Brand",
+    description: "A professional starting point for your online presence.",
+    originalPrice: 25000,
+    salePrice: 20000,
     features: [
-      "Up to 5 Custom Pages",
+      "1–3 Custom Pages",
       "Responsive Website Design",
+      "WhatsApp Integration",
+      "Contact Form",
       "Basic SEO Setup",
-      "Contact Form Integration",
-      "Mobile Optimization",
-      "Post-launch Support",
+      "Social Media Links",
+      "1 Revision Round",
     ],
-    popular: false,
   },
   {
-    name: "Professional",
+    name: "Business Growth",
     subtitle: "For growing businesses",
-    price: "$999",
-    description: "A complete digital experience designed to grow your brand.",
+    title: "Grow Your Business",
+    description: "A polished website designed to attract and convert customers.",
+    originalPrice: 55000,
+    salePrice: 44000,
     features: [
-      "Up to 10 Custom Pages",
-      "Premium UI/UX Design",
-      "Brand Identity Design",
-      "Advanced SEO Setup",
-      "Payment Integration",
-      "Priority Support",
+      "Up to 7 Custom Pages",
+      "Premium Website Design",
+      "Lead Generation Forms",
+      "SEO Foundation",
+      "Google Analytics Setup",
+      "Speed Optimization",
+      "2 Revision Rounds",
     ],
     popular: true,
   },
   {
-    name: "Enterprise",
-    subtitle: "For ambitious businesses",
-    price: "$1,999",
-    description: "Advanced digital solutions built around your business.",
+    name: "Professional",
+    subtitle: "For established brands",
+    title: "Build a Strong Brand",
+    description: "A complete digital experience with advanced business features.",
+    originalPrice: 95000,
+    salePrice: 76000,
+    features: [
+      "Up to 12 Custom Pages",
+      "Premium UI/UX Design",
+      "Blog & Service Pages",
+      "Advanced On-Page SEO",
+      "Analytics & Search Console",
+      "Performance Optimization",
+      "30 Days Support",
+    ],
+  },
+  {
+    name: "E-Commerce",
+    subtitle: "For online stores",
+    title: "Sell Online",
+    description: "Launch an online store with essential shopping functionality.",
+    originalPrice: 150000,
+    salePrice: 120000,
+    features: [
+      "Online Store Setup",
+      "Up to 50 Products",
+      "Shopping Cart & Checkout",
+      "COD / Available Gateway Setup",
+      "Order Management",
+      "Shipping Configuration",
+      "30 Days Support",
+    ],
+  },
+  {
+    name: "Custom Application",
+    subtitle: "For advanced business needs",
+    title: "Build Your Own Platform",
+    description: "Custom software and web applications built around your workflow.",
+    originalPrice: 250000,
+    salePrice: 200000,
     features: [
       "Custom Web Application",
       "Full-Stack Development",
       "Database & API Integration",
       "Admin Dashboard",
-      "Advanced Functionality",
-      "Maintenance Options",
+      "User Authentication",
+      "Custom Business Features",
+      "Project-Based Support",
     ],
-    popular: false,
   },
 ];
 
+const internationalPackages: PackageItem[] = [
+  {
+    name: "Launch",
+    subtitle: "For startups & small businesses",
+    title: "Launch Your Brand",
+    description: "A professional starting point for your online presence.",
+    originalPrice: 299,
+    salePrice: 239,
+    features: [
+      "1–3 Custom Pages",
+      "Responsive Website Design",
+      "WhatsApp Integration",
+      "Contact Form",
+      "Basic SEO Setup",
+      "Social Media Links",
+      "1 Revision Round",
+    ],
+  },
+  {
+    name: "Business Growth",
+    subtitle: "For growing businesses",
+    title: "Grow Your Business",
+    description: "A polished website designed to attract and convert customers.",
+    originalPrice: 599,
+    salePrice: 479,
+    features: [
+      "Up to 7 Custom Pages",
+      "Premium Website Design",
+      "Lead Generation Forms",
+      "SEO Foundation",
+      "Google Analytics Setup",
+      "Speed Optimization",
+      "2 Revision Rounds",
+    ],
+    popular: true,
+  },
+  {
+    name: "Professional",
+    subtitle: "For established brands",
+    title: "Build a Strong Brand",
+    description: "A complete digital experience with advanced business features.",
+    originalPrice: 999,
+    salePrice: 799,
+    features: [
+      "Up to 12 Custom Pages",
+      "Premium UI/UX Design",
+      "Blog & Service Pages",
+      "Advanced On-Page SEO",
+      "Analytics & Search Console",
+      "Performance Optimization",
+      "30 Days Support",
+    ],
+  },
+  {
+    name: "E-Commerce",
+    subtitle: "For online stores",
+    title: "Sell Online",
+    description: "Launch an online store with essential shopping functionality.",
+    originalPrice: 1499,
+    salePrice: 1199,
+    features: [
+      "Online Store Setup",
+      "Up to 50 Products",
+      "Shopping Cart & Checkout",
+      "Payment Gateway Setup",
+      "Order Management",
+      "Shipping Configuration",
+      "30 Days Support",
+    ],
+  },
+  {
+    name: "Custom Application",
+    subtitle: "For advanced business needs",
+    title: "Build Your Own Platform",
+    description: "Custom software and web applications built around your workflow.",
+    originalPrice: 2499,
+    salePrice: 1999,
+    features: [
+      "Custom Web Application",
+      "Full-Stack Development",
+      "Database & API Integration",
+      "Admin Dashboard",
+      "User Authentication",
+      "Custom Business Features",
+      "Project-Based Support",
+    ],
+  },
+];
+
+type ExtraService = {
+  name: string;
+  description: string;
+  pkr: number;
+  usd: number;
+  recurring?: string;
+};
+
+const extraServices: ExtraService[] = [
+  {
+    name: "Logo & Brand Identity",
+    description: "Professional logo, colors and brand identity.",
+    pkr: 15000,
+    usd: 149,
+  },
+  {
+    name: "Landing Page",
+    description: "A focused landing page for your product or campaign.",
+    pkr: 15000,
+    usd: 149,
+  },
+  {
+    name: "Website Redesign",
+    description: "Refresh your existing website with a modern look.",
+    pkr: 25000,
+    usd: 249,
+  },
+  {
+    name: "AI & Business Automation",
+    description: "Automate repetitive business tasks and workflows.",
+    pkr: 40000,
+    usd: 499,
+  },
+  {
+    name: "SEO Management",
+    description: "Ongoing SEO improvements and reporting.",
+    pkr: 15000,
+    usd: 199,
+    recurring: "/ month",
+  },
+  {
+    name: "Social Media Management",
+    description: "Content planning and social media management.",
+    pkr: 25000,
+    usd: 299,
+    recurring: "/ month",
+  },
+  {
+    name: "Website Maintenance",
+    description: "Updates, backups and routine website care.",
+    pkr: 5000,
+    usd: 49,
+    recurring: "/ month",
+  },
+  {
+    name: "Content Creation",
+    description: "Creative content for websites and digital platforms.",
+    pkr: 15000,
+    usd: 149,
+  },
+];
+
+function formatPrice(value: number, currency: Currency) {
+  if (currency === "PKR") {
+    return `Rs. ${value.toLocaleString("en-PK")}`;
+  }
+
+  return `$${value.toLocaleString("en-US")}`;
+}
+
 export function PackagesAndContact() {
+  const [currency, setCurrency] = useState<Currency>("USD");
   const [submitted, setSubmitted] = useState(false);
-  const [pkg, setPkg] = useState("Professional - $999");
+  const [pkg, setPkg] = useState("Business Growth - $479");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
   const [message, setMessage] = useState("");
+
+  const packages =
+    currency === "PKR" ? pakistanPackages : internationalPackages;
 
   const pickPkg = (value: string) => {
     setPkg(value);
@@ -66,12 +283,26 @@ export function PackagesAndContact() {
     });
   };
 
+  const changeCurrency = (value: Currency) => {
+    setCurrency(value);
+
+    const defaultPackage =
+      value === "PKR"
+        ? "Business Growth - Rs. 44,000"
+        : "Business Growth - $479";
+
+    setPkg(defaultPackage);
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(`New Project Inquiry - ${name}`);
+    const subject = encodeURIComponent(
+      `New Project Inquiry - ${name}`
+    );
+
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPackage: ${pkg}\nBudget: ${budget}\n\nProject Details:\n${message}`
+      `Name: ${name}\nEmail: ${email}\nCurrency: ${currency}\nPackage: ${pkg}\nBudget: ${budget}\n\nProject Details:\n${message}`
     );
 
     window.location.href =
@@ -83,137 +314,322 @@ export function PackagesAndContact() {
   return (
     <>
       {/* PRICING SECTION */}
+
       <section
         id="pricing"
-        className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 sm:py-32 overflow-hidden"
+        className="relative overflow-hidden bg-[#080B18] px-4 py-24 sm:px-6 sm:py-32"
       >
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/15 blur-[140px] rounded-full pointer-events-none" />
+        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
+        <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
 
-        <div className="relative text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-[0.3em] text-cyan-300">
-            Investment & Packages
-          </span>
-
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mt-5">
-            Choose Your
-            <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Growth Plan.
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <span className="inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
+              Investment & Packages
             </span>
-          </h2>
 
-          <p className="text-slate-300 mt-6 text-sm sm:text-base leading-relaxed">
-            Flexible digital solutions designed for startups,
-            growing brands and established businesses.
-          </p>
-        </div>
+            <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+              The Right Plan for
+              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+                Your Next Big Move.
+              </span>
+            </h2>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
-          {packages.map((p) => (
-            <div
-              key={p.name}
-              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-3xl border transition-all duration-500 hover:-translate-y-2 ${
-                p.popular
-                  ? "border-cyan-400/70 bg-gradient-to-b from-purple-700/35 via-blue-950/80 to-[#080D20] shadow-[0_0_50px_rgba(34,211,238,0.15)]"
-                  : "border-purple-400/20 bg-gradient-to-br from-[#17152F] to-[#0B1426] hover:border-cyan-400/50 hover:shadow-[0_0_35px_rgba(139,92,246,0.15)]"
-              }`}
-            >
-              <div>
-                {p.popular && (
-                  <span className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-[#06101D] text-[10px] font-bold uppercase tracking-wider mb-5 shadow-lg shadow-cyan-500/20">
-                    ★ Most Popular
-                  </span>
-                )}
+            <p className="mt-6 text-sm leading-7 text-zinc-400 sm:text-base">
+              Transparent packages for businesses in Pakistan and around
+              the world. Choose a plan that matches your goals.
+            </p>
+          </div>
 
-                <p className="text-xs text-cyan-300 uppercase tracking-widest">
-                  {p.name} Plan
-                </p>
+          {/* CURRENCY SWITCH */}
 
-                <h3 className="text-2xl font-bold text-white mt-3">
-                  {p.name === "Starter"
-                    ? "Launch Your Brand"
-                    : p.name === "Professional"
-                    ? "Scale Your Business"
-                    : "Build Without Limits"}
-                </h3>
+          <div className="mb-10 flex flex-col items-center gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+              Select Your Pricing Currency
+            </p>
 
-                <p className="text-sm text-slate-400 mt-3">
-                  {p.subtitle}
-                </p>
-
-                <div className="mt-7">
-                  <span className="text-4xl sm:text-5xl font-bold text-white">
-                    {p.price}
-                  </span>
-                  <span className="text-xs text-slate-400 ml-2">
-                    USD / starting at
-                  </span>
-                </div>
-
-                <p className="text-sm text-slate-300 mt-5 leading-relaxed">
-                  {p.description}
-                </p>
-
-                <div className="border-t border-cyan-400/15 mt-7 pt-7">
-                  <p className="text-xs text-cyan-200/70 uppercase tracking-widest mb-5">
-                    What's Included
-                  </p>
-
-                  <ul className="space-y-4">
-                    {p.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex gap-3 text-sm text-slate-200"
-                      >
-                        <span className="text-cyan-400 font-bold">✓</span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
+            <div className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1.5">
               <button
-                onClick={() => pickPkg(`${p.name} - ${p.price}`)}
-                className={`mt-9 w-full py-4 rounded-full font-bold text-sm transition-all duration-300 ${
-                  p.popular
-                    ? "bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] hover:scale-[1.03]"
-                    : "bg-white/10 border border-purple-400/20 text-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600 hover:border-transparent"
+                type="button"
+                onClick={() => changeCurrency("PKR")}
+                className={`rounded-full px-6 py-3 text-sm font-bold transition ${
+                  currency === "PKR"
+                    ? "bg-gradient-to-r from-cyan-400 to-blue-500 text-[#050711] shadow-lg"
+                    : "text-zinc-400 hover:text-white"
                 }`}
               >
-                Choose {p.name} →
+                Pakistan · PKR
+              </button>
+
+              <button
+                type="button"
+                onClick={() => changeCurrency("USD")}
+                className={`rounded-full px-6 py-3 text-sm font-bold transition ${
+                  currency === "USD"
+                    ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-white shadow-lg"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                International · USD
               </button>
             </div>
-          ))}
-        </div>
 
-        <p className="text-center text-xs text-slate-500 mt-8">
-          All prices are starting estimates. Final quotes depend on project scope.
-        </p>
+            <span className="rounded-full border border-green-400/20 bg-green-400/10 px-4 py-2 text-xs font-bold text-green-300">
+              20% Launch Offer on All Packages
+            </span>
+          </div>
+
+          {/* PACKAGE CARDS */}
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {packages.map((p) => (
+              <div
+                key={p.name}
+                className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-2 sm:p-8 ${
+                  p.popular
+                    ? "border-cyan-400/60 bg-gradient-to-b from-cyan-500/10 via-purple-500/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
+                    : "border-white/10 bg-white/[0.035] hover:border-purple-400/40"
+                }`}
+              >
+                {p.popular && (
+                  <div className="absolute right-5 top-5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-[#050711]">
+                    ★ Most Popular
+                  </div>
+                )}
+
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+                    {p.name}
+                  </span>
+
+                  <h3 className="mt-5 text-2xl font-bold text-white">
+                    {p.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-zinc-400">
+                    {p.subtitle}
+                  </p>
+
+                  <p className="mt-4 text-sm leading-6 text-zinc-400">
+                    {p.description}
+                  </p>
+
+                  <div className="mt-7">
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm text-zinc-500 line-through">
+                        {formatPrice(p.originalPrice, currency)}
+                      </span>
+
+                      <span className="rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold text-red-300">
+                        20% OFF
+                      </span>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                      <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                        {formatPrice(p.salePrice, currency)}
+                      </span>
+                      <span className="text-xs text-zinc-500">
+                        starting at
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 border-t border-white/10 pt-7">
+                    <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                      What's Included
+                    </p>
+
+                    <ul className="space-y-4">
+                      {p.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex gap-3 text-sm leading-6 text-zinc-300"
+                        >
+                          <span className="font-bold text-cyan-400">✓</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    pickPkg(
+                      `${p.name} - ${formatPrice(p.salePrice, currency)} (${currency})`
+                    )
+                  }
+                  className={`mt-9 w-full rounded-full py-4 text-sm font-bold transition ${
+                    p.popular
+                      ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-white shadow-lg shadow-purple-500/20 hover:opacity-90"
+                      : "border border-white/15 bg-white/[0.06] text-white hover:border-cyan-400/50 hover:bg-white/10"
+                  }`}
+                >
+                  Choose {p.name} →
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-xs leading-6 text-zinc-500">
+            Prices are starting estimates. Final quotations depend on
+            project scope, integrations, content and required functionality.
+            Promotional prices may change.
+          </p>
+
+          {/* EXTRA SERVICES */}
+
+          <div className="mt-28">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-purple-300">
+                Beyond Website Development
+              </span>
+
+              <h3 className="mt-5 text-3xl font-black text-white sm:text-4xl">
+                Additional Services
+              </h3>
+
+              <p className="mt-4 text-sm leading-7 text-zinc-400">
+                Add more capabilities to your business with our creative,
+                marketing and technology services.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {extraServices.map((service) => {
+                const price =
+                  currency === "PKR" ? service.pkr : service.usd;
+
+                return (
+                  <div
+                    key={service.name}
+                    className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-purple-400/40"
+                  >
+                    <h4 className="text-lg font-bold text-white">
+                      {service.name}
+                    </h4>
+
+                    <p className="mt-3 min-h-[48px] text-sm leading-6 text-zinc-400">
+                      {service.description}
+                    </p>
+
+                    <div className="mt-6">
+                      <p className="text-xs text-zinc-500">
+                        Starting at
+                      </p>
+                      <p className="mt-1 text-2xl font-black text-cyan-300">
+                        {formatPrice(price, currency)}
+                      </p>
+                      {service.recurring && (
+                        <span className="text-xs text-zinc-500">
+                          {service.recurring}
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        pickPkg(
+                          `${service.name} - ${formatPrice(price, currency)} ${currency}${service.recurring || ""}`
+                        )
+                      }
+                      className="mt-6 w-full rounded-full border border-white/15 px-4 py-3 text-xs font-bold text-white transition hover:border-cyan-400/50 hover:bg-cyan-400/10"
+                    >
+                      Enquire Now →
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* DOMAIN AND HOSTING */}
+
+          <div className="mt-20 overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-r from-cyan-500/[0.08] via-blue-500/[0.07] to-purple-500/[0.10] p-7 sm:p-10">
+            <div className="grid gap-8 md:grid-cols-2 md:items-center">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                  Domain & Hosting
+                </span>
+
+                <h3 className="mt-4 text-2xl font-black text-white sm:text-3xl">
+                  Your Website Needs a Home.
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-zinc-400">
+                  We can help you register your domain, select hosting
+                  and configure your website for launch.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                  <p className="font-bold text-white">
+                    Domain Registration & Renewal
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    Domain purchase and yearly renewal are charged
+                    separately at the provider's current price.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                  <p className="font-bold text-white">
+                    Hosting & Server Subscription
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    Hosting, server resources and renewals are billed
+                    separately according to the selected provider and plan.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.06] p-5">
+                  <p className="font-bold text-cyan-300">
+                    Setup & Management Service
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-300">
+                    {currency === "PKR" ? "Rs. 5,000" : "$49"} one-time
+                    starting fee for domain/hosting setup and configuration.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-7 text-xs leading-6 text-zinc-500">
+              Third-party subscriptions, premium themes, plugins, paid APIs,
+              email services, taxes and payment gateway fees are not included
+              unless specifically stated in your quotation.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* CONTACT SECTION */}
+
       <section
         id="contact"
-        className="relative border-t border-purple-400/20 bg-gradient-to-b from-[#0B1025] via-[#090D1D] to-[#080B18] py-24 sm:py-32 overflow-hidden"
+        className="relative overflow-hidden border-t border-white/10 bg-[#080B18] py-24 sm:py-32"
       >
-        <div className="absolute right-0 top-10 w-96 h-96 bg-blue-600/20 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute left-0 bottom-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-cyan-500/[0.07] blur-[140px]" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-14 lg:gap-24">
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 md:grid-cols-2 lg:gap-24">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
               Let's Work Together
-            </p>
+            </span>
 
-            <h2 className="text-4xl sm:text-6xl font-bold text-white mt-6 leading-tight">
+            <h2 className="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl">
               Your Next Big
-              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
                 Idea Starts Here.
               </span>
             </h2>
 
-            <p className="text-slate-300 mt-7 leading-relaxed max-w-md">
+            <p className="mt-7 max-w-md leading-7 text-zinc-400">
               Have a project in mind? Tell us about your vision.
               Let's create something extraordinary together.
             </p>
@@ -221,12 +637,12 @@ export function PackagesAndContact() {
             <div className="mt-10 space-y-4">
               <a
                 href="mailto:osama@zeyviondigital.com"
-                className="block p-5 rounded-2xl border border-purple-400/20 bg-gradient-to-r from-purple-500/10 to-blue-500/10 hover:border-cyan-400/60 hover:bg-purple-500/15 transition"
+                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-cyan-400/40"
               >
-                <p className="text-xs text-cyan-300 uppercase tracking-widest">
+                <p className="text-xs uppercase tracking-widest text-zinc-500">
                   Email Us
                 </p>
-                <p className="text-white mt-2 font-medium">
+                <p className="mt-2 font-medium text-white">
                   osama@zeyviondigital.com
                 </p>
               </a>
@@ -235,21 +651,21 @@ export function PackagesAndContact() {
                 href="https://wa.me/13073461753"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-5 rounded-2xl border border-purple-400/20 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 hover:border-cyan-400/60 transition"
+                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-green-400/40"
               >
-                <p className="text-xs text-cyan-300 uppercase tracking-widest">
+                <p className="text-xs uppercase tracking-widest text-zinc-500">
                   WhatsApp
                 </p>
-                <p className="text-white mt-2 font-medium">
+                <p className="mt-2 font-medium text-white">
                   +1 307 346 1753
                 </p>
               </a>
 
-              <div className="p-5 rounded-2xl border border-purple-400/20 bg-gradient-to-r from-purple-500/10 to-blue-500/10">
-                <p className="text-xs text-cyan-300 uppercase tracking-widest">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p className="text-xs uppercase tracking-widest text-zinc-500">
                   Business Headquarters
                 </p>
-                <p className="text-white mt-2 font-medium leading-relaxed">
+                <p className="mt-2 font-medium leading-relaxed text-white">
                   Zeyviondigital LLC
                   <br />
                   30 N Gould St Ste R
@@ -261,45 +677,47 @@ export function PackagesAndContact() {
           </div>
 
           {/* INQUIRY FORM */}
-          <div className="p-6 sm:p-9 rounded-3xl border border-purple-400/30 bg-gradient-to-br from-[#191936] via-[#10182F] to-[#0B1428] shadow-[0_0_50px_rgba(79,70,229,0.12)] backdrop-blur-xl">
+
+          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.015] p-6 backdrop-blur-xl sm:p-9">
             {submitted ? (
-              <div className="text-center py-16">
-                <div className="text-5xl text-cyan-400 mb-6">✓</div>
+              <div className="py-16 text-center">
+                <div className="mb-6 text-5xl text-cyan-400">✓</div>
 
                 <h3 className="text-2xl font-bold text-white">
                   Email Draft Prepared!
                 </h3>
 
-                <p className="text-sm text-slate-300 mt-4 leading-relaxed">
-                  Your email application should have opened
-                  with your project details. Please send the
-                  email to complete your inquiry.
+                <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                  Your email application should have opened with your
+                  project details. Please send the email to complete
+                  your inquiry.
                 </p>
 
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-8 px-6 py-3 rounded-full border border-cyan-400/40 text-white text-sm hover:bg-cyan-500/10 transition"
+                  className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm text-white transition hover:border-cyan-400"
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
               <>
-                <p className="text-xs text-cyan-300 uppercase tracking-widest">
+                <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
                   Project Inquiry
-                </p>
+                </span>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
+                <h3 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
                   Tell Us About Your Project.
                 </h3>
 
-                <p className="text-sm text-slate-300 mt-3 mb-8">
+                <p className="mb-8 mt-3 text-sm text-zinc-400">
                   Share a few details and let's get started.
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-xs text-slate-300 mb-2">
+                    <label className="mb-2 block text-xs text-zinc-400">
                       Full Name *
                     </label>
                     <input
@@ -308,12 +726,12 @@ export function PackagesAndContact() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full px-4 py-4 rounded-xl bg-[#080F20] border border-purple-400/20 text-white text-sm outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10 transition"
+                      className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-2">
+                    <label className="mb-2 block text-xs text-zinc-400">
                       Business Email *
                     </label>
                     <input
@@ -322,48 +740,100 @@ export function PackagesAndContact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full px-4 py-4 rounded-xl bg-[#080F20] border border-purple-400/20 text-white text-sm outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10 transition"
+                      className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-2">
-                      Selected Package
+                    <label className="mb-2 block text-xs text-zinc-400">
+                      Pricing Currency
                     </label>
                     <select
-                      value={pkg}
-                      onChange={(e) => setPkg(e.target.value)}
-                      className="w-full px-4 py-4 rounded-xl bg-[#080F20] border border-purple-400/20 text-white text-sm outline-none focus:border-cyan-400"
+                      value={currency}
+                      onChange={(e) =>
+                        changeCurrency(e.target.value as Currency)
+                      }
+                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
                     >
-                      {packages.map((p) => (
-                        <option key={p.name} value={`${p.name} - ${p.price}`}>
-                          {p.name} - {p.price}
-                        </option>
-                      ))}
-                      <option value="Custom Project">Custom Project</option>
+                      <option value="PKR">Pakistan - PKR</option>
+                      <option value="USD">International - USD</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-2">
+                    <label className="mb-2 block text-xs text-zinc-400">
+                      Selected Package / Service
+                    </label>
+                    <select
+                      value={pkg}
+                      onChange={(e) => setPkg(e.target.value)}
+                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
+                    >
+                      {packages.map((p) => (
+                        <option
+                          key={p.name}
+                          value={`${p.name} - ${formatPrice(p.salePrice, currency)} (${currency})`}
+                        >
+                          {p.name} - {formatPrice(p.salePrice, currency)}
+                        </option>
+                      ))}
+
+                      {extraServices.map((service) => {
+                        const price =
+                          currency === "PKR" ? service.pkr : service.usd;
+
+                        return (
+                          <option
+                            key={service.name}
+                            value={`${service.name} - ${formatPrice(price, currency)} ${currency}`}
+                          >
+                            {service.name} - {formatPrice(price, currency)}
+                            {service.recurring || ""}
+                          </option>
+                        );
+                      })}
+
+                      <option value="Domain & Hosting Setup">
+                        Domain & Hosting Setup
+                      </option>
+                      <option value="Custom Project">
+                        Custom Project
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-xs text-zinc-400">
                       Estimated Budget
                     </label>
                     <select
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full px-4 py-4 rounded-xl bg-[#080F20] border border-purple-400/20 text-white text-sm outline-none focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
                     >
                       <option>Not decided yet</option>
-                      <option>Under $500</option>
-                      <option>$500 - $1,000</option>
-                      <option>$1,000 - $3,000</option>
-                      <option>$3,000 - $5,000</option>
-                      <option>$5,000+</option>
+                      {currency === "PKR" ? (
+                        <>
+                          <option>Under Rs. 25,000</option>
+                          <option>Rs. 25,000 - Rs. 75,000</option>
+                          <option>Rs. 75,000 - Rs. 150,000</option>
+                          <option>Rs. 150,000 - Rs. 300,000</option>
+                          <option>Rs. 300,000+</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>Under $500</option>
+                          <option>$500 - $1,000</option>
+                          <option>$1,000 - $3,000</option>
+                          <option>$3,000 - $5,000</option>
+                          <option>$5,000+</option>
+                        </>
+                      )}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-2">
+                    <label className="mb-2 block text-xs text-zinc-400">
                       Project Details *
                     </label>
                     <textarea
@@ -372,18 +842,18 @@ export function PackagesAndContact() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us what you want to build..."
-                      className="w-full px-4 py-4 rounded-xl bg-[#080F20] border border-purple-400/20 text-white text-sm outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10 transition resize-none"
+                      className="w-full resize-none rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white font-bold text-sm hover:shadow-[0_0_35px_rgba(34,211,238,0.3)] hover:scale-[1.02] transition"
+                    className="w-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-600 py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/20"
                   >
                     Prepare Project Inquiry →
                   </button>
 
-                  <p className="text-center text-[11px] text-slate-400">
+                  <p className="text-center text-[11px] leading-5 text-zinc-500">
                     Your email application will open to send your inquiry.
                   </p>
                 </form>
