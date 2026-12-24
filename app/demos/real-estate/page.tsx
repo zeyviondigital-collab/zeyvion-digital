@@ -1,6 +1,20 @@
 import ImmersiveVilla from "./ImmersiveVilla";
 import Link from "next/link";
 
+export const metadata = {
+  title: "Zeyvion Estates | Immersive Luxury Property Concept",
+  description: "Explore a premium real-estate website concept featuring an interactive 3D villa, curated property presentation and a refined enquiry journey by Zeyvion Digital.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+  openGraph: {
+    title: "Zeyvion Estates | Immersive Property Experience",
+    description: "A luxury real-estate digital experience concept by Zeyvion Digital.",
+    type: "website",
+  },
+};
+
 const properties = [
   {
     id: "01",
