@@ -174,7 +174,7 @@ export function WorkAndServices() {
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#10152B] via-[#10152B]/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#090a0b] via-[#090a0b]/15 to-transparent" />
 
                   <span className="absolute top-4 left-4 text-xs tracking-[0.2em] text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
                     PROJECT TYPE / {project.number}
@@ -252,7 +252,7 @@ export function WorkAndServices() {
               <a
                 key={service.num}
                 href="#contact"
-                className="group relative overflow-hidden rounded-2xl border border-[#9f8050]/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-[#d9c39a]/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-[#9f8050]/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-[#d9c39a]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden">
                   <Image
@@ -264,7 +264,7 @@ export function WorkAndServices() {
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#10172D] via-[#10172D]/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#090a0b] via-[#090a0b]/15 to-transparent" />
 
                   <span className="absolute top-4 left-4 text-xs font-mono text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
                     / {service.num}
@@ -284,7 +284,7 @@ export function WorkAndServices() {
                     {service.desc}
                   </p>
 
-                  <div className="mt-7 text-xs text-[#d9c39a] group-hover:text-[#9f8050] transition">
+                  <div className="mt-7 text-xs text-[#e8d7b4] group-hover:text-white transition">
                     Explore Service ↗
                   </div>
                 </div>
@@ -292,7 +292,7 @@ export function WorkAndServices() {
             ))}
           </div>
 
-          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-[#d9c39a]/30 bg-gradient-to-r from-[#9f8050]/30 via-[#b99b68]/20 to-[#d9c39a]/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-[#d9c39a]/30 bg-gradient-to-r from-[#9f8050]/30 via-[#b99b68]/20 to-[#d9c39a]/20 shadow-[0_18px_55px_rgba(0,0,0,0.28)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
               <p className="text-[#d9c39a] text-xs tracking-widest uppercase">
                 Have a Project in Mind?
@@ -309,7 +309,7 @@ export function WorkAndServices() {
 
             <a
               href="#contact"
-              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#9f8050] via-[#b99b68] to-[#d9c39a] text-white text-sm font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition"
+              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#f0dfbd] via-[#d9c39a] to-[#9f8050] text-[#17140f] text-sm font-bold hover:scale-105 hover:shadow-[0_12px_34px_rgba(217,195,154,0.2)] transition"
             >
               Discuss Your Project →
             </a>
