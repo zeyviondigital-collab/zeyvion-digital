@@ -279,8 +279,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="text-sm text-zinc-400">
-            © {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.
+          <div className="flex flex-col items-center gap-3 text-sm text-zinc-400 sm:items-end">
+            <p>© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
+            <nav aria-label="Legal and contact links" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
+              <Link href="/privacy-policy" className="transition hover:text-[#d9c39a]">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="transition hover:text-[#d9c39a]">Terms of Service</Link>
+              <Link href="/refund-policy" className="transition hover:text-[#d9c39a]">Refund Policy</Link>
+              <a href="mailto:osama@zeyviondigital.com" className="transition hover:text-[#d9c39a]">Contact</a>
+            </nav>
           </div>
         </div>
       </footer>
