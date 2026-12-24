@@ -49,8 +49,8 @@ export default function ImmersiveVilla() {
   };
 
   return (
-    <section id="immersive-villa" className="relative h-[220vh] bg-[#080b18]">
-      <div className="sticky top-0 flex h-screen min-h-[650px] items-center overflow-hidden">
+    <section id="immersive-villa" className="relative h-[100svh] min-h-[620px] bg-[#080b18]">
+      <div className="relative flex h-full min-h-[620px] items-center overflow-hidden">
         {scenes.map((scene, index) => (
           <div
             key={scene.eyebrow}
@@ -58,10 +58,10 @@ export default function ImmersiveVilla() {
             className={`absolute inset-0 transition-opacity duration-1000 ${active === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
           >
             <div
-              className="absolute inset-0 scale-[1.08] bg-cover bg-center transition-transform duration-[1800ms] ease-out"
+              className="absolute inset-[-3%] scale-[1.08] bg-cover bg-center transition-transform duration-700 ease-out will-change-transform"
               style={{
                 backgroundImage: `url('${scene.image}')`,
-                transform: active === index ? `scale(1.08) translate3d(${tilt.y * 0.45}px, ${tilt.x * 0.45}px, 0)` : "scale(1.16)",
+                transform: active === index ? `scale(1.08) translate3d(${tilt.y * 1.15}px, ${tilt.x * 1.15}px, 0)` : "scale(1.16)",
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#080b18]/95 via-[#080b18]/65 to-[#080b18]/10" />
@@ -108,7 +108,7 @@ export default function ImmersiveVilla() {
               />
             ))}
           </div>
-          <p className="hidden text-[9px] font-semibold uppercase tracking-[0.28em] text-white/65 sm:block">Scroll to move through the residence <span className="ml-2 text-cyan-200">↓</span></p>
+          <p className="hidden text-[9px] font-semibold uppercase tracking-[0.28em] text-white/65 sm:block">Move your cursor to explore the depth <span className="ml-2 text-cyan-200">↓</span></p>
           <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#e8d3a6] sm:hidden">{String(active + 1).padStart(2, "0")} / 03</p>
         </div>
       </div>
