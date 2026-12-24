@@ -352,14 +352,14 @@ export function PackagesAndContact() {
 
       <section
         id="pricing"
-        className="relative overflow-hidden bg-[#080B18] px-4 py-24 sm:px-6 sm:py-32"
+        className="relative overflow-hidden bg-[#090b0e] px-4 py-24 sm:px-6 sm:py-32"
       >
         <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center">
-            <span className="inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
+            <span className="inline-flex rounded-full border border-[#d9c39a]/20 bg-[#d9c39a]/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#d9c39a]">
               Investment & Packages
             </span>
 
@@ -389,7 +389,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("PKR")}
                 className={`w-full rounded-xl px-4 py-3 text-xs font-bold transition sm:w-auto sm:rounded-full sm:px-6 sm:text-sm ${
                   currency === "PKR"
-                    ? "bg-gradient-to-r from-cyan-400 to-blue-500 text-[#050711] shadow-lg"
+                    ? "bg-gradient-to-r from-[#e8d7b4] to-blue-500 text-[#050711] shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -401,7 +401,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("USD")}
                 className={`rounded-full px-6 py-3 text-sm font-bold transition ${
                   currency === "USD"
-                    ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-white shadow-lg"
+                    ? "bg-gradient-to-r from-[#e8d7b4] to-purple-500 text-white shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -422,18 +422,18 @@ export function PackagesAndContact() {
                 key={p.name}
                 className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-2 sm:p-8 ${
                   p.popular
-                    ? "border-cyan-400/60 bg-gradient-to-b from-cyan-500/10 via-purple-500/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
-                    : "border-white/10 bg-white/[0.035] hover:border-purple-400/40"
+                    ? "border-[#d9c39a]/60 bg-gradient-to-b from-cyan-500/10 via-purple-500/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
+                    : "border-white/10 bg-white/[0.035] hover:border-[#d9c39a]/40"
                 }`}
               >
                 {p.popular && (
-                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
+                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-[#e8d7b4] to-blue-500 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
                     ★ Most Popular
                   </div>
                 )}
 
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9c39a]">
                     {p.name}
                   </span>
 
@@ -481,7 +481,7 @@ export function PackagesAndContact() {
                           key={feature}
                           className="flex gap-3 text-sm leading-6 text-zinc-300"
                         >
-                          <span className="font-bold text-cyan-400">✓</span>
+                          <span className="font-bold text-[#d9c39a]">✓</span>
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -498,8 +498,8 @@ export function PackagesAndContact() {
                   }
                   className={`mt-9 w-full rounded-full py-4 text-sm font-bold transition ${
                     p.popular
-                      ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-white shadow-lg shadow-purple-500/20 hover:opacity-90"
-                      : "border border-white/15 bg-white/[0.06] text-white hover:border-cyan-400/50 hover:bg-white/10"
+                      ? "bg-gradient-to-r from-[#e8d7b4] to-purple-500 text-white shadow-lg shadow-[#9f8050]/20 hover:opacity-90"
+                      : "border border-white/15 bg-white/[0.06] text-white hover:border-[#d9c39a]/50 hover:bg-white/10"
                   }`}
                 >
                   Choose {p.name} →
@@ -518,7 +518,7 @@ export function PackagesAndContact() {
 
           <div className="mt-28">
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-[0.3em] text-purple-300">
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#d9c39a]">
                 Beyond Website Development
               </span>
 
@@ -540,7 +540,7 @@ export function PackagesAndContact() {
                 return (
                   <div
                     key={service.name}
-                    className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-purple-400/40"
+                    className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-[#d9c39a]/40"
                   >
                     <h4 className="text-lg font-bold text-white">
                       {service.name}
@@ -554,7 +554,7 @@ export function PackagesAndContact() {
                       <p className="text-xs text-zinc-400">
                         Starting at
                       </p>
-                      <p className="mt-1 text-2xl font-black text-cyan-300">
+                      <p className="mt-1 text-2xl font-black text-[#d9c39a]">
                         {formatPrice(price, currency)}
                       </p>
                       {service.recurring && (
@@ -571,7 +571,7 @@ export function PackagesAndContact() {
                           `${service.name} - ${formatPrice(price, currency)} ${currency}${service.recurring || ""}`
                         )
                       }
-                      className="mt-6 w-full rounded-full border border-white/15 px-4 py-3 text-xs font-bold text-white transition hover:border-cyan-400/50 hover:bg-cyan-400/10"
+                      className="mt-6 w-full rounded-full border border-white/15 px-4 py-3 text-xs font-bold text-white transition hover:border-[#d9c39a]/50 hover:bg-[#d9c39a]/10"
                     >
                       Enquire Now →
                     </button>
@@ -583,10 +583,10 @@ export function PackagesAndContact() {
 
           {/* DOMAIN AND HOSTING */}
 
-          <div className="mt-20 overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-r from-cyan-500/[0.08] via-blue-500/[0.07] to-purple-500/[0.10] p-7 sm:p-10">
+          <div className="mt-20 overflow-hidden rounded-3xl border border-[#d9c39a]/20 bg-gradient-to-r from-cyan-500/[0.08] via-blue-500/[0.07] to-purple-500/[0.10] p-7 sm:p-10">
             <div className="grid gap-8 md:grid-cols-2 md:items-center">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9c39a]">
                   Domain & Hosting
                 </span>
 
@@ -621,8 +621,8 @@ export function PackagesAndContact() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.06] p-5">
-                  <p className="font-bold text-cyan-300">
+                <div className="rounded-2xl border border-[#d9c39a]/20 bg-[#d9c39a]/[0.06] p-5">
+                  <p className="font-bold text-[#d9c39a]">
                     Setup & Management Service
                   </p>
                   <p className="mt-2 text-sm text-zinc-300">
@@ -653,7 +653,7 @@ export function PackagesAndContact() {
 
         <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 md:grid-cols-2 lg:gap-24">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#d9c39a]">
               Let's Work Together
             </span>
 
@@ -669,19 +669,19 @@ export function PackagesAndContact() {
               Let's create something extraordinary together.
             </p>
 
-            <div className="mt-9 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] p-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-200">What happens next</p>
+            <div className="mt-9 rounded-2xl border border-[#d9c39a]/15 bg-[#d9c39a]/[0.045] p-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#ead9b8]">What happens next</p>
               <div className="mt-5 space-y-5">
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
               </div>
             </div>
 
             <div className="mt-10 space-y-4">
               <a
                 href="mailto:osama@zeyviondigital.com"
-                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-cyan-400/40"
+                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#d9c39a]/40"
               >
                 <p className="text-xs uppercase tracking-widest text-zinc-400">
                   Email Us
@@ -725,7 +725,7 @@ export function PackagesAndContact() {
           <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.015] p-6 backdrop-blur-xl sm:p-9">
             {submitted ? (
               <div className="py-16 text-center">
-                <div className="mb-6 text-5xl text-cyan-400">✓</div>
+                <div className="mb-6 text-5xl text-[#d9c39a]">✓</div>
 
                 <h3 className="text-2xl font-bold text-white">
                   Inquiry Submitted Successfully!
@@ -743,14 +743,14 @@ export function PackagesAndContact() {
                     setSubmitted(false);
                     setSubmitError("");
                   }}
-                  className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm text-white transition hover:border-cyan-400"
+                  className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm text-white transition hover:border-[#d9c39a]"
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
               <>
-                <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#d9c39a]">
                   Project Inquiry
                 </span>
 
@@ -782,7 +782,7 @@ export function PackagesAndContact() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-[#090a0b] px-4 py-4 text-sm text-white outline-none transition focus:border-[#d9c39a]"
                     />
                   </div>
 
@@ -796,7 +796,7 @@ export function PackagesAndContact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-[#d9c39a]"
                     />
                   </div>
 
@@ -810,7 +810,7 @@ export function PackagesAndContact() {
                       onChange={(e) =>
                         changeCurrency(e.target.value as Currency)
                       }
-                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-[#090a0b] px-4 py-4 text-sm text-white outline-none focus:border-[#d9c39a]"
                     >
                       <option value="PKR">Pakistan - PKR</option>
                       <option value="USD">International - USD</option>
@@ -825,7 +825,7 @@ export function PackagesAndContact() {
                       id="selected-package"
                       value={pkg}
                       onChange={(e) => setPkg(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-[#d9c39a]"
                     >
                       {packages.map((p) => (
                         <option
@@ -868,7 +868,7 @@ export function PackagesAndContact() {
                       id="estimated-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
+                      className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-[#d9c39a]"
                     >
                       <option>Not decided yet</option>
                       {currency === "PKR" ? (
@@ -901,14 +901,14 @@ export function PackagesAndContact() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us what you want to build..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-cyan-400"
+                      className="w-full resize-none rounded-xl border border-white/10 bg-black/50 px-4 py-4 text-sm text-white outline-none transition focus:border-[#d9c39a]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-600 py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+                    className="w-full rounded-full bg-gradient-to-r from-[#e8d7b4] to-[#9f8050] py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-[#9f8050]/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
                   >
                     {submitting
                       ? "Submitting Your Inquiry..."
