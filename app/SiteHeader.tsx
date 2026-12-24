@@ -51,7 +51,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <a href="#contact" onClick={() => setOpen(false)} className="lux-button lux-button-gold px-4 py-2.5 text-[10px] sm:text-xs">Enquire <span aria-hidden="true">↗</span></a>
+          <a href={sectionHref("#contact")} onClick={() => setOpen(false)} className="lux-button lux-button-gold px-4 py-2.5 text-[10px] sm:text-xs">Enquire <span aria-hidden="true">↗</span></a>
           <button type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-site-navigation" onClick={() => setOpen((value) => !value)} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.04] text-white transition hover:border-[#29D9FF]/50">
             <span className="text-xl leading-none" aria-hidden="true">{open ? "×" : "☰"}</span>
           </button>
@@ -62,11 +62,11 @@ export function SiteHeader() {
         <nav id="mobile-site-navigation" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#070B20]/98 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 sm:px-2">
             {links.map((link, index) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
+              <Link key={link.href} href={sectionHref(link.href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
                 <span>{link.label}</span><span className="text-[10px] tracking-widest text-[#29D9FF]">0{index + 1} ↗</span>
               </Link>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="lux-button lux-button-gold mt-2 min-h-12 justify-center">Discuss your project <span aria-hidden="true">↗</span></a>
+            <a href={sectionHref("#contact")} onClick={() => setOpen(false)} className="lux-button lux-button-gold mt-2 min-h-12 justify-center">Discuss your project <span aria-hidden="true">↗</span></a>
           </div>
         </nav>
       )}
