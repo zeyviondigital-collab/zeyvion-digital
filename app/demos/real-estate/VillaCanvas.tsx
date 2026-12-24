@@ -48,9 +48,21 @@ function VillaModel() {
         <meshStandardMaterial color="#b8b1a3" roughness={0.85} />
       </mesh>
       {/* main lower volume */}
-      <mesh castShadow receiveShadow position={[0, 1.25, 0]}>
-        <boxGeometry args={[9.4, 2.5, 6.1]} />
+      <mesh castShadow receiveShadow position={[-3.85, 1.25, 0]}>
+        <boxGeometry args={[1.7, 2.5, 6.1]} />
         <meshStandardMaterial color={stone} roughness={0.78} />
+      </mesh>
+      <mesh castShadow receiveShadow position={[3.85, 1.25, 0]}>
+        <boxGeometry args={[1.7, 2.5, 6.1]} />
+        <meshStandardMaterial color={stone} roughness={0.78} />
+      </mesh>
+      <mesh castShadow receiveShadow position={[0, 1.25, -2.9]}>
+        <boxGeometry args={[6.1, 2.5, 0.3]} />
+        <meshStandardMaterial color={stone} roughness={0.78} />
+      </mesh>
+      <mesh receiveShadow position={[0, 0.08, 0]}>
+        <boxGeometry args={[6.1, 0.16, 5.8]} />
+        <meshStandardMaterial color="#b9ad9b" roughness={0.8} />
       </mesh>
       {/* recessed central glazing */}
       <mesh position={[0, 1.45, 3.075]} material={glass}>
@@ -103,11 +115,11 @@ function VillaModel() {
         <meshStandardMaterial color="#c4b9a7" roughness={0.8} />
       </mesh>
       {/* infinity pool */}
-      <mesh position={[-5.15, 0.12, 1.6]}>
+      <mesh position={[-6.9, 0.12, 1.6]}>
         <boxGeometry args={[4.7, 0.16, 5.5]} />
         <meshPhysicalMaterial color="#3d9eaa" roughness={0.12} metalness={0.18} transparent opacity={0.88} />
       </mesh>
-      <mesh position={[-5.15, 0.22, 1.6]}>
+      <mesh position={[-6.9, 0.22, 1.6]}>
         <boxGeometry args={[4.72, 0.05, 5.52]} />
         <meshPhysicalMaterial color="#73c6ce" roughness={0.12} transparent opacity={0.4} />
       </mesh>
