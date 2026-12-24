@@ -783,12 +783,15 @@ export function PackagesAndContact() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="project-name" className="mb-2 block text-xs text-zinc-400">
                       Full Name *
                     </label>
                     <input
+                      id="project-name"
                       type="text"
                       required
+                      maxLength={120}
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
@@ -797,12 +800,15 @@ export function PackagesAndContact() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="project-email" className="mb-2 block text-xs text-zinc-400">
                       Business Email *
                     </label>
                     <input
+                      id="project-email"
                       type="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
@@ -902,7 +908,7 @@ export function PackagesAndContact() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="project-details" className="mb-2 block text-xs text-zinc-400">
                       Project Details *
                     </label>
                     {selectedService && (
@@ -911,8 +917,11 @@ export function PackagesAndContact() {
                       </p>
                     )}
                     <textarea
+                      id="project-details"
                       rows={4}
                       required
+                      minLength={10}
+                      maxLength={6000}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us what you want to build..."
