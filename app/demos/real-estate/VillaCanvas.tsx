@@ -5,18 +5,21 @@ import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
 import { Suspense } from "react";
 import * as THREE from "three";
 
+const stone = "#d6cbbb";
+const darkMetal = "#202a31";
+
 function Palm({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
   return (
     <group position={position} scale={scale}>
       <mesh position={[0, 1.35, 0]} castShadow>
-        <cylinderGeometry args={[0.09, 0.14, 2.7, 10]} />
-        <meshStandardMaterial color="#75543a" roughness={0.9} />
+        <cylinderGeometry args={[0.075, 0.13, 2.7, 12]} />
+        <meshStandardMaterial color="#76563c" roughness={0.9} />
       </mesh>
-      {Array.from({ length: 7 }).map((_, i) => (
-        <group key={i} rotation={[0.15, (i / 7) * Math.PI * 2, -0.5]}>
-          <mesh position={[0.55, 2.65, 0]} rotation={[0, 0, -0.25]} castShadow>
-            <coneGeometry args={[0.22, 1.35, 7]} />
-            <meshStandardMaterial color={i % 2 ? "#315d48" : "#426d50"} roughness={0.85} />
+      {Array.from({ length: 9 }).map((_, i) => (
+        <group key={i} rotation={[0, (i / 9) * Math.PI * 2, -0.48 + (i % 3) * 0.08]}>
+          <mesh position={[0.62, 2.58, 0]} rotation={[0, 0, -0.18]} castShadow>
+            <coneGeometry args={[0.2, 1.55, 8]} />
+            <meshStandardMaterial color={i % 2 ? "#315a45" : "#456f53"} roughness={0.88} />
           </mesh>
         </group>
       ))}
@@ -24,164 +27,228 @@ function Palm({ position, scale = 1 }: { position: [number, number, number]; sca
   );
 }
 
+function Shrub({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
+  return (
+    <group position={position} scale={scale}>
+      {[[-0.22, 0.18, 0], [0.18, 0.2, 0.12], [0, 0.34, -0.12], [0.27, 0.12, -0.2]].map((p, i) => (
+        <mesh key={i} position={p as [number, number, number]} castShadow>
+          <icosahedronGeometry args={[0.3, 1]} />
+          <meshStandardMaterial color={i % 2 ? "#385b45" : "#58765b"} roughness={1} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function VillaModel() {
   const glass = new THREE.MeshPhysicalMaterial({
-    color: "#9db9c4",
-    metalness: 0.18,
-    roughness: 0.08,
-    transmission: 0.22,
+    color: "#a9c4ca",
+    metalness: 0.12,
+    roughness: 0.13,
     transparent: true,
-    opacity: 0.72,
-    thickness: 0.3,
+    opacity: 0.52,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.12,
   });
-  const stone = "#d8d0c2";
-  const dark = "#242b30";
+  const wall = new THREE.MeshStandardMaterial({ color: stone, roughness: 0.72 });
+  const trim = new THREE.MeshStandardMaterial({ color: "#a99e8e", roughness: 0.78 });
+  const metal = new THREE.MeshStandardMaterial({ color: darkMetal, metalness: 0.72, roughness: 0.28 });
+  const warmGlass = new THREE.MeshStandardMaterial({
+    color: "#d6b98a",
+    emissive: "#a86c36",
+    emissiveIntensity: 0.28,
+    roughness: 0.22,
+    metalness: 0.12,
+  });
+
   return (
     <group>
-      {/* landscaped plot and arrival court */}
-      <mesh receiveShadow position={[0, -0.18, 0]}>
-        <boxGeometry args={[19, 0.35, 14]} />
-        <meshStandardMaterial color="#9a9a83" roughness={1} />
+      {/* Ground plane, stone arrival court and planted borders */}
+      <mesh receiveShadow position={[0, -0.2, 0]}>
+        <boxGeometry args={[23, 0.35, 18]} />
+        <meshStandardMaterial color="#777b70" roughness={1} />
       </mesh>
-      <mesh receiveShadow position={[0, 0.015, 4.8]}>
-        <boxGeometry args={[17, 0.08, 4.2]} />
-        <meshStandardMaterial color="#b8b1a3" roughness={0.85} />
+      <mesh receiveShadow position={[0, 0.005, 5.7]}>
+        <boxGeometry args={[18, 0.08, 5.2]} />
+        <meshStandardMaterial color="#b6ad9e" roughness={0.82} />
       </mesh>
-      {/* main lower volume */}
-      <mesh castShadow receiveShadow position={[-3.85, 1.25, 0]}>
-        <boxGeometry args={[1.7, 2.5, 6.1]} />
-        <meshStandardMaterial color={stone} roughness={0.78} />
+      <mesh receiveShadow position={[0, 0.055, -5.1]}>
+        <boxGeometry args={[17, 0.16, 2.4]} />
+        <meshStandardMaterial color="#333d39" roughness={1} />
       </mesh>
-      <mesh castShadow receiveShadow position={[3.85, 1.25, 0]}>
-        <boxGeometry args={[1.7, 2.5, 6.1]} />
-        <meshStandardMaterial color={stone} roughness={0.78} />
+
+      {/* Lower level: recessed glass living pavilion and solid side wings */}
+      <mesh castShadow receiveShadow position={[-3.7, 1.3, 0]}>
+        <boxGeometry args={[1.35, 2.6, 6.6]} />
+        <primitive object={wall} attach="material" />
       </mesh>
-      <mesh castShadow receiveShadow position={[0, 1.25, -2.9]}>
-        <boxGeometry args={[6.1, 2.5, 0.3]} />
-        <meshStandardMaterial color={stone} roughness={0.78} />
+      <mesh castShadow receiveShadow position={[3.7, 1.3, 0]}>
+        <boxGeometry args={[1.35, 2.6, 6.6]} />
+        <primitive object={wall} attach="material" />
       </mesh>
-      <mesh receiveShadow position={[0, 0.08, 0]}>
-        <boxGeometry args={[6.1, 0.16, 5.8]} />
-        <meshStandardMaterial color="#b9ad9b" roughness={0.8} />
+      <mesh castShadow receiveShadow position={[0, 1.3, -3.12]}>
+        <boxGeometry args={[6.1, 2.6, 0.35]} />
+        <primitive object={wall} attach="material" />
       </mesh>
-      {/* recessed central glazing */}
-      <mesh position={[0, 1.45, 3.075]} material={glass}>
-        <boxGeometry args={[5.9, 2.05, 0.06]} />
+      <mesh position={[0, 1.38, 3.34]} material={glass}>
+        <boxGeometry args={[6.05, 2.38, 0.055]} />
       </mesh>
-      {/* dark window mullions */}
-      {[-2.9, -1.45, 0, 1.45, 2.9].map((x) => (
-        <mesh key={x} position={[x, 1.45, 3.12]}>
-          <boxGeometry args={[0.055, 2.1, 0.08]} />
-          <meshStandardMaterial color={dark} metalness={0.55} roughness={0.35} />
+      <mesh position={[0, 0.18, 3.39]} material={metal}>
+        <boxGeometry args={[6.1, 0.12, 0.12]} />
+      </mesh>
+      {[-2.85, -1.42, 0, 1.42, 2.85].map((x) => (
+        <mesh key={x} position={[x, 1.38, 3.42]} material={metal}>
+          <boxGeometry args={[0.055, 2.42, 0.075]} />
         </mesh>
       ))}
-      <mesh position={[0, 0.48, 3.13]}>
-        <boxGeometry args={[5.9, 0.07, 0.08]} />
-        <meshStandardMaterial color="#292e31" metalness={0.5} />
+      <mesh position={[-2.05, 1.34, 3.45]} material={warmGlass}>
+        <boxGeometry args={[1.25, 2.15, 0.025]} />
       </mesh>
-      {/* upper cantilevered floor */}
-      <mesh castShadow receiveShadow position={[0.45, 3.35, -0.05]}>
-        <boxGeometry args={[8.1, 1.8, 5.2]} />
-        <meshStandardMaterial color="#c9c1b3" roughness={0.7} />
+      <mesh position={[2.05, 1.34, 3.45]} material={warmGlass}>
+        <boxGeometry args={[1.25, 2.15, 0.025]} />
       </mesh>
-      <mesh castShadow position={[0.45, 4.32, -0.05]}>
-        <boxGeometry args={[8.55, 0.18, 5.55]} />
-        <meshStandardMaterial color="#333a3d" roughness={0.4} metalness={0.25} />
+
+      {/* Upper cantilevered suite with deep roof overhang */}
+      <mesh castShadow receiveShadow position={[0.35, 3.45, -0.15]}>
+        <boxGeometry args={[8.15, 1.62, 5.15]} />
+        <primitive object={wall} attach="material" />
       </mesh>
-      {/* upper floor glass wall */}
-      <mesh position={[0.45, 3.4, 2.59]} material={glass}>
-        <boxGeometry args={[6.8, 1.45, 0.05]} />
+      <mesh castShadow position={[0.35, 4.34, -0.15]} material={metal}>
+        <boxGeometry args={[8.75, 0.16, 5.72]} />
       </mesh>
-      {[-2.8, -1.1, 0.6, 2.3, 3.7].map((x) => (
-        <mesh key={x} position={[x, 3.4, 2.64]}>
-          <boxGeometry args={[0.055, 1.5, 0.08]} />
-          <meshStandardMaterial color={dark} metalness={0.6} roughness={0.28} />
+      <mesh position={[0.35, 3.48, 2.46]} material={glass}>
+        <boxGeometry args={[6.95, 1.3, 0.06]} />
+      </mesh>
+      {[-2.9, -1.15, 0.6, 2.35, 3.62].map((x) => (
+        <mesh key={x} position={[x, 3.48, 2.52]} material={metal}>
+          <boxGeometry args={[0.055, 1.42, 0.08]} />
         </mesh>
       ))}
-      {/* architectural side fins and entrance */}
-      {[-4.45, 4.45].map((x) => (
-        <mesh key={x} castShadow position={[x, 1.55, 0.1]}>
-          <boxGeometry args={[0.28, 3.1, 6.25]} />
-          <meshStandardMaterial color="#aaa394" roughness={0.9} />
+      <mesh position={[0.35, 2.78, 2.57]} material={metal}>
+        <boxGeometry args={[7.05, 0.055, 0.1]} />
+      </mesh>
+      {/* Side glazing creates a visible corner window */}
+      <mesh position={[4.48, 3.45, -0.1]} material={glass}>
+        <boxGeometry args={[0.055, 1.3, 4.15]} />
+      </mesh>
+      {[-1.55, 0.1, 1.65].map((z) => (
+        <mesh key={z} position={[4.53, 3.45, z]} material={metal}>
+          <boxGeometry args={[0.08, 1.4, 0.055]} />
         </mesh>
       ))}
-      <mesh castShadow position={[-2.9, 1.15, 3.14]}>
-        <boxGeometry args={[1.05, 2.2, 0.12]} />
-        <meshStandardMaterial color="#594b3d" roughness={0.5} />
-      </mesh>
-      {/* floating terrace */}
-      <mesh castShadow receiveShadow position={[0.6, 0.22, 4.05]}>
-        <boxGeometry args={[8.2, 0.25, 2.2]} />
-        <meshStandardMaterial color="#c4b9a7" roughness={0.8} />
-      </mesh>
-      {/* infinity pool */}
-      <mesh position={[-6.9, 0.12, 1.6]}>
-        <boxGeometry args={[4.7, 0.16, 5.5]} />
-        <meshPhysicalMaterial color="#3d9eaa" roughness={0.12} metalness={0.18} transparent opacity={0.88} />
-      </mesh>
-      <mesh position={[-6.9, 0.22, 1.6]}>
-        <boxGeometry args={[4.72, 0.05, 5.52]} />
-        <meshPhysicalMaterial color="#73c6ce" roughness={0.12} transparent opacity={0.4} />
-      </mesh>
-      {/* stone walkway */}
-      {[-2.6, -1.25, 0.1, 1.45].map((z) => (
-        <mesh key={z} position={[5.25, 0.08, z]}>
-          <boxGeometry args={[2.1, 0.12, 0.95]} />
-          <meshStandardMaterial color="#d6cbbb" roughness={0.85} />
+      {/* Slender columns, balcony edge and warm soffit */}
+      {[-3.45, 3.45].map((x) => (
+        <mesh key={x} castShadow position={[x, 1.42, 3.65]} material={metal}>
+          <boxGeometry args={[0.12, 2.8, 0.14]} />
         </mesh>
       ))}
-      {/* palms, planters and greenery */}
-      <Palm position={[-7.4, 0, -3.5]} scale={1.15} />
-      <Palm position={[7.2, 0, -3.6]} scale={0.95} />
-      <Palm position={[-7.6, 0, 5]} scale={0.8} />
-      {Array.from({ length: 8 }).map((_, i) => (
-        <mesh key={i} position={[-7.1 + i * 0.72, 0.34, -5.4]} castShadow>
-          <sphereGeometry args={[0.38, 12, 10]} />
-          <meshStandardMaterial color={i % 2 ? "#45664c" : "#587454"} roughness={1} />
+      <mesh position={[0.4, 2.62, 4.1]} material={metal}>
+        <boxGeometry args={[7.8, 0.06, 0.06]} />
+      </mesh>
+      <mesh position={[0.4, 2.88, 3.95]}>
+        <boxGeometry args={[7.8, 0.42, 0.08]} />
+        <meshStandardMaterial color="#b69a70" emissive="#8a6338" emissiveIntensity={0.18} />
+      </mesh>
+
+      {/* Entrance portal and layered stone terrace */}
+      <mesh castShadow position={[-2.9, 1.25, 3.58]}>
+        <boxGeometry args={[1.05, 2.35, 0.18]} />
+        <meshStandardMaterial color="#4d4034" roughness={0.48} />
+      </mesh>
+      <mesh castShadow receiveShadow position={[0.4, 0.2, 4.45]}>
+        <boxGeometry args={[9.2, 0.28, 2.35]} />
+        <primitive object={trim} attach="material" />
+      </mesh>
+      <mesh castShadow receiveShadow position={[5.15, 0.1, 0.6]}>
+        <boxGeometry args={[2.2, 0.16, 7.1]} />
+        <primitive object={trim} attach="material" />
+      </mesh>
+      {/* Stepping stones with deliberate spacing */}
+      {[-2.7, -1.35, 0, 1.35, 2.7].map((z) => (
+        <mesh key={z} position={[5.5, 0.19, z]} castShadow receiveShadow>
+          <boxGeometry args={[1.45, 0.12, 0.82]} />
+          <meshStandardMaterial color="#d6cbbb" roughness={0.78} />
         </mesh>
       ))}
-      {/* warm architectural lights */}
-      {[-3.7, -1.9, 1.9, 3.7].map((x) => (
-        <pointLight key={x} position={[x, 1.7, 3.7]} color="#ffd9a0" intensity={7} distance={4} />
+
+      {/* Infinity pool, coping and water surface */}
+      <mesh receiveShadow position={[-7.25, 0.02, 1.4]}>
+        <boxGeometry args={[5.1, 0.3, 6.4]} />
+        <meshStandardMaterial color="#a89d8d" roughness={0.8} />
+      </mesh>
+      <mesh position={[-7.25, 0.2, 1.4]}>
+        <boxGeometry args={[4.82, 0.07, 6.12]} />
+        <meshPhysicalMaterial color="#3c8994" roughness={0.12} metalness={0.2} clearcoat={1} clearcoatRoughness={0.05} />
+      </mesh>
+      <mesh position={[-7.25, 0.245, 1.4]}>
+        <boxGeometry args={[4.7, 0.025, 5.98]} />
+        <meshPhysicalMaterial color="#86cbd0" roughness={0.08} transparent opacity={0.36} />
+      </mesh>
+
+      {/* Layered planting, palms and sculptural garden */}
+      <Palm position={[-9, 0, -4.4]} scale={1.05} />
+      <Palm position={[8.2, 0, -4.1]} scale={0.92} />
+      <Palm position={[-9.3, 0, 5.7]} scale={0.78} />
+      {Array.from({ length: 10 }).map((_, i) => (
+        <Shrub key={i} position={[-7.6 + i * 0.78, 0.05, -5.65]} scale={0.8 + (i % 3) * 0.12} />
+      ))}
+      {[-5.6, -3.9, 3.7, 5.4].map((x) => (
+        <mesh key={x} position={[x, 0.38, 5.1]} castShadow>
+          <cylinderGeometry args={[0.34, 0.42, 0.72, 16]} />
+          <meshStandardMaterial color="#353c38" roughness={0.86} />
+        </mesh>
+      ))}
+
+      {/* Warm architectural lighting */}
+      {[-3.2, -1.5, 1.5, 3.2].map((x) => (
+        <pointLight key={x} position={[x, 1.5, 3.8]} color="#ffd7a0" intensity={3.5} distance={4.5} />
       ))}
     </group>
   );
 }
 
 export default function VillaCanvas({ view = "arrival" }: { view?: "arrival" | "pool" | "elevated" }) {
+  const cameraPosition =
+    view === "pool" ? [-13, 6.8, 13] : view === "elevated" ? [8, 15, 13] : [11, 8, 15];
+
   return (
     <Canvas
       shadows
-      dpr={[1, 1.35]}
-      camera={{ position: view === "pool" ? [-14, 7, 12] : view === "elevated" ? [10, 17, 13] : [13, 9, 16], fov: 36, near: 0.1, far: 100 }}
+      dpr={[1, 1.25]}
+      camera={{ position: cameraPosition, fov: 34, near: 0.1, far: 100 }}
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
     >
       <color attach="background" args={["#101923"]} />
-      <fog attach="fog" args={["#101923", 24, 55]} />
-      <ambientLight intensity={0.85} />
+      <fog attach="fog" args={["#101923", 30, 62]} />
+      <ambientLight intensity={0.72} />
+      <hemisphereLight args={["#d9e8f2", "#495047", 1.05]} />
       <directionalLight
-        position={[-8, 13, 8]}
-        intensity={3.2}
-        color="#ffe3bd"
+        position={[-9, 15, 10]}
+        intensity={2.5}
+        color="#ffe5c7"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
+        shadow-camera-left={-15}
+        shadow-camera-right={15}
+        shadow-camera-top={15}
+        shadow-camera-bottom={-15}
       />
       <Suspense fallback={null}>
         <VillaModel />
         <Environment preset="sunset" />
       </Suspense>
-      <ContactShadows position={[0, 0.015, 0]} opacity={0.38} scale={24} blur={2.8} far={8} />
+      <ContactShadows position={[0, 0.015, 0]} opacity={0.42} scale={26} blur={2.6} far={9} />
       <OrbitControls
         makeDefault
         target={[0, 1.5, 0]}
         minDistance={10}
-        maxDistance={29}
+        maxDistance={28}
         minPolarAngle={0.35}
         maxPolarAngle={1.48}
         enablePan={false}
-        rotateSpeed={0.55}
-        zoomSpeed={0.7}
+        rotateSpeed={0.5}
+        zoomSpeed={0.65}
       />
     </Canvas>
   );
