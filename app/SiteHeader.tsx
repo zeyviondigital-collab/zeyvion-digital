@@ -8,6 +8,7 @@ const links = [
   { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },
   { href: "#packages", label: "Packages" },
+  { href: "#faqs", label: "FAQs" },
 ];
 
 export function SiteHeader() {
