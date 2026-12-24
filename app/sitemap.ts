@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/demos/ecommerce",
     "/demos/saas-dashboard",
     "/demos/ai-automation",
+    "/demos/brand-identity",
     "/portfolio",
   ];
 
