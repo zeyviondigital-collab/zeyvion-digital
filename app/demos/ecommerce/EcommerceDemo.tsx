@@ -3,13 +3,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
 const products=[
-{id:1,name:"Arc Desk Lamp",category:"Lighting",price:189,detail:"Brushed aluminium · Warm LED",tag:"Bestseller",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1100&q=85"},
+{id:1,name:"Arc Desk Lamp",category:"Lighting",price:189,detail:"Brushed aluminium · Warm LED",tag:"Bestseller",image:"https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1100&q=85"},
 {id:2,name:"Forma Lounge Chair",category:"Furniture",price:649,detail:"Sculpted oak · Natural linen",tag:"Signature",image:"https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1100&q=85"},
 {id:3,name:"Sora Ceramic Vase",category:"Objects",price:89,detail:"Hand-finished · Matte ceramic",tag:"Limited edit",image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=1100&q=85"},
 {id:4,name:"Line Side Table",category:"Furniture",price:329,detail:"Solid walnut · Satin finish",tag:"",image:"https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=1100&q=85"},
-{id:5,name:"Halo Pendant",category:"Lighting",price:249,detail:"Soft diffusion · Dimmable",tag:"New arrival",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1100&q=85"},
+{id:5,name:"Halo Pendant",category:"Lighting",price:249,detail:"Soft diffusion · Dimmable",tag:"New arrival",image:"https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&w=1100&q=85"},
 {id:6,name:"Tactile Tray",category:"Objects",price:59,detail:"Cast stone · Organic form",tag:"",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1100&q=85"},
-{id:7,name:"Morrow Lounge",category:"Furniture",price:789,detail:"Soft boucle · Sculptural profile",tag:"Editor's pick",image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1100&q=85"},
+{id:7,name:"Morrow Lounge",category:"Furniture",price:789,detail:"Soft boucle · Sculptural profile",tag:"Editor's pick",image:"https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=1100&q=85"},
 {id:8,name:"Dune Table Light",category:"Lighting",price:159,detail:"Textured glass · Ambient glow",tag:"",image:"https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?auto=format&fit=crop&w=1100&q=85"}];
 const categories=["All","Furniture","Lighting","Objects"];
 export default function EcommerceDemo(){
