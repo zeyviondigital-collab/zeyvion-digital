@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Zeyvion Estates | Immersive Luxury Property Concept",
-  description: "Explore a premium real-estate website concept featuring an interactive 3D villa, curated property presentation and a refined enquiry journey by Zeyvion Digital.",
+  description: "Explore a premium real-estate website concept featuring a photography-led interactive villa tour, curated property presentation and a refined enquiry journey by Zeyvion Digital.",
   robots: {
     index: false,
     follow: true,
