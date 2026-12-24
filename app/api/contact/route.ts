@@ -13,26 +13,59 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const rawBody = await request.text();
 
-    const {
-      name,
-      email,
-      package: projectPackage,
-      budget,
-      message,
-      currency,
-    } = body;
-
-    if (!name || !email || !message) {
+    if (rawBody.length > 16_384) {
       return NextResponse.json(
-        { error: "Name, email and project details are required." },
+        { error: "Your inquiry is too large. Please shorten the project details." },
+        { status: 413 }
+      );
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(rawBody);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return NextResponse.json(
+          { error: "Please submit a valid inquiry." },
+          { status: 400 }
+        );
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json(
+        { error: "Please submit a valid inquiry." },
         { status: 400 }
       );
     }
 
-    const customerEmail = String(email).trim().toLowerCase();
-    const nameParts = String(name).trim().split(/\s+/);
+    const name = typeof body.name === "string"
+      ? body.name.trim().replace(/[\\u0000-\\u001F\\u007F]/g, " ")
+      : "";
+    const customerEmail = typeof body.email === "string"
+      ? body.email.trim().toLowerCase()
+      : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const projectPackage = typeof body.package === "string" ? body.package.trim().slice(0, 150) : "";
+    const budget = typeof body.budget === "string" ? body.budget.trim().slice(0, 100) : "";
+    const currency = body.currency === "PKR" || body.currency === "USD" ? body.currency : "";
+
+    if (
+      name.length < 2 ||
+      name.length > 120 ||
+      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail) ||
+      customerEmail.length > 254 ||
+      message.length < 10 ||
+      message.length > 6000 ||
+      !currency
+    ) {
+      return NextResponse.json(
+        { error: "Please check your name, email, pricing currency and project details, then try again." },
+        { status: 400 }
+      );
+    }
+
+    const nameParts = name.split(/\\s+/);
     const firstname = nameParts.shift() || "";
     const lastname = nameParts.join(" ");
 
