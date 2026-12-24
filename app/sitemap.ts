@@ -9,6 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms-of-service",
     "/refund-policy",
     "/demos/real-estate",
+    "/demos/ecommerce",
+    "/demos/saas-dashboard",
+    "/demos/ai-automation",
     "/portfolio",
   ];
 
