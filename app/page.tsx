@@ -105,71 +105,80 @@ function StudioSection() {
 }
 
 function TrustSection() {
-  const commitments = [
-    {
-      number: "01",
-      title: "Clarity before commitment",
-      description: "You receive a clear project scope, agreed deliverables and pricing before work begins.",
-      detail: "No unclear surprises",
-    },
-    {
-      number: "02",
-      title: "Visible progress",
-      description: "Key milestones and review points help you understand what is being built and what comes next.",
-      detail: "Communication at every stage",
-    },
-    {
-      number: "03",
-      title: "Quality before launch",
-      description: "We review responsive layouts, forms, navigation and essential page details before handover.",
-      detail: "A considered launch checklist",
-    },
-    {
-      number: "04",
-      title: "A proper handover",
-      description: "Project completion includes a clear handover and support terms defined in your proposal.",
-      detail: "Know what happens next",
-    },
+  const steps = [
+    { number: "01", title: "Understand", description: "We learn about your business, audience, goals and the problem your project needs to solve." },
+    { number: "02", title: "Define", description: "You receive a clear scope, deliverables, timeline and quotation to review before work begins." },
+    { number: "03", title: "Create", description: "We develop the agreed experience and share progress at the review points set for your project." },
+    { number: "04", title: "Review & launch", description: "We check the agreed pages and functionality, address feedback and prepare the handover." },
+  ];
+
+  const principles = [
+    { title: "Clear scope", description: "Know what is included, what is optional and what falls outside the agreed scope." },
+    { title: "Transparent costs", description: "Understand project fees and any separate third-party costs before approving the work." },
+    { title: "Responsive by design", description: "Layouts are planned for mobile, tablet and desktop—not just one screen size." },
+    { title: "Direct communication", description: "Discuss your project with the team and keep decisions and next steps clear." },
   ];
 
   return (
-    <section id="why-zeyvion" className="relative overflow-hidden border-y border-white/10 bg-[#090d19] px-5 py-24 sm:px-8 lg:px-12">
-      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
+    <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#080b16] px-5 py-24 sm:px-8 lg:px-12">
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-cyan-500/[0.08] blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-violet-600/[0.09] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
           <div>
-            <span className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-200">The Zeyvion standard</span>
-            <h2 className="mt-7 text-4xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Trust is built into
-              <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-blue-300 to-purple-300 bg-clip-text font-semibold text-transparent">every step.</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.26em] text-cyan-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" /> The Zeyvion approach
+            </span>
+            <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+              A better digital partner starts with
+              <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-blue-300 to-violet-300 bg-clip-text text-transparent">a clearer process.</span>
             </h2>
           </div>
-          <p className="max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
-            Choosing a digital partner should feel clear, not uncertain. Our approach is designed around transparent expectations, thoughtful communication and a careful finish—so you know what you are investing in.
+          <p className="max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
+            Trust should come from knowing who you are working with, what you are paying for and what happens next. We make those details part of the project—not an afterthought.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2">
-          {commitments.map((item) => (
-            <article key={item.number} className="group bg-[#0d1322] p-7 transition hover:bg-[#111b2d] sm:p-9">
+        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <article key={step.number} className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.055] sm:p-7">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold tracking-[0.25em] text-cyan-300">{item.number} / 04</span>
-                <span className="h-px w-12 bg-gradient-to-r from-cyan-300/70 to-transparent transition-all group-hover:w-20" />
+                <span className="text-[11px] font-bold tracking-[0.22em] text-cyan-200">{step.number} / 04</span>
+                <span className="h-px w-10 bg-gradient-to-r from-cyan-300/70 to-transparent" />
               </div>
-              <h3 className="mt-7 text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
-              <p className="mt-3 max-w-md text-sm leading-7 text-slate-300">{item.description}</p>
-              <p className="mt-6 text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200/80">{item.detail}</p>
+              <h3 className="mt-8 text-xl font-semibold text-white">{step.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">{step.description}</p>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-20 grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div>
-            <p className="text-sm font-semibold text-white">Want to know exactly what your project includes?</p>
-            <p className="mt-2 text-xs leading-6 text-slate-400">Explore package details or send us your brief before making a decision.</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-violet-200">Built around your confidence</p>
+            <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">The details that make working together easier.</h3>
+            <p className="mt-5 text-sm leading-7 text-slate-300">A professional experience is more than a polished screen. It is clear expectations, thoughtful execution and a handover that explains what comes next.</p>
+            <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#090d19] transition hover:bg-cyan-100">Talk about your project <span className="ml-3">↗</span></a>
           </div>
-          <a href="#packages" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-cyan-300/35 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/10">View transparent packages <span className="ml-3">↗</span></a>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {principles.map((item, index) => (
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0d1322]/90 p-6">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-violet-200">0{index + 1} / PRINCIPLE</span>
+                <h4 className="mt-4 text-lg font-semibold text-white">{item.title}</h4>
+                <p className="mt-2 text-sm leading-7 text-slate-300">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16 overflow-hidden rounded-3xl border border-cyan-200/20 bg-gradient-to-r from-cyan-300/[0.09] via-blue-400/[0.07] to-violet-400/[0.09] p-7 sm:p-10">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-100">Explore our design direction</span>
+              <h3 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">See a concept experience in action.</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">Our showcase includes concept demonstrations created to illustrate design and functionality. They are examples of our approach, not claimed client projects or customer results.</p>
+            </div>
+            <a href="/demos/real-estate" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-cyan-100 hover:bg-black/35">View concept demo <span className="ml-3">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -184,7 +193,9 @@ export default function HomePage() {
       <main>
         <HeroAndShowcase />
 
-        <StudioSection />\n\n        <TrustSection />
+        <StudioSection />
+
+        <TrustSection />
 
         <div id="work" className="scroll-mt-24">
           <WorkAndServices />
