@@ -164,14 +164,14 @@ export function WorkAndServices() {
                 key={project.number}
                 className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.gradient} bg-[#0B1128] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
-                <div className="relative h-56 sm:h-64 overflow-hidden">
+                <div className="relative h-56 sm:h-64 overflow-hidden bg-[#080B20]">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     quality={75}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="object-contain object-center group-hover:scale-[1.025] transition-transform duration-700"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050716] via-[#050716]/15 to-transparent" />
@@ -254,7 +254,7 @@ export function WorkAndServices() {
                 href="#contact"
                 className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
-                <div className="relative h-52 sm:h-56 overflow-hidden">
+                <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080B20]">
                   <Image
                     src={service.image}
                     alt={service.title}
