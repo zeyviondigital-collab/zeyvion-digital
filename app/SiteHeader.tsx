@@ -35,7 +35,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <a href="#contact" className="rounded-full border border-cyan-300/35 bg-cyan-300/10 px-3.5 py-2.5 text-[11px] font-bold text-cyan-100 transition hover:bg-cyan-300/20 sm:px-4 sm:text-xs">
+          <a href="#contact" onClick={() => setOpen(false)} className="rounded-full border border-cyan-300/35 bg-cyan-300/10 px-3.5 py-2.5 text-[11px] font-bold text-cyan-100 transition hover:bg-cyan-300/20 sm:px-4 sm:text-xs">
             Contact
           </a>
           <button
