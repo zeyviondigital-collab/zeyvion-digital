@@ -10,8 +10,8 @@ const projects = [
       "Modern, responsive and high-performance websites designed to turn visitors into customers.",
     icon: "🌐",
     image: "/website-project.png",
-    gradient: "from-blue-600/30 via-cyan-500/10 to-transparent",
-    glow: "group-hover:shadow-cyan-500/20",
+    gradient: "from-[#b99b68]/30 via-[#d9c39a]/10 to-transparent",
+    glow: "group-hover:shadow-[#d9c39a]/20",
   },
   {
     number: "02",
@@ -21,8 +21,8 @@ const projects = [
       "Smart AI assistants, automated workflows and intelligent business solutions.",
     icon: "🤖",
     image: "/ai-automation.png",
-    gradient: "from-violet-600/35 via-purple-500/10 to-transparent",
-    glow: "group-hover:shadow-purple-500/20",
+    gradient: "from-[#b99b68]/35 via-[#9f8050]/10 to-transparent",
+    glow: "group-hover:shadow-[#9f8050]/20",
   },
   {
     number: "03",
@@ -32,8 +32,8 @@ const projects = [
       "Professional online stores, product experiences and e-commerce systems.",
     icon: "🛍️",
     image: "/ecommerce.png",
-    gradient: "from-cyan-500/25 via-blue-500/10 to-transparent",
-    glow: "group-hover:shadow-blue-500/20",
+    gradient: "from-[#d9c39a]/25 via-[#b99b68]/10 to-transparent",
+    glow: "group-hover:shadow-[#b99b68]/20",
   },
   {
     number: "04",
@@ -43,8 +43,8 @@ const projects = [
       "Memorable brand identities, logos and marketing creatives for growing businesses.",
     icon: "🎨",
     image: "/branding.png",
-    gradient: "from-fuchsia-600/30 via-purple-500/10 to-transparent",
-    glow: "group-hover:shadow-fuchsia-500/20",
+    gradient: "from-[#9f8050]/30 via-[#9f8050]/10 to-transparent",
+    glow: "group-hover:shadow-[#9f8050]/20",
   },
 ];
 
@@ -121,8 +121,8 @@ export function WorkAndServices() {
         id="work"
         className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 overflow-hidden"
       >
-        <div className="absolute top-10 right-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/15 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 right-0 w-96 h-96 bg-[#9f8050]/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#d9c39a]/15 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="relative">
           <p className="text-xs uppercase tracking-[0.3em] text-[#d9c39a] mb-3">
@@ -133,7 +133,7 @@ export function WorkAndServices() {
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
               Digital Solutions.
               <br />
-              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#d9c39a] via-[#b99b68] to-[#9f8050] bg-clip-text text-transparent">
                 Real Possibilities.
               </span>
             </h2>
@@ -145,7 +145,7 @@ export function WorkAndServices() {
           </div>
 
           {/* Optimized Showcase Image */}
-          <div className="relative mb-10 overflow-hidden rounded-3xl border border-purple-400/30 shadow-2xl shadow-purple-900/20">
+          <div className="relative mb-10 overflow-hidden rounded-3xl border border-[#9f8050]/30 shadow-2xl shadow-[#9f8050]/20">
             <Image
               src="/work-showcase.png"
               alt="Zeyvion Digital creative project showcase"
@@ -186,7 +186,7 @@ export function WorkAndServices() {
                 </div>
 
                 <div className="relative p-7 sm:p-10 pt-5">
-                  <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-cyan-400/10 blur-[70px] group-hover:bg-purple-400/20 transition duration-500" />
+                  <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-[#d9c39a]/10 blur-[70px] group-hover:bg-[#9f8050]/20 transition duration-500" />
 
                   <div className="relative">
                     <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
@@ -209,7 +209,7 @@ export function WorkAndServices() {
 
                     <a
                       href="#contact"
-                      className="text-sm text-cyan-300 hover:text-white transition"
+                      className="text-sm text-[#d9c39a] hover:text-white transition"
                     >
                       Start a Project →
                     </a>
@@ -224,13 +224,13 @@ export function WorkAndServices() {
       {/* Services Section */}
       <section
         id="services"
-        className="relative border-y border-purple-400/20 bg-gradient-to-b from-[#111214] via-[#0a0b0c] to-[#101112] py-20 sm:py-28 overflow-hidden"
+        className="relative border-y border-[#9f8050]/20 bg-gradient-to-b from-[#111214] via-[#0a0b0c] to-[#101112] py-20 sm:py-28 overflow-hidden"
       >
-        <div className="absolute left-0 top-1/3 w-96 h-96 bg-blue-600/20 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute right-0 bottom-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute left-0 top-1/3 w-96 h-96 bg-[#b99b68]/20 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#9f8050]/20 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 mb-3">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#d9c39a] mb-3">
             Our Expertise
           </p>
 
@@ -252,7 +252,7 @@ export function WorkAndServices() {
               <a
                 key={service.num}
                 href="#contact"
-                className="group relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-[#9f8050]/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-[#d9c39a]/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden">
                   <Image
@@ -276,7 +276,7 @@ export function WorkAndServices() {
                 </div>
 
                 <div className="relative p-7 pt-2">
-                  <h3 className="text-xl font-semibold text-white group-hover:text-cyan-300 transition">
+                  <h3 className="text-xl font-semibold text-white group-hover:text-[#d9c39a] transition">
                     {service.title}
                   </h3>
 
@@ -284,7 +284,7 @@ export function WorkAndServices() {
                     {service.desc}
                   </p>
 
-                  <div className="mt-7 text-xs text-cyan-300 group-hover:text-purple-300 transition">
+                  <div className="mt-7 text-xs text-[#d9c39a] group-hover:text-[#9f8050] transition">
                     Explore Service ↗
                   </div>
                 </div>
@@ -292,9 +292,9 @@ export function WorkAndServices() {
             ))}
           </div>
 
-          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-[#d9c39a]/30 bg-gradient-to-r from-purple-700/30 via-blue-700/20 to-cyan-600/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-[#d9c39a]/30 bg-gradient-to-r from-[#9f8050]/30 via-[#b99b68]/20 to-[#d9c39a]/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <p className="text-cyan-300 text-xs tracking-widest uppercase">
+              <p className="text-[#d9c39a] text-xs tracking-widest uppercase">
                 Have a Project in Mind?
               </p>
 
@@ -309,7 +309,7 @@ export function WorkAndServices() {
 
             <a
               href="#contact"
-              className="px-7 py-4 rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white text-sm font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition"
+              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#9f8050] via-[#b99b68] to-[#d9c39a] text-white text-sm font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition"
             >
               Discuss Your Project →
             </a>
