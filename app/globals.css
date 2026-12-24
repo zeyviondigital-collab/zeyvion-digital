@@ -115,3 +115,69 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Zeyvion project journey */
+.journey-rail {
+  display: none;
+}
+
+.journey-reveal {
+  transform-origin: center bottom;
+  animation: journey-card-enter 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.journey-reveal:nth-child(2) { animation-delay: 80ms; }
+.journey-reveal:nth-child(3) { animation-delay: 160ms; }
+.journey-reveal:nth-child(4) { animation-delay: 240ms; }
+
+@keyframes journey-card-enter {
+  from { opacity: .55; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 1024px) {
+  .journey-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 12px;
+    position: relative;
+  }
+
+  .journey-rail::before {
+    content: "";
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(103,232,249,.12), rgba(103,232,249,.8), rgba(196,181,253,.8), rgba(196,181,253,.12));
+  }
+
+  .journey-rail-step {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .journey-rail-step span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(165,243,252,.38);
+    border-radius: 9999px;
+    background: #0b1220;
+    color: #a5f3fc;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    box-shadow: 0 0 24px rgba(34,211,238,.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-reveal {
+    animation: none;
+  }
+}
