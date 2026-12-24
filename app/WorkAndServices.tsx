@@ -231,7 +231,7 @@ export function WorkAndServices() {
       {/* Services Section */}
       <section
         id="services"
-        className="relative border-y border-[#5146E8]/20 bg-gradient-to-b from-[#0B1128] via-[#0a0b0c] to-[#101112] py-20 sm:py-28 overflow-hidden"
+        className="relative border-y border-[#5146E8]/20 bg-gradient-to-b from-[#0B1128] via-[#080D20] to-[#0B1128] py-20 sm:py-28 overflow-hidden"
       >
         <div className="absolute left-0 top-1/3 w-96 h-96 bg-[#8B43FF]/20 blur-[140px] rounded-full pointer-events-none" />
         <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#5146E8]/20 blur-[140px] rounded-full pointer-events-none" />
@@ -259,7 +259,7 @@ export function WorkAndServices() {
               <a
                 key={service.num}
                 href="#contact"
-                className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#111B3A] to-[#080B20] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080B20]">
                   <Image
@@ -268,7 +268,7 @@ export function WorkAndServices() {
                     fill
                     quality={75}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="object-contain object-center p-3 group-hover:scale-[1.025] transition-transform duration-700"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050716] via-[#050716]/15 to-transparent" />
