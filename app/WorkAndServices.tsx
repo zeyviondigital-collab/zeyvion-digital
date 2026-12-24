@@ -141,8 +141,7 @@ export function WorkAndServices() {
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
-              Technology, creativity and innovation combined to help
-              businesses build a stronger digital presence.
+              Explore capabilities that solve practical business needs—from a credible first website to connected digital systems.
             </p>
           </div>
 
@@ -179,7 +178,7 @@ export function WorkAndServices() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050716] via-[#050716]/15 to-transparent" />
 
                   <span className="absolute top-4 left-4 text-xs tracking-[0.2em] text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
-                    PROJECT TYPE / {project.number}
+                    CAPABILITY / {project.number}
                   </span>
 
                   <span className="absolute bottom-4 right-5 text-4xl drop-shadow-lg">
@@ -213,7 +212,7 @@ export function WorkAndServices() {
                       href="#contact"
                       className="text-sm text-[#29D9FF] hover:text-white transition"
                     >
-                      Start a Project →
+                      Discuss this capability →
                     </a>
                   </div>
                 </div>
