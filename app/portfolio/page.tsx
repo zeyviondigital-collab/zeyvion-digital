@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteHeader } from "../SiteHeader";
 
 const concepts = [
   {
@@ -55,6 +56,7 @@ export const metadata = {
 export default function PortfolioPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#050716] text-white">
+      <SiteHeader />
       <section className="relative isolate overflow-hidden border-b border-white/10 px-4 pb-16 pt-20 sm:px-6 sm:pb-24 sm:pt-28">
         <div className="pointer-events-none absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-[#5146E8]/20 blur-[130px]" />
         <div className="pointer-events-none absolute -bottom-40 -left-24 h-[28rem] w-[28rem] rounded-full bg-[#29D9FF]/10 blur-[130px]" />
@@ -121,6 +123,18 @@ export default function PortfolioPage() {
           <Link href="/#contact" className="lux-button lux-button-gold min-h-12 shrink-0">Start a conversation ↗</Link>
         </div>
       </section>
+
+      <footer className="border-t border-white/10 bg-[#050716] px-4 py-8 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+          <p className="text-xs text-white/40">© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
+          <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/45">
+            <Link href="/privacy-policy" className="transition hover:text-[#29D9FF]">Privacy</Link>
+            <Link href="/terms-of-service" className="transition hover:text-[#29D9FF]">Terms</Link>
+            <Link href="/refund-policy" className="transition hover:text-[#29D9FF]">Refunds</Link>
+            <Link href="/#contact" className="transition hover:text-[#29D9FF]">Contact</Link>
+          </nav>
+        </div>
+      </footer>
     </main>
   );
 }
