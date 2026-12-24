@@ -1,4 +1,5 @@
 import ImmersiveVilla from "./ImmersiveVilla";
+import EstateHeader from "./EstateHeader";
 import Link from "next/link";
 
 export const metadata = {
@@ -81,26 +82,8 @@ export default function RealEstateDemo({
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080b18]/90 backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <Link href="/demos/real-estate" className="group flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d8bd8a]/40 bg-gradient-to-br from-[#d8bd8a]/20 to-purple-500/10 text-lg text-[#e8d3a6]">Z</span>
-            <span>
-              <span className="block text-sm font-semibold tracking-[0.2em] text-white">ZEYVION</span>
-              <span className="mt-0.5 block text-[9px] tracking-[0.38em] text-[#d8bd8a]">ESTATES</span>
-            </span>
-          </Link>
-          <nav aria-label="Main navigation" className="hidden items-center gap-9 text-xs font-medium text-slate-300 lg:flex">
-            <a href="#collection" className="transition hover:text-[#e8d3a6]">The collection</a>
-            <a href="#philosophy" className="transition hover:text-[#e8d3a6]">Our philosophy</a>
-            <a href="#experience" className="transition hover:text-[#e8d3a6]">The experience</a>
-            <a href="#client-notes" className="transition hover:text-[#e8d3a6]">Client notes</a>
-          </nav>
-          <Link href="/#contact" className="rounded-full border border-[#d8bd8a]/50 bg-[#d8bd8a]/[0.07] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ead7b1] transition hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-100">
-            Private enquiry <span aria-hidden="true" className="ml-2">↗</span>
-          </Link>
-        </div>
-      </header>
+      <EstateHeader />
+
 
       <ImmersiveVilla />
 
