@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const links = [
   { href: "#about-studio-section", label: "Studio" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },
   { href: "#packages", label: "Packages" },
@@ -41,7 +42,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="lux-nav-link">{link.label}</a>
+            <Link key={link.href} href={link.href} className="lux-nav-link">{link.label}</Link>
           ))}
           <a href="#contact" className="lux-button lux-button-gold">Start a project <span aria-hidden="true">↗</span></a>
         </nav>
@@ -58,7 +59,7 @@ export function SiteHeader() {
         <nav id="mobile-site-navigation" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#070B20]/98 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 sm:px-2">
             {links.map((link, index) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
                 <span>{link.label}</span><span className="text-[10px] tracking-widest text-[#29D9FF]">0{index + 1} ↗</span>
               </a>
             ))}
