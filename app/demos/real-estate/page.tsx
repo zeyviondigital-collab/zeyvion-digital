@@ -1,3 +1,4 @@
+import ImmersiveVilla from "./ImmersiveVilla";
 import Link from "next/link";
 
 const properties = [
@@ -86,44 +87,7 @@ export default function RealEstateDemo({
         </div>
       </header>
 
-      <section className="relative isolate min-h-[700px] overflow-hidden border-b border-white/10 sm:min-h-[790px]">
-        <div className="absolute inset-0 -z-30 bg-cover bg-[center_55%]" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90')" }} />
-        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#080b18] via-[#080b18]/85 to-[#080b18]/20" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080b18] via-transparent to-[#080b18]/35" />
-        <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-96 w-96 rounded-full bg-purple-600/20 blur-[140px]" />
-        <div className="mx-auto flex min-h-[700px] max-w-7xl items-center px-5 py-24 sm:min-h-[790px] sm:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#d8bd8a]/30 bg-[#0b111b]/55 px-4 py-2.5 backdrop-blur-xl">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,.9)]" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#ead7b1]">A more considered way to live</span>
-            </div>
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.38em] text-cyan-200">Exceptional places. Enduring perspective.</p>
-            <h1 className="text-5xl font-light leading-[1.05] tracking-[-0.045em] text-white sm:text-7xl lg:text-[88px]">
-              Discover the art<br />of <span className="bg-gradient-to-r from-[#f0dfbd] via-[#d8bd8a] to-cyan-200 bg-clip-text font-semibold text-transparent">living well.</span>
-            </h1>
-            <p className="mt-8 max-w-xl text-base leading-8 text-slate-200/80 sm:text-lg">
-              A curated world of remarkable residences, thoughtful guidance and distinctive addresses — chosen around the way you want to live.
-            </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <a href="#collection" className="inline-flex items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#e5d0a2] to-[#b99a63] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#111827] shadow-[0_12px_40px_rgba(216,189,138,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_45px_rgba(216,189,138,.3)]">
-                Explore residences <span aria-hidden="true">↘</span>
-              </a>
-              <a href="#philosophy" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.04] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur transition hover:border-cyan-300/50 hover:bg-cyan-300/10">
-                Discover our approach
-              </a>
-            </div>
-            <div className="mt-16 grid max-w-xl grid-cols-3 gap-5 border-t border-white/20 pt-7">
-              <div><p className="text-2xl font-light text-white sm:text-3xl">01<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Curated homes</p></div>
-              <div><p className="text-2xl font-light text-white sm:text-3xl">02<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Personal guidance</p></div>
-              <div><p className="text-2xl font-light text-white sm:text-3xl">03<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Distinctive living</p></div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute bottom-8 right-8 hidden text-right lg:block">
-          <p className="text-[9px] uppercase tracking-[0.3em] text-white/55">Architecture · Place · Perspective</p>
-          <p className="mt-2 text-[10px] tracking-[0.22em] text-[#e8d3a6]">PORTFOLIO CONCEPT / 001</p>
-        </div>
-      </section>
+      <ImmersiveVilla />
 
       <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-5 sm:px-8">
         <form action="/demos/real-estate#collection" method="get" className="grid gap-4 rounded-2xl border border-white/10 bg-[#111a2a]/95 p-5 shadow-[0_25px_90px_rgba(0,0,0,.45)] backdrop-blur-2xl sm:grid-cols-[1.1fr_.9fr_auto] sm:items-end sm:p-7">
