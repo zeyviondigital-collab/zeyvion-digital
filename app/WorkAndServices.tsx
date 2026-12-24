@@ -208,12 +208,12 @@ export function WorkAndServices() {
                       ZEYVION DIGITAL
                     </span>
 
-                    <a
-                      href="#contact"
+                    <ServiceInquiryLink
+                      serviceName={project.title}
                       className="text-sm text-[#29D9FF] hover:text-white transition"
                     >
                       Discuss this capability →
-                    </a>
+                    </ServiceInquiryLink>
                   </div>
                 </div>
               </div>
@@ -314,12 +314,12 @@ export function WorkAndServices() {
               </p>
             </div>
 
-            <a
-              href="#contact"
-              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] text-[#17140f] text-sm font-bold hover:scale-105 hover:shadow-[0_12px_34px_rgba(217,195,154,0.2)] transition"
+            <ServiceInquiryLink
+              serviceName="Custom digital project"
+              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] text-[#17140f] text-sm font-bold hover:scale-105 hover:shadow-[0_12px_34px_rgba(41,160,255,0.2)] transition"
             >
               Discuss Your Project →
-            </a>
+            </ServiceInquiryLink>
           </div>
         </div>
       </section>
