@@ -33,20 +33,20 @@ function StudioSection() {
   return (
     <section
       id="about-studio-section"
-      className="scroll-mt-24 relative overflow-hidden bg-[#080B18] px-5 py-24 sm:px-8 lg:px-12"
+      className="scroll-mt-24 relative overflow-hidden bg-[#090b0e] px-5 py-24 sm:px-8 lg:px-12"
     >
       <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-purple-600/10 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <span className="inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
+          <span className="inline-flex rounded-full border border-[#d9c39a]/25 bg-[#d9c39a]/[0.07] px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#d9c39a]">
             About Our Studio
           </span>
 
           <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             We Build Digital
-            <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[#f0dfbd] via-[#d9c39a] to-[#9f8050] bg-clip-text text-transparent">
               Experiences That Matter.
             </span>
           </h2>
@@ -62,7 +62,7 @@ function StudioSection() {
           {values.map((item) => (
             <div
               key={item.number}
-              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-white/[0.06]"
+              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-[#d9c39a]/40 hover:bg-white/[0.06]"
             >
               <div className="mb-7 flex items-center justify-between">
                 <span className="text-sm font-bold tracking-widest text-cyan-400">
@@ -216,7 +216,7 @@ export default function HomePage() {
 
         <TrustSection />
 
-        <div id="work" className="scroll-mt-24">
+        <div className="scroll-mt-24">
           <WorkAndServices />
         </div>
 
@@ -225,7 +225,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#050711] px-5 py-10 sm:px-8">
+      <footer className="border-t border-white/10 bg-[#060708] px-5 py-10 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div>
             <Link href="/" className="text-2xl font-black text-white">
