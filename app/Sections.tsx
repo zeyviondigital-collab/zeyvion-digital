@@ -270,12 +270,13 @@ export function PackagesAndContact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const [pkg, setPkg] = useState("Business Growth - $479");
+  const [pkg, setPkg] = useState("Business Growth - $479 (USD)");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
   const [message, setMessage] = useState("");
   const [selectedService, setSelectedService] = useState("");
+  const [website, setWebsite] = useState("");
 
   useEffect(() => {
     const handleServiceSelected = (event: Event) => {
@@ -303,8 +304,8 @@ export function PackagesAndContact() {
 
     const defaultPackage =
       value === "PKR"
-        ? "Business Growth - Rs. 44,000"
-        : "Business Growth - $479";
+        ? "Business Growth - Rs. 44,000 (PKR)"
+        : "Business Growth - $479 (USD)";
 
     setPkg(defaultPackage);
     setBudget("Not decided yet");
@@ -331,6 +332,7 @@ export function PackagesAndContact() {
           package: pkg,
           budget,
           message,
+          website,
         }),
       });
 
@@ -348,6 +350,7 @@ export function PackagesAndContact() {
       setBudget("Not decided yet");
       setMessage("");
       setSelectedService("");
+      setWebsite("");
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -578,7 +581,7 @@ export function PackagesAndContact() {
                       type="button"
                       onClick={() =>
                         pickPkg(
-                          `${service.name} - ${formatPrice(price, currency)} ${currency}${service.recurring || ""}`
+                          `${service.name} - ${formatPrice(price, currency)} ${currency}`
                         )
                       }
                       className="mt-6 w-full rounded-full border border-white/15 px-4 py-3 text-xs font-bold text-white transition hover:border-[#29D9FF]/50 hover:bg-[#29D9FF]/10"
@@ -782,6 +785,10 @@ export function PackagesAndContact() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                    <label htmlFor="project-website">Leave this field empty</label>
+                    <input id="project-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                  </div>
                   <div>
                     <label htmlFor="project-name" className="mb-2 block text-xs text-zinc-400">
                       Full Name *
