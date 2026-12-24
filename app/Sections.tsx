@@ -383,11 +383,11 @@ export function PackagesAndContact() {
               Select Your Pricing Currency
             </p>
 
-            <div className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1.5">
+            <div className="flex w-full max-w-[340px] flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:w-auto sm:flex-row sm:rounded-full">
               <button
                 type="button"
                 onClick={() => changeCurrency("PKR")}
-                className={`rounded-full px-6 py-3 text-sm font-bold transition ${
+                className={`w-full rounded-xl px-4 py-3 text-xs font-bold transition sm:w-auto sm:rounded-full sm:px-6 sm:text-sm ${
                   currency === "PKR"
                     ? "bg-gradient-to-r from-cyan-400 to-blue-500 text-[#050711] shadow-lg"
                     : "text-zinc-400 hover:text-white"
@@ -427,7 +427,7 @@ export function PackagesAndContact() {
                 }`}
               >
                 {p.popular && (
-                  <div className="absolute right-5 top-5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-[#050711]">
+                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
                     ★ Most Popular
                   </div>
                 )}
@@ -437,7 +437,7 @@ export function PackagesAndContact() {
                     {p.name}
                   </span>
 
-                  <h3 className="mt-5 text-2xl font-bold text-white">
+                  <h3 className="mt-3 text-2xl font-bold text-white sm:mt-5">
                     {p.title}
                   </h3>
 
