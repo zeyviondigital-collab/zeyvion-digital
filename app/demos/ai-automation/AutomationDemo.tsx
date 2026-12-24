@@ -14,7 +14,6 @@ export default function AutomationDemo(){
  const [runs,setRuns]=useState(0);
  const [showLibrary,setShowLibrary]=useState(false);
  const [runIndex,setRunIndex]=useState(0);
- const [runIndex,setRunIndex]=useState(0);
  useEffect(()=>{ if(!running) return; if(runIndex>=steps.length) { setRunning(false); return; } const timer=window.setTimeout(()=>{ setCompleted(old=>old.includes(steps[runIndex].id)?old:[...old,steps[runIndex].id]); setRunIndex(value=>value+1); },650); return ()=>window.clearTimeout(timer); },[running,runIndex,steps]);
  const addStep=(name:string,icon:string,detail:string)=>{const id=Math.max(0,...steps.map(s=>s.id))+1;setSteps(old=>[...old,{id,icon,name,detail,kind:"Optional step"}]);setSelected(id);setShowLibrary(false);setRunning(false);setCompleted([]);};
  const runDemo=()=>{setCompleted([]);setRunIndex(0);setRunning(true);setRuns(r=>r+1);};
