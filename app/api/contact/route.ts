@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     if (
       name.length < 2 ||
       name.length > 120 ||
-      !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(customerEmail) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) ||
       customerEmail.length > 254 ||
       message.length < 10 ||
       message.length > 6000 ||
