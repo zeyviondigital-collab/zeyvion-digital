@@ -53,6 +53,19 @@ const concepts = [
 export const metadata = {
   title: "Portfolio | Interactive Digital Concepts by Zeyvion Digital",
   description: "Explore five interactive concept experiences by Zeyvion Digital across real estate, e-commerce, SaaS, AI automation and brand identity.",
+  alternates: { canonical: "/portfolio" },
+  openGraph: {
+    title: "Zeyvion Digital Portfolio — Interactive Concept Collection",
+    description: "Explore five interactive digital concepts spanning property experiences, premium commerce, SaaS, automation and brand identity.",
+    url: "https://www.zeyviondigital.com/portfolio",
+    siteName: "Zeyvion Digital",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zeyvion Digital Portfolio",
+    description: "Five interactive digital concept experiences by Zeyvion Digital.",
+  },
 };
 
 export default function PortfolioPage() {
