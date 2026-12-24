@@ -1,4 +1,6 @@
 
+import Image from "next/image";
+
 export function HeroAndShowcase() {
   return (
     <section
@@ -55,14 +57,19 @@ export function HeroAndShowcase() {
         </div>
       </div>
 
-      {/* Showcase Image */}
+      {/* Optimized Showcase Image */}
       <div className="relative mt-16 sm:mt-20 rounded-3xl p-[1px] bg-gradient-to-r from-purple-500 via-cyan-400 to-blue-600 shadow-2xl shadow-purple-500/20 group">
         <div className="relative rounded-3xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080B20]/80 via-transparent to-purple-900/10 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080B20]/80 via-transparent to-purple-900/10 z-10 pointer-events-none" />
 
-          <img
+          <Image
             src="/hero.png.jpg"
             alt="Zeyvion Digital creative studio"
+            width={1600}
+            height={900}
+            priority
+            quality={80}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1200px"
             className="w-full h-[260px] sm:h-[430px] md:h-[560px] object-cover group-hover:scale-[1.03] transition duration-700"
           />
 
