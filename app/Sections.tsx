@@ -669,6 +669,15 @@ export function PackagesAndContact() {
               Let's create something extraordinary together.
             </p>
 
+            <div className="mt-9 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] p-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-200">What happens next</p>
+              <div className="mt-5 space-y-5">
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-cyan-200/30 bg-cyan-200/[0.08] text-xs font-bold text-cyan-100">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
+              </div>
+            </div>
+
             <div className="mt-10 space-y-4">
               <a
                 href="mailto:osama@zeyviondigital.com"
