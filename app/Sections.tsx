@@ -371,8 +371,7 @@ export function PackagesAndContact() {
             </h2>
 
             <p className="mt-6 text-sm leading-7 text-zinc-400 sm:text-base">
-              Transparent packages for businesses in Pakistan and around
-              the world. Choose a plan that matches your goals.
+              Clear starting prices for Pakistan and international projects. Compare what is included, understand separate costs and choose a starting point that fits your goals.
             </p>
           </div>
 
@@ -509,9 +508,7 @@ export function PackagesAndContact() {
           </div>
 
           <p className="mt-8 text-center text-xs leading-6 text-zinc-400">
-            Prices are starting estimates. Final quotations depend on
-            project scope, integrations, content and required functionality.
-            Promotional prices may change.
+            All prices are starting estimates, not a final invoice. Before work begins, you receive a written scope and quotation. Domain, hosting, renewals, paid tools, taxes and payment fees are separate unless your quotation explicitly includes them. No work starts without your approval.
           </p>
 
           {/* EXTRA SERVICES */}
@@ -673,8 +670,8 @@ export function PackagesAndContact() {
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#B8E9FF]">What happens next</p>
               <div className="mt-5 space-y-5">
                 <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#29D9FF]/30 bg-[#29D9FF]/[0.08] text-xs font-bold text-[#29D9FF]">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#29D9FF]/30 bg-[#29D9FF]/[0.08] text-xs font-bold text-[#29D9FF]">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#29D9FF]/30 bg-[#29D9FF]/[0.08] text-xs font-bold text-[#29D9FF]">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#29D9FF]/30 bg-[#29D9FF]/[0.08] text-xs font-bold text-[#29D9FF]">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your project brief is saved in our enquiry system for review.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#29D9FF]/30 bg-[#29D9FF]/[0.08] text-xs font-bold text-[#29D9FF]">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We discuss deliverables, timeline, pricing and any third-party costs before you decide.</p></div></div>
               </div>
             </div>
 
@@ -759,7 +756,7 @@ export function PackagesAndContact() {
                 </h3>
 
                 <p className="mb-8 mt-3 text-sm text-zinc-400">
-                  Share a few details and let's get started.
+                  Share your requirements, preferred budget and goals. We will review your brief and discuss a clear next step before any commitment.
                 </p>
 
                 {submitError && (
@@ -916,7 +913,7 @@ export function PackagesAndContact() {
                   </button>
 
                   <p className="text-center text-[11px] leading-5 text-zinc-400">
-                    Your inquiry will be submitted securely to our CRM.
+                    Your details are sent to our project enquiry system for review. We do not ask for payment card details here. We aim to respond within 24 business hours. You can also email osama@zeyviondigital.com.
                   </p>
                 </form>
               </>
