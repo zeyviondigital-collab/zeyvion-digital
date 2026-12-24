@@ -50,6 +50,12 @@ export async function POST(request: Request) {
     const budget = typeof body.budget === "string" ? body.budget.trim().slice(0, 100) : "";
     const currency = body.currency === "PKR" || body.currency === "USD" ? body.currency : "";
 
+    // Silently accept bot submissions that fill the hidden honeypot field.
+    const website = typeof body.website === "string" ? body.website.trim() : "";
+    if (website) {
+      return NextResponse.json({ success: true, acknowledgementSent: false });
+    }
+
     if (
       name.length < 2 ||
       name.length > 120 ||
