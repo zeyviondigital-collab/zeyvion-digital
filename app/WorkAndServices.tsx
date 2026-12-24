@@ -259,6 +259,7 @@ export function WorkAndServices() {
               <a
                 key={service.num}
                 href="#contact"
+                onClick={() => window.dispatchEvent(new CustomEvent("zeyvion:service-selected", { detail: service.title }))}
                 className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#111B3A] to-[#080B20] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080B20]">
@@ -292,7 +293,7 @@ export function WorkAndServices() {
                   </p>
 
                   <div className="mt-7 text-xs text-[#E7F7FF] group-hover:text-white transition">
-                    Explore Service ↗
+                    Discuss this service ↗
                   </div>
                 </div>
               </a>
