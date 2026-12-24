@@ -354,8 +354,8 @@ export function PackagesAndContact() {
         id="pricing"
         className="relative overflow-hidden bg-[#090b0e] px-4 py-24 sm:px-6 sm:py-32"
       >
-        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
+        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#9f8050]/10 blur-[140px]" />
+        <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-[#d9c39a]/10 blur-[140px]" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center">
@@ -365,7 +365,7 @@ export function PackagesAndContact() {
 
             <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
               The Right Plan for
-              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#d9c39a] via-[#b99b68] to-[#9f8050] bg-clip-text text-transparent">
                 Your Next Big Move.
               </span>
             </h2>
@@ -389,7 +389,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("PKR")}
                 className={`w-full rounded-xl px-4 py-3 text-xs font-bold transition sm:w-auto sm:rounded-full sm:px-6 sm:text-sm ${
                   currency === "PKR"
-                    ? "bg-gradient-to-r from-[#e8d7b4] to-blue-500 text-[#050711] shadow-lg"
+                    ? "bg-gradient-to-r from-[#e8d7b4] to-[#b99b68] text-[#050711] shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -401,7 +401,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("USD")}
                 className={`rounded-full px-6 py-3 text-sm font-bold transition ${
                   currency === "USD"
-                    ? "bg-gradient-to-r from-[#e8d7b4] to-purple-500 text-white shadow-lg"
+                    ? "bg-gradient-to-r from-[#e8d7b4] to-[#9f8050] text-white shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -422,12 +422,12 @@ export function PackagesAndContact() {
                 key={p.name}
                 className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-2 sm:p-8 ${
                   p.popular
-                    ? "border-[#d9c39a]/60 bg-gradient-to-b from-cyan-500/10 via-purple-500/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
+                    ? "border-[#d9c39a]/60 bg-gradient-to-b from-[#d9c39a]/10 via-[#9f8050]/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
                     : "border-white/10 bg-white/[0.035] hover:border-[#d9c39a]/40"
                 }`}
               >
                 {p.popular && (
-                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-[#e8d7b4] to-blue-500 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
+                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-[#e8d7b4] to-[#b99b68] px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
                     ★ Most Popular
                   </div>
                 )}
@@ -498,7 +498,7 @@ export function PackagesAndContact() {
                   }
                   className={`mt-9 w-full rounded-full py-4 text-sm font-bold transition ${
                     p.popular
-                      ? "bg-gradient-to-r from-[#e8d7b4] to-purple-500 text-white shadow-lg shadow-[#9f8050]/20 hover:opacity-90"
+                      ? "bg-gradient-to-r from-[#e8d7b4] to-[#9f8050] text-white shadow-lg shadow-[#9f8050]/20 hover:opacity-90"
                       : "border border-white/15 bg-white/[0.06] text-white hover:border-[#d9c39a]/50 hover:bg-white/10"
                   }`}
                 >
@@ -583,7 +583,7 @@ export function PackagesAndContact() {
 
           {/* DOMAIN AND HOSTING */}
 
-          <div className="mt-20 overflow-hidden rounded-3xl border border-[#d9c39a]/20 bg-gradient-to-r from-cyan-500/[0.08] via-blue-500/[0.07] to-purple-500/[0.10] p-7 sm:p-10">
+          <div className="mt-20 overflow-hidden rounded-3xl border border-[#d9c39a]/20 bg-gradient-to-r from-[#d9c39a]/[0.08] via-[#b99b68]/[0.07] to-[#9f8050]/[0.10] p-7 sm:p-10">
             <div className="grid gap-8 md:grid-cols-2 md:items-center">
               <div>
                 <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9c39a]">
@@ -648,8 +648,8 @@ export function PackagesAndContact() {
         id="contact"
         className="relative overflow-hidden border-t border-white/10 bg-[#080B18] py-24 sm:py-32"
       >
-        <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-cyan-500/[0.07] blur-[140px]" />
+        <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-[#9f8050]/10 blur-[140px]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-[#d9c39a]/[0.07] blur-[140px]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 md:grid-cols-2 lg:gap-24">
           <div>
@@ -659,7 +659,7 @@ export function PackagesAndContact() {
 
             <h2 className="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl">
               Your Next Big
-              <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#d9c39a] via-[#b99b68] to-[#9f8050] bg-clip-text text-transparent">
                 Idea Starts Here.
               </span>
             </h2>
@@ -672,9 +672,9 @@ export function PackagesAndContact() {
             <div className="mt-9 rounded-2xl border border-[#d9c39a]/15 bg-[#d9c39a]/[0.045] p-6">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#ead9b8]">What happens next</p>
               <div className="mt-5 space-y-5">
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
-                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-cyan-100">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-[#d9c39a]">01</span><div><p className="font-semibold text-white">Share your project</p><p className="mt-1 text-sm leading-6 text-zinc-400">Tell us what you want to build, your goals and the services you need.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-[#d9c39a]">02</span><div><p className="font-semibold text-white">We review the details</p><p className="mt-1 text-sm leading-6 text-zinc-400">Your inquiry is recorded so the project requirements can be reviewed.</p></div></div>
+                <div className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d9c39a]/30 bg-[#d9c39a]/[0.08] text-xs font-bold text-[#d9c39a]">03</span><div><p className="font-semibold text-white">Discuss the next steps</p><p className="mt-1 text-sm leading-6 text-zinc-400">We can clarify scope, budget and the right way forward for your project.</p></div></div>
               </div>
             </div>
 
