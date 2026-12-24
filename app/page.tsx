@@ -33,7 +33,7 @@ function StudioSection() {
   return (
     <section
       id="about-studio-section"
-      className="scroll-mt-24 relative overflow-hidden bg-[#061311] px-5 py-24 sm:px-8 lg:px-12"
+      className="scroll-mt-24 relative overflow-hidden bg-[#080D20] px-5 py-24 sm:px-8 lg:px-12"
     >
       <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-[#5146E8]/10 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#29D9FF]/10 blur-[120px]" />
@@ -120,7 +120,7 @@ function TrustSection() {
   ];
 
   return (
-    <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#091B18] px-5 py-24 sm:px-8 lg:px-12">
+    <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#080D20] px-5 py-24 sm:px-8 lg:px-12">
       <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#29D9FF]/[0.08] blur-[140px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#8B43FF]/[0.09] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl">
