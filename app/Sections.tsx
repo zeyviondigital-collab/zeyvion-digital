@@ -352,7 +352,7 @@ export function PackagesAndContact() {
 
       <section
         id="pricing"
-        className="relative overflow-hidden bg-[#061311] px-4 py-24 sm:px-6 sm:py-32"
+        className="relative overflow-hidden bg-[#080D20] px-4 py-24 sm:px-6 sm:py-32"
       >
         <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#5146E8]/10 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-[#29D9FF]/10 blur-[140px]" />
@@ -646,7 +646,7 @@ export function PackagesAndContact() {
 
       <section
         id="contact"
-        className="relative overflow-hidden border-t border-white/10 bg-[#061311] py-24 sm:py-32"
+        className="relative overflow-hidden border-t border-white/10 bg-[#080D20] py-24 sm:py-32"
       >
         <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-[#5146E8]/10 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-[#29D9FF]/[0.07] blur-[140px]" />
@@ -695,7 +695,7 @@ export function PackagesAndContact() {
                 href="https://wa.me/13073461753"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-green-400/40"
+                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#29D9FF]/40"
               >
                 <p className="text-xs uppercase tracking-widest text-zinc-400">
                   WhatsApp
