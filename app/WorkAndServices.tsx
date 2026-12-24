@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 
 const projects = [
   {
@@ -217,6 +218,12 @@ export function WorkAndServices() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link href="/portfolio" className="lux-button lux-button-quiet min-h-12 border border-[#29D9FF]/30 px-7">
+              Explore the full concept portfolio <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>
