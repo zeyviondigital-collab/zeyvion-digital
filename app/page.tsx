@@ -254,11 +254,11 @@ export default function HomePage() {
 
         <TrustSection />
 
-        <FAQSection />
-
         <div className="scroll-mt-24">
           <WorkAndServices />
         </div>
+
+        <FAQSection />
 
         <div id="packages" className="scroll-mt-24">
           <PackagesAndContact />
