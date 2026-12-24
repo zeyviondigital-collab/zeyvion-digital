@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     }
 
     const name = typeof body.name === "string"
-      ? body.name.trim().replace(/[\\u0000-\\u001F\\u007F]/g, " ")
+      ? body.name.trim().replace(/[\u0000-\u001F\u007F]/g, " ")
       : "";
     const customerEmail = typeof body.email === "string"
       ? body.email.trim().toLowerCase()
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     if (
       name.length < 2 ||
       name.length > 120 ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail) ||
+      !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(customerEmail) ||
       customerEmail.length > 254 ||
       message.length < 10 ||
       message.length > 6000 ||
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const nameParts = name.split(/\\s+/);
+    const nameParts = name.split(/\s+/);
     const firstname = nameParts.shift() || "";
     const lastname = nameParts.join(" ");
 
