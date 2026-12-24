@@ -178,12 +178,12 @@ export default function HomePage() {
                 Digital
               </span>
             </Link>
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-400">
               Digital Innovation. Creative Excellence.
             </p>
           </div>
 
-          <div className="text-sm text-zinc-500">
+          <div className="text-sm text-zinc-400">
             © {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.
           </div>
         </div>
