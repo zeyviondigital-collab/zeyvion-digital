@@ -61,7 +61,7 @@ export function SiteHeader() {
             {links.map((link, index) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
                 <span>{link.label}</span><span className="text-[10px] tracking-widest text-[#29D9FF]">0{index + 1} ↗</span>
-              </a>
+              </Link>
             ))}
             <a href="#contact" onClick={() => setOpen(false)} className="lux-button lux-button-gold mt-2 min-h-12 justify-center">Discuss your project <span aria-hidden="true">↗</span></a>
           </div>
