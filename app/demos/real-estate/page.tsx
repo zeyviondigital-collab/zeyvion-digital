@@ -80,6 +80,7 @@ export default function RealEstateDemo({
             <a href="#collection" className="transition hover:text-[#e8d3a6]">The collection</a>
             <a href="#philosophy" className="transition hover:text-[#e8d3a6]">Our philosophy</a>
             <a href="#experience" className="transition hover:text-[#e8d3a6]">The experience</a>
+            <a href="#client-notes" className="transition hover:text-[#e8d3a6]">Client notes</a>
           </nav>
           <Link href="/#contact" className="rounded-full border border-[#d8bd8a]/50 bg-[#d8bd8a]/[0.07] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ead7b1] transition hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-100">
             Private enquiry <span aria-hidden="true" className="ml-2">↗</span>
@@ -164,6 +165,55 @@ export default function RealEstateDemo({
               <div className="flex gap-4 border-b border-white/10 pb-5"><span className="text-sm text-cyan-300">01</span><div><h3 className="text-sm font-semibold text-white">Thoughtfully curated</h3><p className="mt-1 text-xs leading-6 text-slate-400">A considered selection, not an endless catalogue.</p></div></div>
               <div className="flex gap-4 border-b border-white/10 pb-5"><span className="text-sm text-cyan-300">02</span><div><h3 className="text-sm font-semibold text-white">Personal by design</h3><p className="mt-1 text-xs leading-6 text-slate-400">A more human and attentive digital journey.</p></div></div>
               <div className="flex gap-4"><span className="text-sm text-cyan-300">03</span><div><h3 className="text-sm font-semibold text-white">Clarity at every step</h3><p className="mt-1 text-xs leading-6 text-slate-400">Useful information, clear choices and considered details.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="client-notes" className="border-y border-white/10 bg-[#0d1422]">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-cyan-300">The experience, in their words / 04</p>
+            <h2 className="mt-5 text-4xl font-light leading-tight tracking-tight text-white sm:text-6xl">Thoughtful service.<br /><span className="font-semibold text-[#e8d3a6]">Considered at every detail.</span></h2>
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-300">A premium property journey should feel personal, clear and effortless. These illustrative quotes demonstrate how verified client feedback could be presented once a real project has been completed.</p>
+          </div>
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+              <p className="text-2xl tracking-[0.2em] text-[#e8d3a6]">★★★★★</p>
+              <p className="mt-7 text-lg font-light leading-8 text-white">“The experience feels calm and considered. Every detail makes it easier to imagine the property as a home.”</p>
+              <div className="mt-8 border-t border-white/10 pt-5"><p className="text-xs font-semibold text-white">Illustrative buyer profile</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-slate-400">Sample feedback · Concept only</p></div>
+            </article>
+            <article className="rounded-2xl border border-[#d8bd8a]/30 bg-gradient-to-b from-[#d8bd8a]/[0.08] to-white/[0.025] p-7 sm:p-9">
+              <p className="text-2xl tracking-[0.2em] text-[#e8d3a6]">★★★★★</p>
+              <p className="mt-7 text-lg font-light leading-8 text-white">“A beautifully organised journey, with the right information presented at exactly the right moment.”</p>
+              <div className="mt-8 border-t border-white/10 pt-5"><p className="text-xs font-semibold text-white">Illustrative seller profile</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-slate-400">Sample feedback · Concept only</p></div>
+            </article>
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+              <p className="text-2xl tracking-[0.2em] text-[#e8d3a6]">★★★★★</p>
+              <p className="mt-7 text-lg font-light leading-8 text-white">“The visual presentation captures the character of each residence without overwhelming the details.”</p>
+              <div className="mt-8 border-t border-white/10 pt-5"><p className="text-xs font-semibold text-white">Illustrative investor profile</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-slate-400">Sample feedback · Concept only</p></div>
+            </article>
+          </div>
+          <p className="mt-7 text-center text-[10px] leading-6 text-slate-400">All quotes and profile labels above are fictional demonstration content, not endorsements or reviews from actual customers.</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="grid gap-10 rounded-3xl border border-white/10 bg-[#111a2a] p-8 sm:p-12 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-cyan-300">A more personal approach / 05</p>
+            <h2 className="mt-5 text-4xl font-light leading-tight text-white sm:text-5xl">People behind<br /><span className="font-semibold text-[#e8d3a6]">the experience.</span></h2>
+            <p className="mt-6 text-sm leading-7 text-slate-300">A dedicated advisory team concept, designed to make every enquiry feel personal from the first conversation.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="h-56 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85')" }} />
+              <div className="p-5"><p className="text-sm font-semibold text-white">Private Client Advisor</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#e8d3a6]">Illustrative team profile</p></div>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="h-56 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85')" }} />
+              <div className="p-5"><p className="text-sm font-semibold text-white">Property Consultant</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#e8d3a6]">Illustrative team profile</p></div>
             </div>
           </div>
         </div>
