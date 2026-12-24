@@ -5,24 +5,21 @@ import { useEffect, useState, type MouseEvent } from "react";
 const scenes = [
   {
     eyebrow: "01 / Arrival",
-    title: "Architecture,
-with presence.",
+    title: "Architecture,\nwith presence.",
     copy: "A cinematic first look at a private residence shaped by light, proportion and timeless materials.",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
     detail: "THE EXTERIOR",
   },
   {
     eyebrow: "02 / The living space",
-    title: "Interiors made
-to be experienced.",
+    title: "Interiors made\nto be experienced.",
     copy: "Natural textures, sculptural furniture and generous spaces come together in a calm, considered home.",
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=90",
     detail: "THE INTERIOR",
   },
   {
     eyebrow: "03 / The horizon",
-    title: "A quieter kind
-of extraordinary.",
+    title: "A quieter kind\nof extraordinary.",
     copy: "An open-air retreat where the architecture gives way to the view and every detail feels intentional.",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90",
     detail: "THE RETREAT",
