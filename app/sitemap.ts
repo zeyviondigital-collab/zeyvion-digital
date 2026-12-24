@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms-of-service",
     "/refund-policy",
     "/demos/real-estate",
+    "/portfolio",
   ];
 
   return routes.map((route) => ({
