@@ -125,7 +125,7 @@ export function WorkAndServices() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/15 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="relative">
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 mb-3">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#d9c39a] mb-3">
             What We Create
           </p>
 
@@ -162,7 +162,7 @@ export function WorkAndServices() {
             {projects.map((project) => (
               <div
                 key={project.number}
-                className={`group relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br ${project.gradient} bg-[#10152B] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
+                className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.gradient} bg-[#111214] hover:border-[#d9c39a]/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
                 <div className="relative h-56 sm:h-64 overflow-hidden">
                   <Image
@@ -193,7 +193,7 @@ export function WorkAndServices() {
                       {project.category}
                     </p>
 
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-cyan-300 transition">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-[#ead9b8] transition">
                       {project.title}
                     </h3>
 
@@ -224,7 +224,7 @@ export function WorkAndServices() {
       {/* Services Section */}
       <section
         id="services"
-        className="relative border-y border-purple-400/20 bg-gradient-to-b from-[#11152B] via-[#0B1022] to-[#10102A] py-20 sm:py-28 overflow-hidden"
+        className="relative border-y border-purple-400/20 bg-gradient-to-b from-[#111214] via-[#0a0b0c] to-[#101112] py-20 sm:py-28 overflow-hidden"
       >
         <div className="absolute left-0 top-1/3 w-96 h-96 bg-blue-600/20 blur-[140px] rounded-full pointer-events-none" />
         <div className="absolute right-0 bottom-0 w-96 h-96 bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
@@ -237,7 +237,7 @@ export function WorkAndServices() {
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
             Everything Digital.
             <br />
-            <span className="bg-gradient-to-r from-purple-300 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#f0dfbd] via-[#d9c39a] to-[#9f8050] bg-clip-text text-transparent">
               One Creative Partner.
             </span>
           </h2>
@@ -252,7 +252,7 @@ export function WorkAndServices() {
               <a
                 key={service.num}
                 href="#contact"
-                className="group relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#1A1B3B] to-[#10172D] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#171717] to-[#0d0e10] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden">
                   <Image
@@ -292,7 +292,7 @@ export function WorkAndServices() {
             ))}
           </div>
 
-          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-cyan-400/30 bg-gradient-to-r from-purple-700/30 via-blue-700/20 to-cyan-600/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="relative mt-14 p-7 sm:p-10 rounded-3xl border border-[#d9c39a]/30 bg-gradient-to-r from-purple-700/30 via-blue-700/20 to-cyan-600/20 shadow-[0_0_45px_rgba(79,70,229,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
               <p className="text-cyan-300 text-xs tracking-widest uppercase">
                 Have a Project in Mind?
