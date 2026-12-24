@@ -20,6 +20,9 @@ const concepts = [
     title: "Commerce, considered.",
     description: "A premium online-store direction focused on product discovery, clear product information and a friction-aware shopping journey.",
     image: "/ecommerce.png",
+    href: "/demos/ecommerce",
+    action: "Explore live concept",
+    live: true,
     tags: ["Online store", "Product UX", "Conversion"],
   },
   {
@@ -28,6 +31,9 @@ const concepts = [
     title: "Clarity in every metric.",
     description: "A dashboard concept for bringing operational data, useful insights and everyday workflows into one calm interface.",
     image: "/software-solutions.png",
+    href: "/demos/saas-dashboard",
+    action: "Explore live concept",
+    live: true,
     tags: ["SaaS", "Analytics", "Dashboard UX"],
   },
   {
@@ -36,6 +42,9 @@ const concepts = [
     title: "Workflows that work smarter.",
     description: "An AI-enabled business automation concept showing how repetitive tasks and customer touchpoints can be made more efficient.",
     image: "/ai-automation.png",
+    href: "/demos/ai-automation",
+    action: "Explore live concept",
+    live: true,
     tags: ["AI workflows", "Automation", "Business systems"],
   },
   {
@@ -98,7 +107,7 @@ export default function PortfolioPage() {
                 <Image src={item.image} alt={item.title + " concept visual"} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-3 transition duration-700 group-hover:scale-[1.025]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050716]/80 via-transparent to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-[#050716]/70 px-3 py-2 text-[9px] font-semibold tracking-[.18em] text-white/80 backdrop-blur-xl">{item.category}</span>
-                <span className="absolute bottom-5 right-5 text-5xl font-light tracking-tighter text-white/70">{item.number}</span>
+                <span className="absolute bottom-5 right-5 flex items-center gap-3 rounded-full border border-white/20 bg-[#050716]/65 px-4 py-2.5 text-[10px] font-semibold tracking-[.22em] text-white/85 shadow-[0_8px_30px_rgba(0,0,0,.25)] backdrop-blur-xl"><span className="text-[#29D9FF]">{item.number}</span><span className="h-3 w-px bg-white/25" /><span className="text-white/45">0{concepts.length} COLLECTION</span></span>
               </div>
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap gap-2">{item.tags.map(tag => <span key={tag} className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] text-white/45">{tag}</span>)}</div>
@@ -108,7 +117,7 @@ export default function PortfolioPage() {
                   {item.live ? (
                     <Link href={item.href} className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#29D9FF] px-5 text-xs font-bold text-[#06101c] transition hover:shadow-[0_0_28px_rgba(41,217,255,.22)]">{item.action} ↗</Link>
                   ) : (
-                    <span className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-xs font-semibold text-white/45">Concept direction · Demo in progress</span>
+                    <span className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-xs font-semibold text-white/45">Concept direction · Preview soon</span>
                   )}
                 </div>
               </div>
