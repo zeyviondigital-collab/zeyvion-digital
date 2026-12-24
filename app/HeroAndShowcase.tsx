@@ -9,8 +9,8 @@ export function HeroAndShowcase() {
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-10">
         <div className="max-w-3xl">
-          <div className="mb-7 inline-flex max-w-full items-center gap-3 rounded-full border border-[#d9c39a]/25 bg-[#d9c39a]/[0.07] px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#ead9b8] shadow-[0_10px_35px_rgba(0,0,0,.18)] backdrop-blur-xl sm:mb-8 sm:text-[10px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e4c990] shadow-[0_0_12px_#e4c990]" />
+          <div className="mb-7 inline-flex max-w-full items-center gap-3 rounded-full border border-[#72E7C0]/25 bg-[#72E7C0]/[0.07] px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#B6F4E0] shadow-[0_10px_35px_rgba(0,0,0,.18)] backdrop-blur-xl sm:mb-8 sm:text-[10px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#72E7C0] shadow-[0_0_12px_#72E7C0]" />
             Independent digital studio <span className="text-white/25">/</span> Worldwide
           </div>
 
@@ -29,9 +29,9 @@ export function HeroAndShowcase() {
           </div>
 
           <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:mt-14 sm:gap-6">
-            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#d9c39a]">01 / Strategy</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Purpose-led</p></div>
-            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#d9c39a]">02 / Craft</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Detail-focused</p></div>
-            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#d9c39a]">03 / Delivery</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Built to perform</p></div>
+            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#72E7C0]">01 / Strategy</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Purpose-led</p></div>
+            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#72E7C0]">02 / Craft</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Detail-focused</p></div>
+            <div><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-[#72E7C0]">03 / Delivery</p><p className="mt-2 text-[11px] text-white/55 sm:text-xs">Built to perform</p></div>
           </div>
         </div>
 
@@ -42,9 +42,9 @@ export function HeroAndShowcase() {
               <Image src="/hero.png.jpg" alt="A visual impression of the Zeyvion Digital creative studio" fill priority quality={85} sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover object-center" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080a0c]/90 via-[#080a0c]/10 to-[#080a0c]/10" />
               <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(232,215,180,.12),transparent_38%,rgba(0,0,0,.2))]" />
-              <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7"><span className="h-px w-7 bg-[#e8d7b4]" /><span className="text-[8px] font-semibold uppercase tracking-[.25em] text-white/80">The Zeyvion perspective</span></div>
+              <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7"><span className="h-px w-7 bg-[#C5F8E8]" /><span className="text-[8px] font-semibold uppercase tracking-[.25em] text-white/80">The Zeyvion perspective</span></div>
               <div className="absolute bottom-6 left-5 right-5 sm:bottom-9 sm:left-8 sm:right-8">
-                <p className="text-[9px] font-semibold uppercase tracking-[.28em] text-[#e8d7b4]">Thoughtful by design</p>
+                <p className="text-[9px] font-semibold uppercase tracking-[.28em] text-[#C5F8E8]">Thoughtful by design</p>
                 <h2 className="mt-3 max-w-md text-3xl font-light leading-tight tracking-[-.04em] text-white sm:text-4xl">Make your next move <span className="font-semibold">mean more.</span></h2>
               </div>
             </div>
