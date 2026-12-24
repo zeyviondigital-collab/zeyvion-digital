@@ -4,37 +4,37 @@ const properties = [
   {
     id: "01",
     name: "The Azure Residence",
-    location: "Dubai, United Arab Emirates",
+    location: "Emirates Hills · Dubai",
     type: "Villa",
     beds: 5,
     baths: 6,
     area: "5,200 sq ft",
     price: "$2,450,000",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85",
-    tag: "Featured",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=90",
+    tag: "Signature residence",
   },
   {
     id: "02",
     name: "Palm View Penthouse",
-    location: "Palm Jumeirah, Dubai",
+    location: "Palm Jumeirah · Dubai",
     type: "Apartment",
     beds: 3,
     baths: 4,
     area: "2,850 sq ft",
     price: "$1,180,000",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
-    tag: "New listing",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=90",
+    tag: "New collection",
   },
   {
     id: "03",
     name: "The Courtyard Estate",
-    location: "Abu Dhabi, UAE",
+    location: "Saadiyat Island · Abu Dhabi",
     type: "Villa",
     beds: 4,
     baths: 5,
     area: "4,100 sq ft",
     price: "$1,760,000",
-    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=90",
     tag: "Private collection",
   },
 ];
@@ -47,7 +47,7 @@ export default function RealEstateDemo({
   searchParams?: SearchParams;
 }) {
   const selectedType = searchParams?.type ?? "Any property";
-  const location = (searchParams?.location ?? "").toLowerCase();
+  const location = (searchParams?.location ?? "").toLowerCase().trim();
   const visibleProperties = properties.filter((property) => {
     const typeMatches = selectedType === "Any property" || property.type === selectedType;
     const locationMatches =
@@ -58,127 +58,173 @@ export default function RealEstateDemo({
   });
 
   return (
-    <main className="min-h-screen bg-[#0b111b] text-white">
-      <div className="border-b border-white/10 bg-[#0b111b]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <Link href="/demos/real-estate" className="text-xl font-semibold tracking-[0.16em]">
-            ZEYVION<span className="text-[#d8bd8a]"> ESTATES</span>
-          </Link>
-          <nav className="hidden items-center gap-8 text-sm text-white/70 md:flex">
-            <a href="#properties" className="transition hover:text-[#e6cf9f]">Properties</a>
-            <a href="#approach" className="transition hover:text-[#e6cf9f]">Our approach</a>
-            <a href="#contact" className="transition hover:text-[#e6cf9f]">Contact</a>
-          </nav>
-          <Link href="/#contact" className="rounded-full border border-[#d8bd8a]/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#ead7b1] transition hover:bg-[#d8bd8a] hover:text-[#111827]">
-            Enquire
-          </Link>
+    <main className="min-h-screen overflow-hidden bg-[#080b18] text-white selection:bg-cyan-300/30">
+      <div className="border-b border-white/10 bg-[#080b18]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:px-8">
+          <span>Private property collection · Dubai & beyond</span>
+          <span className="hidden text-cyan-300 sm:inline">A Zeyvion Digital concept experience</span>
         </div>
       </div>
 
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-center"
-          style={{ backgroundImage: "linear-gradient(90deg, rgba(7,13,22,.92), rgba(7,13,22,.55) 55%, rgba(7,13,22,.15)), url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90')" }}
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b111b] via-transparent to-black/10" />
-        <div className="mx-auto flex min-h-[660px] max-w-7xl items-center px-5 py-24 sm:px-8 lg:min-h-[740px]">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080b18]/90 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+          <Link href="/demos/real-estate" className="group flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d8bd8a]/40 bg-gradient-to-br from-[#d8bd8a]/20 to-purple-500/10 text-lg text-[#e8d3a6]">Z</span>
+            <span>
+              <span className="block text-sm font-semibold tracking-[0.2em] text-white">ZEYVION</span>
+              <span className="mt-0.5 block text-[9px] tracking-[0.38em] text-[#d8bd8a]">ESTATES</span>
+            </span>
+          </Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-9 text-xs font-medium text-slate-300 lg:flex">
+            <a href="#collection" className="transition hover:text-[#e8d3a6]">The collection</a>
+            <a href="#philosophy" className="transition hover:text-[#e8d3a6]">Our philosophy</a>
+            <a href="#experience" className="transition hover:text-[#e8d3a6]">The experience</a>
+          </nav>
+          <Link href="/#contact" className="rounded-full border border-[#d8bd8a]/50 bg-[#d8bd8a]/[0.07] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ead7b1] transition hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-100">
+            Private enquiry <span aria-hidden="true" className="ml-2">↗</span>
+          </Link>
+        </div>
+      </header>
+
+      <section className="relative isolate min-h-[700px] overflow-hidden border-b border-white/10 sm:min-h-[790px]">
+        <div className="absolute inset-0 -z-30 bg-cover bg-[center_55%]" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90')" }} />
+        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#080b18] via-[#080b18]/85 to-[#080b18]/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080b18] via-transparent to-[#080b18]/35" />
+        <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-96 w-96 rounded-full bg-purple-600/20 blur-[140px]" />
+        <div className="mx-auto flex min-h-[700px] max-w-7xl items-center px-5 py-24 sm:min-h-[790px] sm:px-8">
           <div className="max-w-3xl">
-            <p className="mb-7 text-xs font-semibold uppercase tracking-[0.38em] text-[#e2c995]">A considered way to live</p>
-            <h1 className="text-5xl font-light leading-[1.08] tracking-tight sm:text-7xl">
-              Find a place<br />to <span className="font-semibold text-[#e2c995]">belong.</span>
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#d8bd8a]/30 bg-[#0b111b]/55 px-4 py-2.5 backdrop-blur-xl">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,.9)]" />
+              <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#ead7b1]">A more considered way to live</span>
+            </div>
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.38em] text-cyan-200">Exceptional places. Enduring perspective.</p>
+            <h1 className="text-5xl font-light leading-[1.05] tracking-[-0.045em] text-white sm:text-7xl lg:text-[88px]">
+              Discover the art<br />of <span className="bg-gradient-to-r from-[#f0dfbd] via-[#d8bd8a] to-cyan-200 bg-clip-text font-semibold text-transparent">living well.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/75 sm:text-lg">
-              Exceptional homes. Thoughtful guidance. A more personal approach to discovering your next address.
+            <p className="mt-8 max-w-xl text-base leading-8 text-slate-200/80 sm:text-lg">
+              A curated world of remarkable residences, thoughtful guidance and distinctive addresses — chosen around the way you want to live.
             </p>
-            <a href="#properties" className="mt-10 inline-flex items-center gap-4 border-b border-[#d8bd8a] pb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#f0dfbd]">
-              Explore the collection <span aria-hidden="true">↘</span>
-            </a>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href="#collection" className="inline-flex items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#e5d0a2] to-[#b99a63] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#111827] shadow-[0_12px_40px_rgba(216,189,138,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_45px_rgba(216,189,138,.3)]">
+                Explore residences <span aria-hidden="true">↘</span>
+              </a>
+              <a href="#philosophy" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.04] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur transition hover:border-cyan-300/50 hover:bg-cyan-300/10">
+                Discover our approach
+              </a>
+            </div>
+            <div className="mt-16 grid max-w-xl grid-cols-3 gap-5 border-t border-white/20 pt-7">
+              <div><p className="text-2xl font-light text-white sm:text-3xl">01<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Curated homes</p></div>
+              <div><p className="text-2xl font-light text-white sm:text-3xl">02<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Personal guidance</p></div>
+              <div><p className="text-2xl font-light text-white sm:text-3xl">03<span className="text-[#d8bd8a]">.</span></p><p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-300">Distinctive living</p></div>
+            </div>
           </div>
         </div>
-        <div className="absolute bottom-7 right-8 hidden text-right text-[10px] uppercase tracking-[0.28em] text-white/60 lg:block">
-          <div>Architecture · Place · Perspective</div>
-          <div className="mt-2 text-[#e2c995]">Concept experience / 01</div>
+        <div className="absolute bottom-8 right-8 hidden text-right lg:block">
+          <p className="text-[9px] uppercase tracking-[0.3em] text-white/55">Architecture · Place · Perspective</p>
+          <p className="mt-2 text-[10px] tracking-[0.22em] text-[#e8d3a6]">PORTFOLIO CONCEPT / 001</p>
         </div>
       </section>
 
-      <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-5 sm:px-8">
-        <form action="/demos/real-estate#properties" method="get" className="grid gap-3 rounded-2xl border border-white/10 bg-[#121c29]/95 p-4 shadow-2xl backdrop-blur-xl sm:grid-cols-[1fr_1fr_auto] sm:p-5">
-          <label className="block text-xs uppercase tracking-widest text-white/55">
-            Location
-            <input name="location" defaultValue={searchParams?.location ?? ""} placeholder="City, community or property" className="mt-2 w-full rounded-lg border border-white/10 bg-[#0b111b] px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#d8bd8a]" />
+      <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-5 sm:px-8">
+        <form action="/demos/real-estate#collection" method="get" className="grid gap-4 rounded-2xl border border-white/10 bg-[#111a2a]/95 p-5 shadow-[0_25px_90px_rgba(0,0,0,.45)] backdrop-blur-2xl sm:grid-cols-[1.1fr_.9fr_auto] sm:items-end sm:p-7">
+          <label className="block text-[9px] font-bold uppercase tracking-[0.24em] text-slate-300">
+            Preferred location
+            <input name="location" defaultValue={searchParams?.location ?? ""} placeholder="Enter a city or community" className="mt-3 w-full border-b border-white/20 bg-transparent px-0 py-3 text-sm font-normal normal-case tracking-normal text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-300" />
           </label>
-          <label className="block text-xs uppercase tracking-widest text-white/55">
-            Property type
-            <select name="type" defaultValue={selectedType} className="mt-2 w-full rounded-lg border border-white/10 bg-[#0b111b] px-4 py-3 text-sm text-white outline-none focus:border-[#d8bd8a]">
-              <option>Any property</option>
-              <option>Villa</option>
-              <option>Apartment</option>
+          <label className="block text-[9px] font-bold uppercase tracking-[0.24em] text-slate-300">
+            Residence type
+            <select name="type" defaultValue={selectedType} className="mt-3 w-full border-b border-white/20 bg-[#111a2a] px-0 py-3 text-sm font-normal normal-case tracking-normal text-white outline-none transition focus:border-cyan-300">
+              <option>Any property</option><option>Villa</option><option>Apartment</option>
             </select>
           </label>
-          <button className="self-end rounded-lg bg-[#d8bd8a] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#111827] transition hover:bg-[#f0dfbd]">
-            Search homes
+          <button className="rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-8 py-4 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#07111d] transition hover:brightness-110 hover:shadow-[0_0_30px_rgba(34,211,238,.2)]">
+            Find a residence <span aria-hidden="true" className="ml-2">→</span>
           </button>
         </form>
       </section>
 
-      <section id="properties" className="mx-auto max-w-7xl scroll-mt-12 px-5 py-24 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <section id="collection" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-28 sm:px-8">
+        <div className="mb-14 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d8bd8a]">The collection</p>
-            <h2 className="mt-4 text-3xl font-light tracking-tight sm:text-5xl">Homes with a point of view.</h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-cyan-300">The signature collection / 01</p>
+            <h2 className="mt-5 max-w-2xl text-4xl font-light leading-tight tracking-tight sm:text-6xl">Spaces that speak<br /><span className="bg-gradient-to-r from-white via-[#e8d3a6] to-cyan-200 bg-clip-text font-semibold text-transparent">without saying a word.</span></h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-white/55">A curated selection of distinctive residences chosen for their character, setting and enduring appeal.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-300">Explore a handpicked selection of architectural homes, each with its own character, atmosphere and sense of place.</p>
         </div>
         {visibleProperties.length ? (
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {visibleProperties.map((property) => (
-              <article key={property.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a26]">
-                <div className="relative h-72 overflow-hidden">
-                  <div className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${property.image}')` }} />
-                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">{property.tag}</span>
-                  <span className="absolute bottom-5 right-5 text-sm font-semibold text-white">{property.price}</span>
+              <article key={property.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#151e30] to-[#0d1422] transition duration-500 hover:-translate-y-2 hover:border-cyan-300/30 hover:shadow-[0_24px_65px_rgba(0,0,0,.35)]">
+                <div className="relative h-72 overflow-hidden sm:h-80">
+                  <div className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${property.image}')` }} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080b18]/80 via-transparent to-black/15" />
+                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-[#080b18]/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#f0dfbd] backdrop-blur-xl">{property.tag}</span>
+                  <span className="absolute bottom-5 right-5 rounded-full border border-white/20 bg-[#080b18]/65 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xl">{property.price}</span>
+                  <span className="absolute bottom-5 left-5 text-[9px] font-bold tracking-[0.25em] text-white/70">RESIDENCE / {property.id}</span>
                 </div>
-                <div className="p-6">
-                  <p className="text-xs uppercase tracking-[0.16em] text-[#d8bd8a]">{property.location}</p>
-                  <h3 className="mt-3 text-xl font-medium">{property.name}</h3>
-                  <div className="mt-6 flex flex-wrap gap-4 border-t border-white/10 pt-5 text-xs text-white/60">
-                    <span>{property.beds} Bedrooms</span><span>{property.baths} Bathrooms</span><span>{property.area}</span>
+                <div className="p-6 sm:p-7">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">{property.location}</p>
+                  <h3 className="mt-3 text-2xl font-medium tracking-tight text-white">{property.name}</h3>
+                  <div className="mt-6 grid grid-cols-3 gap-2 border-y border-white/10 py-5 text-center">
+                    <div><p className="text-sm font-semibold text-white">{property.beds}</p><p className="mt-1 text-[8px] uppercase tracking-[0.16em] text-slate-400">Bedrooms</p></div>
+                    <div><p className="text-sm font-semibold text-white">{property.baths}</p><p className="mt-1 text-[8px] uppercase tracking-[0.16em] text-slate-400">Bathrooms</p></div>
+                    <div><p className="text-sm font-semibold text-white">{property.area}</p><p className="mt-1 text-[8px] uppercase tracking-[0.16em] text-slate-400">Area</p></div>
                   </div>
-                  <a href="#contact" className="mt-7 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#e2c995]">Request details <span aria-hidden="true">→</span></a>
+                  <a href="#enquire" className="mt-6 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#e8d3a6] transition group-hover:gap-5 group-hover:text-cyan-200">Request private details <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center text-white/65">
-            No concept properties match those filters. Try another location or choose any property type.
-          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-12 text-center text-slate-300">No concept residences match your search. Try another location or select any property type.</div>
         )}
-        <p className="mt-6 text-xs leading-6 text-white/40">Illustrative concept listings and sample pricing for demonstration only. No property is represented as currently available for sale.</p>
+        <p className="mt-7 text-[10px] leading-6 text-slate-400">Demonstration only: property names, availability and pricing are illustrative portfolio content, not live listings or offers for sale.</p>
       </section>
 
-      <section id="approach" className="border-y border-white/10 bg-[#101925]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-2 md:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d8bd8a]">Beyond the address</p>
-            <h2 className="mt-5 text-3xl font-light leading-tight sm:text-4xl">A more thoughtful property journey.</h2>
+      <section id="philosophy" className="relative overflow-hidden border-y border-white/10 bg-[#0d1422]">
+        <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-purple-600/15 blur-[130px]" />
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:items-center">
+          <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10">
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90')" }} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080b18]/70 via-transparent to-transparent" />
+            <div className="absolute bottom-7 left-7">
+              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-cyan-200">A sense of place</p>
+              <p className="mt-2 text-2xl font-light text-white">Designed around you.</p>
+            </div>
           </div>
-          <p className="text-sm leading-8 text-white/65">From the first conversation to the final viewing, the experience is designed around clarity, discretion and considered advice. Tell us what matters most, and explore possibilities with confidence.</p>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-cyan-300">The Zeyvion approach / 02</p>
+            <h2 className="mt-5 text-4xl font-light leading-tight tracking-tight sm:text-5xl">More than a property.<br /><span className="font-semibold text-[#e8d3a6]">A personal perspective.</span></h2>
+            <p className="mt-7 text-sm leading-8 text-slate-300">The right home is about more than its address. It is about the way a space feels, the details that matter and the life you imagine there. Our concept experience puts clarity, care and considered design at the centre of every interaction.</p>
+            <div className="mt-9 space-y-5">
+              <div className="flex gap-4 border-b border-white/10 pb-5"><span className="text-sm text-cyan-300">01</span><div><h3 className="text-sm font-semibold text-white">Thoughtfully curated</h3><p className="mt-1 text-xs leading-6 text-slate-400">A considered selection, not an endless catalogue.</p></div></div>
+              <div className="flex gap-4 border-b border-white/10 pb-5"><span className="text-sm text-cyan-300">02</span><div><h3 className="text-sm font-semibold text-white">Personal by design</h3><p className="mt-1 text-xs leading-6 text-slate-400">A more human and attentive digital journey.</p></div></div>
+              <div className="flex gap-4"><span className="text-sm text-cyan-300">03</span><div><h3 className="text-sm font-semibold text-white">Clarity at every step</h3><p className="mt-1 text-xs leading-6 text-slate-400">Useful information, clear choices and considered details.</p></div></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d8bd8a]">Start a conversation</p>
-        <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-light leading-tight sm:text-6xl">Your next chapter starts with a conversation.</h2>
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/60">This concept enquiry links back to the Zeyvion Digital contact form for demonstration purposes.</p>
-        <Link href="/#contact" className="mt-9 inline-flex rounded-full bg-[#d8bd8a] px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#111827] transition hover:bg-[#f0dfbd]">Contact Zeyvion Digital</Link>
+      <section id="experience" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#141d31] via-[#10182a] to-[#111026] p-8 shadow-[0_25px_80px_rgba(0,0,0,.25)] sm:p-14">
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-cyan-300">The next step / 03</p>
+              <h2 className="mt-5 text-4xl font-light leading-tight tracking-tight sm:text-6xl">A remarkable home<br />begins with <span className="font-semibold text-[#e8d3a6]">a conversation.</span></h2>
+              <p className="mt-6 max-w-xl text-sm leading-7 text-slate-300">Tell us what you are looking for. This portfolio concept connects to the Zeyvion Digital enquiry experience.</p>
+            </div>
+            <Link href="/#contact" className="inline-flex items-center justify-center gap-4 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-8 py-4 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#07111d] transition hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(34,211,238,.22)]">Enquire with Zeyvion <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
       </section>
 
-      <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/45">
-        <p className="mb-3 inline-flex rounded-full border border-[#d8bd8a]/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e2c995]">Concept Demo · Portfolio Experience</p>
-        <p>ZEYVION ESTATES · A fictional real-estate brand concept by Zeyvion Digital.</p>
-        <Link href="/" className="mt-4 inline-block text-white/65 transition hover:text-[#e2c995]">← Back to Zeyvion Digital</Link>
-      </footer>
+      <section id="enquire" className="border-t border-white/10 bg-[#080b18] px-5 py-12 text-center">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-slate-400">A digital property experience concept by</p>
+        <Link href="/" className="mt-3 inline-block text-lg font-bold tracking-tight text-white">Zeyvion<span className="bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent">Digital</span></Link>
+        <div className="mt-5"><span className="inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/[0.06] px-4 py-2 text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Concept Demo · Portfolio Experience</span></div>
+        <p className="mt-4 text-[10px] text-slate-500">ZEYVION ESTATES is a fictional real-estate brand concept created to demonstrate design and development capabilities.</p>
+        <Link href="/" className="mt-6 inline-block text-xs text-slate-300 transition hover:text-cyan-200">← Return to Zeyvion Digital</Link>
+      </section>
     </main>
   );
 }
