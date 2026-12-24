@@ -1,76 +1,166 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 
-const VillaCanvas = dynamic(() => import("./VillaCanvas"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center bg-[#101923] text-xs uppercase tracking-[0.25em] text-[#e8d3a6]">
-      Preparing your private residence...
-    </div>
-  ),
-});
-
-const views = [
-  { id: "arrival" as const, label: "Arrival" },
-  { id: "pool" as const, label: "Poolside" },
-  { id: "elevated" as const, label: "Aerial view" },
+const scenes = [
+  {
+    id: "arrival",
+    label: "The arrival",
+    eyebrow: "01 / ARCHITECTURE",
+    title: "A statement in stone.",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=95",
+    position: "center 52%",
+  },
+  {
+    id: "living",
+    label: "The living",
+    eyebrow: "02 / INTERIORS",
+    title: "Light. Space. Serenity.",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=95",
+    position: "center 55%",
+  },
+  {
+    id: "retreat",
+    label: "The retreat",
+    eyebrow: "03 / PRIVATE LIVING",
+    title: "Your own quiet world.",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=95",
+    position: "center 52%",
+  },
+  {
+    id: "details",
+    label: "The details",
+    eyebrow: "04 / ATMOSPHERE",
+    title: "Every detail, considered.",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=95",
+    position: "center 55%",
+  },
+  {
+    id: "exterior",
+    label: "The estate",
+    eyebrow: "05 / THE ESTATE",
+    title: "Made for a life well lived.",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=95",
+    position: "center 55%",
+  },
 ];
 
 export default function ImmersiveVilla() {
-  const [view, setView] = useState<(typeof views)[number]["id"]>("arrival");
+  const [active, setActive] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const startX = useRef(0);
+  const lastX = useRef(0);
+  const moved = useRef(false);
+
+  const go = (direction: number) => {
+    setActive((current) => (current + direction + scenes.length) % scenes.length);
+    setDragOffset(0);
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    startX.current = event.clientX;
+    lastX.current = event.clientX;
+    moved.current = false;
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    const delta = event.clientX - startX.current;
+    lastX.current = event.clientX;
+    if (Math.abs(delta) > 5) moved.current = true;
+    setDragOffset(Math.max(-110, Math.min(110, delta * 0.22)));
+  };
+
+  const onPointerUp = () => {
+    if (!dragging) return;
+    const delta = lastX.current - startX.current;
+    setDragging(false);
+    setDragOffset(0);
+    if (Math.abs(delta) > 55) go(delta < 0 ? 1 : -1);
+  };
 
   return (
-    <section className="relative isolate min-h-[850px] overflow-hidden bg-[#080d18] lg:h-[min(900px,calc(100svh-72px))] lg:min-h-[760px]">
-      <div className="absolute inset-x-0 top-[300px] h-[420px] sm:top-[260px] sm:h-[500px] lg:inset-y-0 lg:left-[34%] lg:right-0 lg:h-auto">
-        <VillaCanvas key={view} view={view} />
+    <section className="relative isolate min-h-[760px] overflow-hidden bg-[#090b0c] text-white sm:min-h-[820px] lg:h-[min(920px,calc(100svh-72px))] lg:min-h-[760px]">
+      <div
+        className={`absolute inset-0 cursor-grab touch-pan-y select-none overflow-hidden ${dragging ? "cursor-grabbing" : ""}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        aria-label="Drag left or right to explore the villa photography"
+        role="group"
+      >
+        {scenes.map((scene, index) => (
+          <div
+            key={scene.id}
+            className="absolute inset-0 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.2,.7,.2,1)]"
+            style={{
+              opacity: active === index ? 1 : 0,
+              transform: active === index
+                ? `scale(1.04) translateX(${dragOffset}px)`
+                : `scale(1.12) translateX(${index < active ? "-2%" : "2%"})`,
+              backgroundImage: `url("${scene.image}")`,
+              backgroundSize: "cover",
+              backgroundPosition: scene.position,
+              pointerEvents: "none",
+            }}
+          />
+        ))}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080a0b]/90 via-[#080a0b]/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080a0b]/90 via-transparent to-[#080a0b]/20" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,transparent_15%,rgba(0,0,0,.24)_100%)]" />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080b18]/10 via-transparent to-[#080b18]/95 lg:bg-gradient-to-r lg:from-[#080b18] lg:via-[#080b18]/90 lg:via-35% lg:to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_44%,rgba(33,83,100,.16),transparent_52%)]" />
 
-      <div className="relative z-10 mx-auto flex min-h-[850px] max-w-7xl flex-col px-5 pb-44 pt-16 sm:px-8 lg:h-full lg:min-h-[760px] lg:justify-center lg:pb-24 lg:pt-12">
-        <div className="max-w-[590px]">
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#d8bd8a]/35 bg-[#080b18]/70 px-4 py-3 backdrop-blur-xl">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e8d3a6] shadow-[0_0_16px_rgba(232,211,166,.9)]" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#ead7b1]">Interactive 3D residence</span>
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-between px-5 pb-8 pt-12 sm:min-h-[820px] sm:px-9 sm:pb-10 sm:pt-16 lg:h-full lg:min-h-0 lg:px-16 lg:pb-12 lg:pt-14">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-[#d9c39a]" />
+            <span className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#e9d8b8]">ZEYVION ESTATES</span>
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-cyan-200">ZEYVION ESTATES · DUBAI</p>
-          <h1 className="mt-5 max-w-[570px] text-[clamp(3.1rem,7.2vw,6.4rem)] font-light leading-[0.94] tracking-[-0.06em] text-white">
-            Architecture,<br />
-            <span className="bg-gradient-to-r from-[#f0dfbd] via-[#d8bd8a] to-cyan-100 bg-clip-text font-semibold text-transparent">in another dimension.</span>
-          </h1>
-          <p className="mt-6 max-w-[430px] text-sm leading-7 text-slate-200/90 sm:text-base sm:leading-8">
-            Discover a contemporary private residence shaped by light, stone and open space. Explore the architecture from every angle.
-          </p>
-          <a href="#collection" className="pointer-events-auto mt-8 inline-flex min-h-12 items-center gap-4 rounded-full bg-gradient-to-r from-[#e5d0a2] to-[#b99a63] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#111827] shadow-[0_12px_40px_rgba(216,189,138,.22)] transition hover:-translate-y-1">
-            Explore the collection <span aria-hidden="true">↘</span>
-          </a>
-          <div className="mt-8 hidden items-center gap-7 border-t border-white/10 pt-5 sm:flex lg:max-w-[440px]">
-            <div><p className="text-lg font-light text-[#e8d3a6]">01</p><p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-slate-400">Signature residence</p></div>
-            <div className="h-8 w-px bg-white/15" />
-            <div><p className="text-lg font-light text-[#e8d3a6]">360°</p><p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-slate-400">Interactive viewing</p></div>
-            <div className="h-8 w-px bg-white/15" />
-            <div><p className="text-lg font-light text-[#e8d3a6]">Dubai</p><p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-slate-400">Inspired setting</p></div>
-          </div>
+          <span className="rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[8px] font-medium uppercase tracking-[0.2em] text-white/80 backdrop-blur-md">Private collection · Dubai</span>
         </div>
-      </div>
 
-      <div className="absolute bottom-5 left-4 right-4 z-20 mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 sm:bottom-7 sm:left-8 sm:right-8 sm:flex-row sm:items-end">
-        <div className="rounded-2xl border border-white/15 bg-[#080b18]/85 p-2 shadow-2xl backdrop-blur-xl">
-          <p className="px-3 pb-2 pt-1 text-[8px] font-bold uppercase tracking-[0.24em] text-[#e8d3a6]">Explore viewpoints</p>
-          <div className="flex flex-wrap gap-1">
-            {views.map((item) => (
-              <button key={item.id} type="button" aria-pressed={view === item.id} onClick={() => setView(item.id)} className={`min-h-10 rounded-xl px-4 py-3 text-[9px] font-bold uppercase tracking-[0.15em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 ${view === item.id ? "bg-[#e8d3a6] text-[#101923]" : "text-white/75 hover:bg-white/10 hover:text-white"}`}>
-                {item.label}
+        <div className="max-w-[680px] pb-24 pt-24 sm:pb-28 lg:pb-28">
+          <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.38em] text-[#e6d0a6]">{scenes[active].eyebrow}</p>
+          <h1 className="max-w-[660px] text-[clamp(3.4rem,8vw,7.4rem)] font-light leading-[0.91] tracking-[-0.065em] text-white drop-shadow-[0_8px_35px_rgba(0,0,0,.35)]">
+            {scenes[active].title}
+          </h1>
+          <p className="mt-7 max-w-[430px] text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
+            A considered collection of exceptional spaces, where architecture, natural textures and light come together.
+          </p>
+          <a href="#collection" className="pointer-events-auto mt-8 inline-flex min-h-12 items-center gap-5 border border-[#e1c99d]/75 bg-[#d9c39a] px-7 py-4 text-[9px] font-bold uppercase tracking-[0.2em] text-[#171613] shadow-[0_12px_45px_rgba(0,0,0,.25)] transition hover:bg-[#f0dfbd]">
+            Discover the collection <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div className="pointer-events-auto flex flex-col justify-between gap-5 border-t border-white/25 pt-5 sm:flex-row sm:items-end">
+          <div className="flex flex-wrap gap-2">
+            {scenes.map((scene, index) => (
+              <button
+                key={scene.id}
+                type="button"
+                aria-pressed={active === index}
+                onClick={() => setActive(index)}
+                className={`min-h-10 border px-4 py-3 text-[8px] font-semibold uppercase tracking-[0.16em] backdrop-blur-md transition ${active === index ? "border-[#e3cda4] bg-[#e3cda4] text-[#171613]" : "border-white/35 bg-black/25 text-white hover:border-white/70 hover:bg-black/45"}`}
+              >
+                {scene.label}
               </button>
             ))}
           </div>
+          <div className="flex items-center justify-between gap-5 sm:justify-end">
+            <p className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/80">Drag to explore</p>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => go(-1)} aria-label="Previous view" className="grid h-10 w-10 place-items-center border border-white/40 bg-black/25 text-lg text-white transition hover:bg-white hover:text-black">←</button>
+              <span className="min-w-12 text-center text-[10px] tracking-[0.18em] text-[#e6d0a6]">{String(active + 1).padStart(2, "0")} / 05</span>
+              <button type="button" onClick={() => go(1)} aria-label="Next view" className="grid h-10 w-10 place-items-center border border-white/40 bg-black/25 text-lg text-white transition hover:bg-white hover:text-black">→</button>
+            </div>
+          </div>
         </div>
-        <p className="rounded-full border border-white/10 bg-[#080b18]/80 px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-xl">
-          <span className="mr-2 text-[#e8d3a6]">↔</span> Drag to rotate · Scroll to zoom
-        </p>
       </div>
+      <p className="absolute bottom-[116px] right-8 hidden text-[8px] font-medium uppercase tracking-[0.2em] text-white/45 lg:block">Photography-led visual tour · Concept demo</p>
     </section>
   );
 }
