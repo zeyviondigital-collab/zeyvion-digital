@@ -35,18 +35,18 @@ function StudioSection() {
       id="about-studio-section"
       className="scroll-mt-24 relative overflow-hidden bg-[#061311] px-5 py-24 sm:px-8 lg:px-12"
     >
-      <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-[#246F60]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#72E7C0]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-[#5146E8]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#29D9FF]/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <span className="inline-flex rounded-full border border-[#72E7C0]/25 bg-[#72E7C0]/[0.07] px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#72E7C0]">
+          <span className="inline-flex rounded-full border border-[#29D9FF]/25 bg-[#29D9FF]/[0.07] px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#29D9FF]">
             About Our Studio
           </span>
 
           <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             We Build Digital
-            <span className="block bg-gradient-to-r from-[#D8FFF1] via-[#72E7C0] to-[#246F60] bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] bg-clip-text text-transparent">
               Experiences That Matter.
             </span>
           </h2>
@@ -62,13 +62,13 @@ function StudioSection() {
           {values.map((item) => (
             <div
               key={item.number}
-              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-[#72E7C0]/40 hover:bg-white/[0.06]"
+              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-[#29D9FF]/40 hover:bg-white/[0.06]"
             >
               <div className="mb-7 flex items-center justify-between">
-                <span className="text-sm font-bold tracking-widest text-[#72E7C0]">
+                <span className="text-sm font-bold tracking-widest text-[#29D9FF]">
                   {item.number}
                 </span>
-                <span className="text-3xl text-[#246F60] transition group-hover:scale-110">
+                <span className="text-3xl text-[#5146E8] transition group-hover:scale-110">
                   {item.icon}
                 </span>
               </div>
@@ -84,7 +84,7 @@ function StudioSection() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl border border-[#246F60]/20 bg-gradient-to-r from-[#246F60]/10 via-[#42B99A]/10 to-[#72E7C0]/10 p-8 text-center sm:p-12">
+        <div className="mt-14 rounded-3xl border border-[#5146E8]/20 bg-gradient-to-r from-[#5146E8]/10 via-[#8B43FF]/10 to-[#29D9FF]/10 p-8 text-center sm:p-12">
           <h3 className="text-2xl font-bold text-white sm:text-3xl">
             Your Vision. Our Digital Expertise.
           </h3>
@@ -94,7 +94,7 @@ function StudioSection() {
           </p>
           <a
             href="#contact"
-            className="mt-8 inline-flex rounded-full bg-gradient-to-r from-[#72E7C0] to-[#246F60] px-8 py-4 font-bold text-white shadow-lg shadow-[#246F60]/20 transition hover:scale-105"
+            className="mt-8 inline-flex rounded-full bg-gradient-to-r from-[#29D9FF] to-[#5146E8] px-8 py-4 font-bold text-white shadow-lg shadow-[#5146E8]/20 transition hover:scale-105"
           >
             Start a Project
           </a>
@@ -121,17 +121,17 @@ function TrustSection() {
 
   return (
     <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#091B18] px-5 py-24 sm:px-8 lg:px-12">
-      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#72E7C0]/[0.08] blur-[140px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#42B99A]/[0.09] blur-[140px]" />
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#29D9FF]/[0.08] blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#8B43FF]/[0.09] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#72E7C0]/20 bg-[#72E7C0]/[0.06] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#72E7C0]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#72E7C0]" /> The Zeyvion approach
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#29D9FF]/20 bg-[#29D9FF]/[0.06] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#29D9FF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#29D9FF]" /> The Zeyvion approach
             </span>
             <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
               A better digital partner starts with
-              <span className="mt-2 block bg-gradient-to-r from-[#72E7C0] via-[#42B99A] to-[#42B99A] bg-clip-text text-transparent">a clearer process.</span>
+              <span className="mt-2 block bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#8B43FF] bg-clip-text text-transparent">a clearer process.</span>
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
@@ -152,18 +152,18 @@ function TrustSection() {
               <details
                 key={step.number}
                 open={index === 0}
-                className="journey-reveal group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-500 hover:-translate-y-1 hover:border-[#72E7C0]/50 hover:bg-white/[0.06] hover:shadow-[0_18px_55px_-30px_rgba(217,195,154,0.32)] open:border-[#72E7C0]/30 open:bg-[#72E7C0]/[0.045] sm:p-1"
+                className="journey-reveal group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-500 hover:-translate-y-1 hover:border-[#29D9FF]/50 hover:bg-white/[0.06] hover:shadow-[0_18px_55px_-30px_rgba(217,195,154,0.32)] open:border-[#29D9FF]/30 open:bg-[#29D9FF]/[0.045] sm:p-1"
               >
                 <summary className="flex min-h-[210px] cursor-pointer list-none flex-col p-6 sm:p-7 [&::-webkit-details-marker]:hidden">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold tracking-[0.22em] text-[#72E7C0]">{step.number} / 04</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-lg text-[#72E7C0] transition duration-500 group-open:rotate-45 group-open:border-[#72E7C0]/50 group-open:bg-[#72E7C0]/10">+</span>
+                    <span className="text-[11px] font-bold tracking-[0.22em] text-[#29D9FF]">{step.number} / 04</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-lg text-[#29D9FF] transition duration-500 group-open:rotate-45 group-open:border-[#29D9FF]/50 group-open:bg-[#29D9FF]/10">+</span>
                   </div>
                   <h3 className="mt-8 text-xl font-semibold text-white">{step.title}</h3>
-                  <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 transition-colors group-open:text-[#72E7C0]">Select to explore</span>
+                  <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 transition-colors group-open:text-[#29D9FF]">Select to explore</span>
                 </summary>
                 <div className="px-6 pb-7 sm:px-7">
-                  <div className="mb-4 h-px w-full bg-gradient-to-r from-[#72E7C0]/40 to-transparent" />
+                  <div className="mb-4 h-px w-full bg-gradient-to-r from-[#29D9FF]/40 to-transparent" />
                   <p className="text-sm leading-7 text-slate-300">{step.description}</p>
                 </div>
               </details>
@@ -173,15 +173,15 @@ function TrustSection() {
 
         <div className="mt-20 grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#42B99A]">Built around your confidence</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B43FF]">Built around your confidence</p>
             <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">The details that make working together easier.</h3>
             <p className="mt-5 text-sm leading-7 text-slate-300">A professional experience is more than a polished screen. It is clear expectations, thoughtful execution and a handover that explains what comes next.</p>
-            <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#72E7C0] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#17140f] transition hover:bg-[#72E7C0]">Talk about your project <span className="ml-3">↗</span></a>
+            <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#17140f] transition hover:bg-[#29D9FF]">Talk about your project <span className="ml-3">↗</span></a>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {principles.map((item, index) => (
-              <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0B201D]/90 p-6">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-[#42B99A]">0{index + 1} / PRINCIPLE</span>
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0B1128]/90 p-6">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[#8B43FF]">0{index + 1} / PRINCIPLE</span>
                 <h4 className="mt-4 text-lg font-semibold text-white">{item.title}</h4>
                 <p className="mt-2 text-sm leading-7 text-slate-300">{item.description}</p>
               </div>
@@ -189,14 +189,14 @@ function TrustSection() {
           </div>
         </div>
 
-        <div className="mt-16 overflow-hidden rounded-3xl border border-[#72E7C0]/20 bg-gradient-to-r from-[#72E7C0]/[0.09] via-[#42B99A]/[0.07] to-[#42B99A]/[0.09] p-7 sm:p-10">
+        <div className="mt-16 overflow-hidden rounded-3xl border border-[#29D9FF]/20 bg-gradient-to-r from-[#29D9FF]/[0.09] via-[#8B43FF]/[0.07] to-[#8B43FF]/[0.09] p-7 sm:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#72E7C0]">Explore our design direction</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#29D9FF]">Explore our design direction</span>
               <h3 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">See a concept experience in action.</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">Our showcase includes concept demonstrations created to illustrate design and functionality. They are examples of our approach, not claimed client projects or customer results.</p>
             </div>
-            <a href="/demos/real-estate" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-[#72E7C0] hover:bg-black/35">View concept demo <span className="ml-3">↗</span></a>
+            <a href="/demos/real-estate" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-[#29D9FF] hover:bg-black/35">View concept demo <span className="ml-3">↗</span></a>
           </div>
         </div>
       </div>
@@ -218,11 +218,11 @@ function FAQSection() {
 
   return (
     <section id="faqs" className="relative overflow-hidden border-y border-white/10 bg-[#0e0f10] px-5 py-20 sm:px-8 sm:py-24">
-      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#72E7C0]/[0.06] blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#29D9FF]/[0.06] blur-[130px]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#72E7C0]">A little more clarity</p>
-          <h2 className="mt-5 text-4xl font-light leading-tight tracking-[-.04em] text-white sm:text-5xl">Good decisions<br /><span className="font-semibold text-[#72E7C0]">start with answers.</span></h2>
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#29D9FF]">A little more clarity</p>
+          <h2 className="mt-5 text-4xl font-light leading-tight tracking-[-.04em] text-white sm:text-5xl">Good decisions<br /><span className="font-semibold text-[#29D9FF]">start with answers.</span></h2>
           <p className="mt-6 max-w-sm text-sm leading-8 text-white/55">A few useful details about working with Zeyvion Digital, pricing and what happens before a project begins.</p>
           <a href="#contact" className="lux-button lux-button-gold mt-8">Ask us about your project <span aria-hidden="true">↗</span></a>
         </div>
@@ -230,8 +230,8 @@ function FAQSection() {
           {questions.map((item, index) => (
             <details key={item.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-medium text-white sm:text-base [&::-webkit-details-marker]:hidden">
-                <span className="flex items-start gap-4"><span className="pt-0.5 text-[9px] font-semibold tracking-[.18em] text-[#72E7C0]">0{index + 1}</span>{item.q}</span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-lg font-light text-[#72E7C0] transition group-open:rotate-45 group-open:border-[#72E7C0]/50">+</span>
+                <span className="flex items-start gap-4"><span className="pt-0.5 text-[9px] font-semibold tracking-[.18em] text-[#29D9FF]">0{index + 1}</span>{item.q}</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-lg font-light text-[#29D9FF] transition group-open:rotate-45 group-open:border-[#29D9FF]/50">+</span>
               </summary>
               <p className="max-w-2xl pb-2 pl-9 pt-4 text-sm leading-7 text-white/55">{item.a}</p>
             </details>
@@ -244,7 +244,7 @@ function FAQSection() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050D0C] text-zinc-100">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#050716] text-zinc-100">
       <SiteHeader />
 
       <main>
@@ -270,7 +270,7 @@ export default function HomePage() {
           <div>
             <Link href="/" className="text-2xl font-black text-white">
               Zeyvion
-              <span className="bg-gradient-to-r from-[#72E7C0] to-[#246F60] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#29D9FF] to-[#5146E8] bg-clip-text text-transparent">
                 Digital
               </span>
             </Link>
@@ -282,10 +282,10 @@ export default function HomePage() {
           <div className="flex flex-col items-center gap-3 text-sm text-zinc-400 sm:items-end">
             <p>© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
             <nav aria-label="Legal and contact links" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
-              <Link href="/privacy-policy" className="transition hover:text-[#72E7C0]">Privacy Policy</Link>
-              <Link href="/terms-of-service" className="transition hover:text-[#72E7C0]">Terms of Service</Link>
-              <Link href="/refund-policy" className="transition hover:text-[#72E7C0]">Refund Policy</Link>
-              <a href="mailto:osama@zeyviondigital.com" className="transition hover:text-[#72E7C0]">Contact</a>
+              <Link href="/privacy-policy" className="transition hover:text-[#29D9FF]">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="transition hover:text-[#29D9FF]">Terms of Service</Link>
+              <Link href="/refund-policy" className="transition hover:text-[#29D9FF]">Refund Policy</Link>
+              <a href="mailto:osama@zeyviondigital.com" className="transition hover:text-[#29D9FF]">Contact</a>
             </nav>
           </div>
         </div>
