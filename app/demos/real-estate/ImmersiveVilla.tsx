@@ -103,7 +103,7 @@ export default function ImmersiveVilla() {
                 ? `scale(1.04) translateX(${dragOffset}px)`
                 : `scale(1.12) translateX(${index < active ? "-2%" : "2%"})`,
               backgroundImage: `url("${scene.image}")`,
-              backgroundSize: "contain",
+              backgroundSize: "cover",
               backgroundPosition: scene.position,
               backgroundRepeat: "no-repeat",
               backgroundColor: "#090b0c",
