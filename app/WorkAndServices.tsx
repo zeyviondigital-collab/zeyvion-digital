@@ -1,10 +1,13 @@
 
+import Image from "next/image";
+
 const projects = [
   {
     number: "01",
     title: "Website Development",
     category: "WEB DESIGN & DEVELOPMENT",
-    description: "Modern, responsive and high-performance websites designed to turn visitors into customers.",
+    description:
+      "Modern, responsive and high-performance websites designed to turn visitors into customers.",
     icon: "🌐",
     image: "/website-project.png",
     gradient: "from-blue-600/30 via-cyan-500/10 to-transparent",
@@ -14,7 +17,8 @@ const projects = [
     number: "02",
     title: "AI & Business Automation",
     category: "ARTIFICIAL INTELLIGENCE",
-    description: "Smart AI assistants, automated workflows and intelligent business solutions.",
+    description:
+      "Smart AI assistants, automated workflows and intelligent business solutions.",
     icon: "🤖",
     image: "/ai-automation.png",
     gradient: "from-violet-600/35 via-purple-500/10 to-transparent",
@@ -24,7 +28,8 @@ const projects = [
     number: "03",
     title: "E-Commerce Solutions",
     category: "ONLINE STORES",
-    description: "Professional online stores, product experiences and e-commerce systems.",
+    description:
+      "Professional online stores, product experiences and e-commerce systems.",
     icon: "🛍️",
     image: "/ecommerce.png",
     gradient: "from-cyan-500/25 via-blue-500/10 to-transparent",
@@ -34,7 +39,8 @@ const projects = [
     number: "04",
     title: "Branding & Graphic Design",
     category: "CREATIVE DESIGN",
-    description: "Memorable brand identities, logos and marketing creatives for growing businesses.",
+    description:
+      "Memorable brand identities, logos and marketing creatives for growing businesses.",
     icon: "🎨",
     image: "/branding.png",
     gradient: "from-fuchsia-600/30 via-purple-500/10 to-transparent",
@@ -133,18 +139,25 @@ export function WorkAndServices() {
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
-              Technology, creativity and innovation combined to help businesses build a stronger digital presence.
+              Technology, creativity and innovation combined to help
+              businesses build a stronger digital presence.
             </p>
           </div>
 
+          {/* Optimized Showcase Image */}
           <div className="relative mb-10 overflow-hidden rounded-3xl border border-purple-400/30 shadow-2xl shadow-purple-900/20">
-            <img
+            <Image
               src="/work-showcase.png"
               alt="Zeyvion Digital creative project showcase"
+              width={1600}
+              height={900}
+              quality={75}
+              sizes="(max-width: 768px) 100vw, 1200px"
               className="block w-full h-auto object-cover"
             />
           </div>
 
+          {/* Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
             {projects.map((project) => (
               <div
@@ -152,11 +165,13 @@ export function WorkAndServices() {
                 className={`group relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br ${project.gradient} bg-[#10152B] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
                 <div className="relative h-56 sm:h-64 overflow-hidden">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    fill
+                    quality={75}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#10152B] via-[#10152B]/10 to-transparent" />
@@ -191,6 +206,7 @@ export function WorkAndServices() {
                     <span className="text-xs text-slate-400">
                       ZEYVION DIGITAL
                     </span>
+
                     <a
                       href="#contact"
                       className="text-sm text-cyan-300 hover:text-white transition"
@@ -205,6 +221,7 @@ export function WorkAndServices() {
         </div>
       </section>
 
+      {/* Services Section */}
       <section
         id="services"
         className="relative border-y border-purple-400/20 bg-gradient-to-b from-[#11152B] via-[#0B1022] to-[#10102A] py-20 sm:py-28 overflow-hidden"
@@ -226,7 +243,8 @@ export function WorkAndServices() {
           </h2>
 
           <p className="mt-5 text-slate-300 max-w-2xl text-sm sm:text-base leading-relaxed">
-            From your first website to advanced digital systems, explore solutions designed to move your business forward.
+            From your first website to advanced digital systems, explore
+            solutions designed to move your business forward.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
@@ -237,11 +255,13 @@ export function WorkAndServices() {
                 className="group relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#1A1B3B] to-[#10172D] hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_15px_45px_rgba(59,130,246,0.15)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden">
-                  <img
+                  <Image
                     src={service.image}
                     alt={service.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    fill
+                    quality={75}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#10172D] via-[#10172D]/10 to-transparent" />
