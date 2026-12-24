@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { SiteHeader } from "./SiteHeader";
 import { HeroAndShowcase } from "./HeroAndShowcase";
 import { WorkAndServices } from "./WorkAndServices";
 import { PackagesAndContact } from "./Sections";
@@ -106,54 +107,7 @@ function StudioSection() {
 export default function HomePage() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-zinc-100">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080B18]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link href="/" className="group flex items-center gap-2">
-            <span className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-              Zeyvion
-              <span className="bg-gradient-to-r from-cyan-300 to-purple-500 bg-clip-text text-transparent">
-                Digital
-              </span>
-            </span>
-            <span className="hidden rounded border border-cyan-400/30 px-2 py-1 text-[9px] font-bold tracking-widest text-cyan-300 sm:inline-block">
-              LLC
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-3 overflow-x-auto text-xs font-semibold text-zinc-300 sm:gap-6 sm:text-sm">
-            <a
-              href="#about-studio-section"
-              className="whitespace-nowrap transition hover:text-cyan-300"
-            >
-              Studio
-            </a>
-            <a
-              href="#work"
-              className="whitespace-nowrap transition hover:text-cyan-300"
-            >
-              Work
-            </a>
-            <a
-              href="#services"
-              className="whitespace-nowrap transition hover:text-cyan-300"
-            >
-              Services
-            </a>
-            <a
-              href="#packages"
-              className="whitespace-nowrap transition hover:text-cyan-300"
-            >
-              Packages
-            </a>
-            <a
-              href="#contact"
-              className="whitespace-nowrap rounded-full bg-gradient-to-r from-cyan-400 to-purple-600 px-4 py-2 font-bold text-white transition hover:opacity-90 sm:px-5"
-            >
-              Contact
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <HeroAndShowcase />
