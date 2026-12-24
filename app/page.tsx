@@ -120,7 +120,7 @@ function TrustSection() {
   ];
 
   return (
-    <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#080b16] px-5 py-24 sm:px-8 lg:px-12">
+    <section id="why-zeyvion" className="relative isolate overflow-hidden border-y border-white/10 bg-[#0b0c0d] px-5 py-24 sm:px-8 lg:px-12">
       <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#d9c39a]/[0.08] blur-[140px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#b99b68]/[0.09] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl">
@@ -152,7 +152,7 @@ function TrustSection() {
               <details
                 key={step.number}
                 open={index === 0}
-                className="journey-reveal group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-500 hover:-translate-y-1 hover:border-[#d9c39a]/50 hover:bg-white/[0.06] hover:shadow-[0_18px_55px_-30px_rgba(34,211,238,0.45)] open:border-[#d9c39a]/30 open:bg-[#d9c39a]/[0.045] sm:p-1"
+                className="journey-reveal group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-500 hover:-translate-y-1 hover:border-[#d9c39a]/50 hover:bg-white/[0.06] hover:shadow-[0_18px_55px_-30px_rgba(217,195,154,0.32)] open:border-[#d9c39a]/30 open:bg-[#d9c39a]/[0.045] sm:p-1"
               >
                 <summary className="flex min-h-[210px] cursor-pointer list-none flex-col p-6 sm:p-7 [&::-webkit-details-marker]:hidden">
                   <div className="flex items-center justify-between">
@@ -176,11 +176,11 @@ function TrustSection() {
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#b99b68]">Built around your confidence</p>
             <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">The details that make working together easier.</h3>
             <p className="mt-5 text-sm leading-7 text-slate-300">A professional experience is more than a polished screen. It is clear expectations, thoughtful execution and a handover that explains what comes next.</p>
-            <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#090d19] transition hover:bg-[#d9c39a]">Talk about your project <span className="ml-3">↗</span></a>
+            <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#f0dfbd] to-[#d9c39a] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#17140f] transition hover:bg-[#d9c39a]">Talk about your project <span className="ml-3">↗</span></a>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {principles.map((item, index) => (
-              <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0d1322]/90 p-6">
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-[#111214]/90 p-6">
                 <span className="text-[10px] font-bold tracking-[0.2em] text-[#b99b68]">0{index + 1} / PRINCIPLE</span>
                 <h4 className="mt-4 text-lg font-semibold text-white">{item.title}</h4>
                 <p className="mt-2 text-sm leading-7 text-slate-300">{item.description}</p>
@@ -217,7 +217,7 @@ function FAQSection() {
   ];
 
   return (
-    <section id="faqs" className="relative overflow-hidden border-y border-white/10 bg-[#0c0d0f] px-5 py-20 sm:px-8 sm:py-24">
+    <section id="faqs" className="relative overflow-hidden border-y border-white/10 bg-[#0e0f10] px-5 py-20 sm:px-8 sm:py-24">
       <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#d9c39a]/[0.06] blur-[130px]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div>
@@ -244,7 +244,7 @@ function FAQSection() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#080B18] text-zinc-100">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#090a0b] text-zinc-100">
       <SiteHeader />
 
       <main>
