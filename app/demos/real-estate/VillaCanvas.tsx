@@ -208,7 +208,7 @@ function VillaModel() {
 }
 
 export default function VillaCanvas({ view = "arrival" }: { view?: "arrival" | "pool" | "elevated" }) {
-  const cameraPosition =
+  const cameraPosition: [number, number, number] =
     view === "pool" ? [-13, 6.8, 13] : view === "elevated" ? [8, 15, 13] : [11, 8, 15];
 
   return (
