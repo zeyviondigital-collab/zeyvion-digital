@@ -18,7 +18,21 @@ export function SiteHeader() {
     <header className="lux-header sticky top-0 z-50">
       <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:min-h-[82px] sm:px-6 lg:px-8">
         <Link href="/" onClick={() => setOpen(false)} className="group flex min-w-0 items-center gap-3" aria-label="Zeyvion Digital home">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#29D9FF]/35 bg-gradient-to-br from-[#E7F7FF]/20 to-white/[0.025] text-lg font-semibold text-[#E7F7FF] shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_8px_28px_rgba(0,0,0,.22)] transition group-hover:border-[#E7F7FF]/70">Z</span>
+          <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[15px] border border-[#29D9FF]/35 bg-[linear-gradient(145deg,rgba(41,217,255,.13),rgba(91,74,255,.16)_58%,rgba(255,255,255,.035))] shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_8px_30px_rgba(30,102,255,.18)] transition duration-500 group-hover:-translate-y-0.5 group-hover:border-[#E7F7FF]/75 group-hover:shadow-[0_0_28px_rgba(41,217,255,.22)]" aria-hidden="true">
+            <svg viewBox="0 0 48 48" className="h-8 w-8 overflow-visible" fill="none">
+              <defs>
+                <linearGradient id="zeyvion-mark" x1="8" y1="7" x2="39" y2="41" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F3FBFF" />
+                  <stop offset=".48" stopColor="#29D9FF" />
+                  <stop offset="1" stopColor="#9B78FF" />
+                </linearGradient>
+              </defs>
+              <path d="M11 13.5H36L12 34.5H37" stroke="url(#zeyvion-mark)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 8.5H40V39.5H8V8.5Z" stroke="url(#zeyvion-mark)" strokeOpacity=".24" strokeWidth="1" />
+              <circle cx="38.5" cy="9.5" r="2.1" fill="#E7F7FF" />
+            </svg>
+            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#29D9FF] shadow-[0_0_10px_#29D9FF]" />
+          </span>
           <span className="min-w-0">
             <span className="block whitespace-nowrap text-[18px] font-semibold tracking-[-0.045em] text-white sm:text-[21px]">ZEYVION<span className="text-[#29D9FF]">.</span></span>
             <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.31em] text-white/45">Digital studio · LLC</span>
@@ -41,7 +55,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-site-navigation" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#061311]/98 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl lg:hidden">
+        <nav id="mobile-site-navigation" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#070B20]/98 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 sm:px-2">
             {links.map((link, index) => (
               <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
