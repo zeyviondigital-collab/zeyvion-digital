@@ -152,7 +152,7 @@ export default function VillaCanvas({ view = "arrival" }: { view?: "arrival" | "
   return (
     <Canvas
       shadows
-      dpr={[1, 1.6]}
+      dpr={[1, 1.35]}
       camera={{ position: view === "pool" ? [-14, 7, 12] : view === "elevated" ? [10, 17, 13] : [13, 9, 16], fov: 36, near: 0.1, far: 100 }}
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
     >
@@ -164,8 +164,8 @@ export default function VillaCanvas({ view = "arrival" }: { view?: "arrival" | "
         intensity={3.2}
         color="#ffe3bd"
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
       />
       <Suspense fallback={null}>
         <VillaModel />
