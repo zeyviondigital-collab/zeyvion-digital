@@ -118,7 +118,7 @@ export default function RealEstateDemo({
             {visibleProperties.map((property) => (
               <article key={property.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#151e30] to-[#0d1422] transition duration-500 hover:-translate-y-2 hover:border-[#d8bd8a]/30 hover:shadow-[0_24px_65px_rgba(0,0,0,.35)]">
                 <div className="relative h-72 overflow-hidden sm:h-80">
-                  <div className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${property.image}')` }} />
+                  <div className="absolute inset-0 bg-contain bg-no-repeat bg-center transition duration-700 group-hover:scale-[1.025] bg-[#0d1422]" style={{ backgroundImage: `url('${property.image}')` }} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080b18]/80 via-transparent to-black/15" />
                   <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-[#090b0c]/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#f0dfbd] backdrop-blur-xl">{property.tag}</span>
                   <span className="absolute bottom-5 right-5 rounded-full border border-white/20 bg-[#090b0c]/65 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xl">{property.price}</span>
@@ -147,7 +147,7 @@ export default function RealEstateDemo({
         <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-purple-600/15 blur-[130px]" />
         <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:items-center">
           <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10">
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90')" }} />
+            <div className="absolute inset-0 bg-contain bg-no-repeat bg-center bg-[#0d1422]" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90')" }} />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080b18]/70 via-transparent to-transparent" />
             <div className="absolute bottom-7 left-7">
               <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#e8d3a6]">A sense of place</p>
