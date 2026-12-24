@@ -53,6 +53,9 @@ const concepts = [
     title: "A distinctive visual voice.",
     description: "A brand identity direction bringing together visual language, typography and consistent digital applications.",
     image: "/branding.png",
+    href: "/demos/brand-identity",
+    action: "Explore live concept",
+    live: true,
     tags: ["Identity", "Art direction", "Digital design"],
   },
 ];
