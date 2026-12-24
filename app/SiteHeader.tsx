@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
@@ -13,7 +14,9 @@ const links = [
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const sectionHref = (href: string) => href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
 
   return (
     <header className="lux-header sticky top-0 z-50">
@@ -42,9 +45,9 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="lux-nav-link">{link.label}</Link>
+            <Link key={link.href} href={sectionHref(link.href)} className="lux-nav-link">{link.label}</Link>
           ))}
-          <a href="#contact" className="lux-button lux-button-gold">Start a project <span aria-hidden="true">↗</span></a>
+          <a href={sectionHref("#contact")} className="lux-button lux-button-gold">Start a project <span aria-hidden="true">↗</span></a>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
