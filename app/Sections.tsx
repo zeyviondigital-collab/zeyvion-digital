@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 type Currency = "PKR" | "USD";
 
@@ -275,6 +275,18 @@ export function PackagesAndContact() {
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
   const [message, setMessage] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+
+  useEffect(() => {
+    const handleServiceSelected = (event: Event) => {
+      const serviceName = (event as CustomEvent<string>).detail;
+      if (!serviceName) return;
+      setSelectedService(serviceName);
+      setMessage((current) => current ? "Service of interest: " + serviceName + "\n\n" + current : "Service of interest: " + serviceName + "\n\n");
+    };
+    window.addEventListener("zeyvion:service-selected", handleServiceSelected);
+    return () => window.removeEventListener("zeyvion:service-selected", handleServiceSelected);
+  }, []);
 
   const packages =
     currency === "PKR" ? pakistanPackages : internationalPackages;
@@ -335,6 +347,7 @@ export function PackagesAndContact() {
       setEmail("");
       setBudget("Not decided yet");
       setMessage("");
+      setSelectedService("");
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -892,6 +905,11 @@ export function PackagesAndContact() {
                     <label className="mb-2 block text-xs text-zinc-400">
                       Project Details *
                     </label>
+                    {selectedService && (
+                      <p className="mb-2 rounded-lg border border-[#29D9FF]/20 bg-[#29D9FF]/[0.06] px-3 py-2 text-xs text-[#B8E9FF]">
+                        Selected service: {selectedService}
+                      </p>
+                    )}
                     <textarea
                       rows={4}
                       required
