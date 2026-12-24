@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ServiceInquiryLink } from "./ServiceInquiryLink";
 
 const projects = [
   {
@@ -256,10 +257,9 @@ export function WorkAndServices() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
             {services.map((service) => (
-              <a
+              <ServiceInquiryLink
                 key={service.num}
-                href="#contact"
-                onClick={() => window.dispatchEvent(new CustomEvent("zeyvion:service-selected", { detail: service.title }))}
+                serviceName={service.title}
                 className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#111B3A] to-[#080B20] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080B20]">
@@ -296,7 +296,7 @@ export function WorkAndServices() {
                     Discuss this service ↗
                   </div>
                 </div>
-              </a>
+              </ServiceInquiryLink>
             ))}
           </div>
 
