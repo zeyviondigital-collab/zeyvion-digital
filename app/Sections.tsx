@@ -451,7 +451,7 @@ export function PackagesAndContact() {
 
                   <div className="mt-7">
                     <div className="flex items-center gap-3">
-                      <span className="text-sm text-zinc-500 line-through">
+                      <span className="text-sm text-zinc-400 line-through">
                         {formatPrice(p.originalPrice, currency)}
                       </span>
 
@@ -464,14 +464,14 @@ export function PackagesAndContact() {
                       <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
                         {formatPrice(p.salePrice, currency)}
                       </span>
-                      <span className="text-xs text-zinc-500">
+                      <span className="text-xs text-zinc-400">
                         starting at
                       </span>
                     </div>
                   </div>
 
                   <div className="mt-8 border-t border-white/10 pt-7">
-                    <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                    <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
                       What's Included
                     </p>
 
@@ -508,7 +508,7 @@ export function PackagesAndContact() {
             ))}
           </div>
 
-          <p className="mt-8 text-center text-xs leading-6 text-zinc-500">
+          <p className="mt-8 text-center text-xs leading-6 text-zinc-400">
             Prices are starting estimates. Final quotations depend on
             project scope, integrations, content and required functionality.
             Promotional prices may change.
@@ -551,14 +551,14 @@ export function PackagesAndContact() {
                     </p>
 
                     <div className="mt-6">
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-xs text-zinc-400">
                         Starting at
                       </p>
                       <p className="mt-1 text-2xl font-black text-cyan-300">
                         {formatPrice(price, currency)}
                       </p>
                       {service.recurring && (
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-zinc-400">
                           {service.recurring}
                         </span>
                       )}
@@ -633,7 +633,7 @@ export function PackagesAndContact() {
               </div>
             </div>
 
-            <p className="mt-7 text-xs leading-6 text-zinc-500">
+            <p className="mt-7 text-xs leading-6 text-zinc-400">
               Third-party subscriptions, premium themes, plugins, paid APIs,
               email services, taxes and payment gateway fees are not included
               unless specifically stated in your quotation.
@@ -674,7 +674,7 @@ export function PackagesAndContact() {
                 href="mailto:osama@zeyviondigital.com"
                 className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-cyan-400/40"
               >
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
+                <p className="text-xs uppercase tracking-widest text-zinc-400">
                   Email Us
                 </p>
                 <p className="mt-2 font-medium text-white">
@@ -688,7 +688,7 @@ export function PackagesAndContact() {
                 rel="noopener noreferrer"
                 className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-green-400/40"
               >
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
+                <p className="text-xs uppercase tracking-widest text-zinc-400">
                   WhatsApp
                 </p>
                 <p className="mt-2 font-medium text-white">
@@ -697,7 +697,7 @@ export function PackagesAndContact() {
               </a>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
+                <p className="text-xs uppercase tracking-widest text-zinc-400">
                   Business Headquarters
                 </p>
                 <p className="mt-2 font-medium leading-relaxed text-white">
@@ -903,7 +903,7 @@ export function PackagesAndContact() {
                       : "Submit Project Inquiry →"}
                   </button>
 
-                  <p className="text-center text-[11px] leading-5 text-zinc-500">
+                  <p className="text-center text-[11px] leading-5 text-zinc-400">
                     Your inquiry will be submitted securely to our CRM.
                   </p>
                 </form>
