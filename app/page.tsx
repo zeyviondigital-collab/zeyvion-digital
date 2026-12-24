@@ -140,15 +140,25 @@ function TrustSection() {
         </div>
 
         <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step) => (
-            <article key={step.number} className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.055] sm:p-7">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold tracking-[0.22em] text-cyan-200">{step.number} / 04</span>
-                <span className="h-px w-10 bg-gradient-to-r from-cyan-300/70 to-transparent" />
+          {steps.map((step, index) => (
+            <details
+              key={step.number}
+              open={index === 0}
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-500 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.055] open:border-cyan-200/30 open:bg-cyan-200/[0.045] sm:p-1"
+            >
+              <summary className="flex min-h-[210px] cursor-pointer list-none flex-col p-6 sm:p-7 [&::-webkit-details-marker]:hidden">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold tracking-[0.22em] text-cyan-200">{step.number} / 04</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-lg text-cyan-100 transition duration-300 group-open:rotate-45 group-open:border-cyan-200/50 group-open:bg-cyan-200/10">+</span>
+                </div>
+                <h3 className="mt-8 text-xl font-semibold text-white">{step.title}</h3>
+                <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 group-open:text-cyan-100">Select to explore</span>
+              </summary>
+              <div className="px-6 pb-7 sm:px-7">
+                <div className="mb-4 h-px w-full bg-gradient-to-r from-cyan-200/40 to-transparent" />
+                <p className="text-sm leading-7 text-slate-300">{step.description}</p>
               </div>
-              <h3 className="mt-8 text-xl font-semibold text-white">{step.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{step.description}</p>
-            </article>
+            </details>
           ))}
         </div>
 
