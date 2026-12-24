@@ -20,7 +20,7 @@ export function HeroAndShowcase() {
           </h1>
 
           <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:mt-8 sm:text-base sm:leading-8">
-            We design and build considered digital experiences, intelligent business systems and distinctive brand identities for businesses ready to move forward.
+            We design and build fast, mobile-ready websites, online stores, business automation and distinctive brand identities—planned around your customers, goals and budget.
           </p>
 
           <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
