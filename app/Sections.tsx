@@ -792,10 +792,11 @@ export function PackagesAndContact() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="pricing-currency" className="mb-2 block text-xs text-zinc-400">
                       Pricing Currency
                     </label>
                     <select
+                      id="pricing-currency"
                       value={currency}
                       onChange={(e) =>
                         changeCurrency(e.target.value as Currency)
@@ -808,10 +809,11 @@ export function PackagesAndContact() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="selected-package" className="mb-2 block text-xs text-zinc-400">
                       Selected Package / Service
                     </label>
                     <select
+                      id="selected-package"
                       value={pkg}
                       onChange={(e) => setPkg(e.target.value)}
                       className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
@@ -850,10 +852,11 @@ export function PackagesAndContact() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs text-zinc-400">
+                    <label htmlFor="estimated-budget" className="mb-2 block text-xs text-zinc-400">
                       Estimated Budget
                     </label>
                     <select
+                      id="estimated-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
                       className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-cyan-400"
