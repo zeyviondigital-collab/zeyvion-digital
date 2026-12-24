@@ -136,12 +136,12 @@ function VillaModel() {
   );
 }
 
-export default function VillaCanvas() {
+export default function VillaCanvas({ view = "arrival" }: { view?: "arrival" | "pool" | "elevated" }) {
   return (
     <Canvas
       shadows
       dpr={[1, 1.6]}
-      camera={{ position: [13, 9, 16], fov: 36, near: 0.1, far: 100 }}
+      camera={{ position: view === "pool" ? [-14, 7, 12] : view === "elevated" ? [10, 17, 13] : [13, 9, 16], fov: 36, near: 0.1, far: 100 }}
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
     >
       <color attach="background" args={["#101923"]} />
