@@ -211,7 +211,7 @@ function TrustSection() {
 
 function FAQSection() {
   const questions = [
-    { q: "How long will my website or store take?", a: "A Starter Website or 3D Signature Store takes 3–5 days. A 3D Walk-In Studio takes 7–10 days. We confirm your delivery date in your written quotation before you pay anything." },
+    { q: "How long will my website or store take?", a: "A Starter Website or 3D Signature Store takes 3–5 days, and a 3D Walk-In Studio takes 7–10 days, from the day we receive your advance and content. We confirm your delivery date in your written quotation before you pay anything." },
     { q: "How do I pay?", a: "In two halves. You pay 50% in advance to start the work, and the other 50% after you approve the finished site on your live preview link, before launch and handover." },
     { q: "Can I ask for changes?", a: "Yes. A Starter Website or 3D Signature Store includes 2 revisions, and a 3D Walk-In Studio includes 3. You review the site on a live preview link and send your changes. New pages or features outside the agreed scope are quoted separately." },
     { q: "Are domain, hosting and Shopify included in the price?", a: "No. Domain, hosting, and Shopify subscription are billed separately at actual cost (or assisted setup available)." },
