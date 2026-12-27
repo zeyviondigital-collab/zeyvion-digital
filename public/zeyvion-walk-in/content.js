@@ -16,8 +16,8 @@ const SERVICES = [
 ];
 
 const WORK = [
-  { img: 'estate', kind: 'Real estate experience', name: 'The Modern Estate', url: '/demos/real-estate', text: 'An editorial property experience with immersive photography, an interactive villa tour and a considered enquiry journey.', tags: ['Property', 'Immersive tour', 'Responsive'] },
-  { img: 'shop', kind: 'E-commerce', name: 'Commerce, considered.', url: '/demos/ecommerce', text: 'A premium storefront concept focused on product discovery, thoughtful product detail and an easy shopping journey.', tags: ['Online store', 'Product UX', 'Shopping flow'] },
+  { img: 'estate', kind: 'Real estate experience', name: 'The Modern Estate', url: '/demos/real-estate', text: 'A photo-led property site with a villa tour, live search and a viewing request on the same page.', tags: ['Villa tour', 'Live search', 'Viewing request'] },
+  { img: 'shop', kind: 'E-commerce', name: 'Commerce, considered.', url: '/demos/ecommerce', text: 'A calm storefront with quick view, finish options and a sample checkout in one panel.', tags: ['Quick view', 'Product options', 'Sample checkout'] },
   { img: 'dashboard', kind: 'SaaS and dashboards', name: 'Clarity in every metric.', url: '/demos/saas-dashboard', text: 'A calm workspace concept bringing analytics, project activity and useful business signals into one interface.', tags: ['SaaS', 'Analytics', 'Dashboard UX'] },
   { img: 'automation', kind: 'AI and automation', name: 'Workflows that work smarter.', url: '/demos/ai-automation', text: 'An interactive concept showing how repeatable tasks and customer touchpoints can be mapped into a clearer process.', tags: ['AI workflows', 'Automation', 'Business systems'] },
   { img: 'brand', kind: 'Brand identity', name: 'A distinctive visual voice.', url: '/demos/brand-identity', text: "A hands-on playground for exploring a brand's visual language, colour, typography and logo direction.", tags: ['Identity', 'Art direction', 'Brand system'] },

@@ -14,10 +14,10 @@ export function ConceptMockup({ concept, large, priority }: { concept: Concept; 
             <span className="ml-2 truncate rounded bg-white/10 px-3 py-0.5 text-[10px] leading-4 text-white/60">{concept.address}</span>
           </div>
           <Image
-            src={`/portfolio/${concept.slug}-desktop.jpg`}
+            src={`/concept-shots/${concept.slug}-desktop.jpg`}
             alt={`${concept.title} on a desktop browser`}
             width={1440}
-            height={900}
+            height={780}
             priority={priority}
             sizes={large ? "(max-width: 1024px) 85vw, 640px" : "(max-width: 768px) 85vw, 380px"}
             className="block h-auto w-full"
@@ -26,10 +26,10 @@ export function ConceptMockup({ concept, large, priority }: { concept: Concept; 
       </div>
       <div className="absolute bottom-[6%] right-[5%] w-[21%] overflow-hidden rounded-[12px] bg-[#0d0f13] p-[3px] shadow-[0_20px_40px_-8px_rgba(0,0,0,.65)] ring-1 ring-white/20 sm:rounded-[16px] sm:p-1">
         <Image
-          src={`/portfolio/${concept.slug}-mobile.jpg`}
+          src={`/concept-shots/${concept.slug}-mobile.jpg`}
           alt={`${concept.title} on a phone`}
-          width={500}
-          height={992}
+          width={492}
+          height={875}
           sizes="(max-width: 768px) 22vw, 150px"
           className="block h-auto w-full rounded-[9px] sm:rounded-[12px]"
         />
