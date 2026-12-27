@@ -474,7 +474,7 @@ export function PackagesAndContact() {
             </div>
 
             <span className="rounded-full border border-green-400/20 bg-green-400/10 px-4 py-2 text-xs font-bold text-green-300">
-              20% Launch Offer on All Packages
+              20% launch pricing · clear scope before work
             </span>
           </div>
 
@@ -594,6 +594,7 @@ export function PackagesAndContact() {
               ))}
             </div>
             <p className="mt-7 text-center text-xs leading-6 text-zinc-400">Gateway approval and transaction fees, paid apps, domain, hosting, taxes, product data entry beyond the stated limit and third-party subscriptions are separate. Final scope is confirmed in writing before work begins.</p>
+            <p className="mt-5 text-center text-xs leading-6 text-[#B9D8FF]">Optional enhancements such as 3D product viewers, custom motion and advanced integrations can be scoped separately after reviewing your products and requirements.</p>
           </section>
 
           <p className="mt-8 text-center text-xs leading-6 text-zinc-400">
