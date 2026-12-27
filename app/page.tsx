@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { HeroAndShowcase } from "./HeroAndShowcase";
 import { WorkAndServices } from "./WorkAndServices";
 import { PackagesAndContact } from "./Sections";
+import { OfferStrip } from "./OfferStrip";
 import { HowItWorks } from "./HowItWorks";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -249,6 +250,7 @@ function FAQSection() {
 export default function HomePage() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#050716] text-zinc-100">
+      <OfferStrip />
       <SiteHeader />
 
       <main>

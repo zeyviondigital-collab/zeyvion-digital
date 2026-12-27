@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { OFFER_SCRIPT } from "./offerScript";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -64,8 +65,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${jakarta.className} bg-[#08090b] text-slate-100 antialiased selection:bg-[#d9c39a]/30 selection:text-white`}>
+        <script dangerouslySetInnerHTML={{ __html: OFFER_SCRIPT }} />
         {children}
       </body>
     </html>

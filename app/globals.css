@@ -324,3 +324,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .lux-note-mark { border-color:rgba(41,217,255,.48);color:#E7F7FF; }
 .lux-visual-index span:first-child { color:#E7F7FF; }
 @media (prefers-reduced-motion: reduce) { .lux-gold-text { animation:none; } }
+
+/* First-visit offer strip: state lives on <html>, see app/offerScript.ts */
+html[data-offer="hidden"] .offer-strip { display: none; }
+.offer-pkr, html[data-currency="PKR"] .offer-usd { display: none; }
+html[data-currency="PKR"] .offer-pkr { display: inline; }

@@ -196,6 +196,7 @@ export function PackagesAndContact() {
 
   const changeCurrency = (value: Currency) => {
     setCurrency(value);
+    document.documentElement.dataset.currency = value; // keeps the offer strip in the same currency
 
     // Keep the same choice, shown in the new currency.
     const samePackage = packages.find((item) => packageValue(item, currency) === pkg);
