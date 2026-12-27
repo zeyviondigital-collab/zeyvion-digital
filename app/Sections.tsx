@@ -195,6 +195,44 @@ const internationalPackages: PackageItem[] = [
   },
 ];
 
+type StorePackage = {
+  name: string;
+  subtitle: string;
+  pkr: number;
+  usd: number;
+  productLimit: string;
+  features: string[];
+  featured?: boolean;
+};
+
+const storePackages: StorePackage[] = [
+  {
+    name: "Essential Store",
+    subtitle: "A beautiful first store for a small business.",
+    pkr: 29900,
+    usd: 199,
+    productLimit: "Up to 20 products",
+    features: ["Premium responsive storefront", "Product categories & product pages", "Cart and WhatsApp / COD order flow", "Basic shipping rules", "Store handover guide"],
+  },
+  {
+    name: "Growth Store",
+    subtitle: "More control as your catalogue grows.",
+    pkr: 49900,
+    usd: 349,
+    productLimit: "Up to 50 products",
+    featured: true,
+    features: ["Everything in Essential", "Advanced collection & filter layout", "Customer-friendly checkout flow", "Order and inventory setup", "Basic analytics & SEO foundation", "2 revision rounds"],
+  },
+  {
+    name: "Signature Store",
+    subtitle: "A richer shopping experience for ambitious brands.",
+    pkr: 89900,
+    usd: 649,
+    productLimit: "Up to 100 products",
+    features: ["Everything in Growth", "Premium product storytelling pages", "Enhanced search & merchandising", "Payment gateway integration where supported", "Shipping and notification configuration", "30 days post-launch support"],
+  },
+];
+
 type ExtraService = {
   name: string;
   description: string;
@@ -533,6 +571,30 @@ export function PackagesAndContact() {
               </div>
             ))}
           </div>
+
+          <section className="mt-20 rounded-[2rem] border border-[#29D9FF]/20 bg-[radial-gradient(ellipse_at_top,rgba(41,217,255,0.10),transparent_58%),linear-gradient(145deg,rgba(20,30,64,0.9),rgba(7,11,27,0.96))] p-5 sm:p-9">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#8DEBFF]">Made to sell · Store collection</span>
+              <h3 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">Your online store, <span className="bg-gradient-to-r from-[#9DEBFF] to-[#9B83FF] bg-clip-text text-transparent">beautifully built.</span></h3>
+              <p className="mt-4 text-sm leading-7 text-zinc-300 sm:text-base">Start with the essentials, then choose more capability as your business grows. Product limits and included features are shown upfront.</p>
+            </div>
+            <div className="grid gap-5 lg:grid-cols-3">
+              {storePackages.map((store) => (
+                <article key={store.name} className={`relative flex flex-col rounded-[1.5rem] border p-6 sm:p-7 ${store.featured ? "border-[#68DFFF]/70 bg-[#132344]/90 shadow-[0_18px_60px_rgba(41,217,255,0.12)]" : "border-white/10 bg-[#080E21]/80"}`}>
+                  {store.featured && <span className="mb-4 inline-flex w-fit rounded-full bg-[#9DEBFF] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#07101f]">Best for growing stores</span>}
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8DEBFF]">{store.name}</p>
+                  <p className="mt-3 text-sm leading-6 text-zinc-300">{store.subtitle}</p>
+                  <p className="mt-6 text-3xl font-black tracking-tight text-white">{formatPrice(currency === "PKR" ? store.pkr : store.usd, currency)}<span className="ml-2 text-xs font-medium text-zinc-400">starting at</span></p>
+                  <p className="mt-2 text-xs font-semibold text-[#B9D8FF]">{store.productLimit}</p>
+                  <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
+                    {store.features.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-6 text-zinc-300"><span className="font-bold text-[#73E6FF]">✓</span><span>{feature}</span></li>)}
+                  </ul>
+                  <button type="button" onClick={() => pickPkg(`${store.name} - ${formatPrice(currency === "PKR" ? store.pkr : store.usd, currency)} (${currency})`)} className={`mt-8 min-h-12 w-full rounded-full text-sm font-bold transition ${store.featured ? "bg-gradient-to-r from-[#C5F5FF] to-[#9B83FF] text-[#07101f] hover:brightness-110" : "border border-white/20 bg-white/[0.04] text-white hover:border-[#8DEBFF]/70 hover:bg-white/[0.08]"}`}>Build my store <span aria-hidden="true">→</span></button>
+                </article>
+              ))}
+            </div>
+            <p className="mt-7 text-center text-xs leading-6 text-zinc-400">Gateway approval and transaction fees, paid apps, domain, hosting, taxes, product data entry beyond the stated limit and third-party subscriptions are separate. Final scope is confirmed in writing before work begins.</p>
+          </section>
 
           <p className="mt-8 text-center text-xs leading-6 text-zinc-400">
             All prices are starting estimates, not a final invoice. Before work begins, you receive a written scope and quotation. Domain, hosting, renewals, paid tools, taxes and payment fees are separate unless your quotation explicitly includes them. No work starts without your approval.
