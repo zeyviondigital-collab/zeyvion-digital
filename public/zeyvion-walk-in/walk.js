@@ -24,7 +24,8 @@ function drawPlan() {
   <h2>Concepts you can open</h2><div class="shots">${WORK.map(w => `<a href="${SITE + w.url}" target="_blank" rel="noopener"><img src="assets/${w.img}.jpg" alt="${w.name} home screen" loading="lazy"><h3><u>${w.name}</u></h3><p>${w.text}</p></a>`).join('')}</div>
   <p style="margin-top:22px">These are original Zeyvion Digital demonstrations, not client projects.</p>
   <h2>Packages</h2><div class="swap" role="group" aria-label="Pricing currency" style="margin-bottom:20px"><button data-cur="PKR">PKR</button><button data-cur="USD">USD</button></div>
-  <div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Most popular. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i}">Choose</button></div>`).join('')}</div>
+  <h3 style="margin:24px 0 12px">Online store collection</h3><div class="g3">${STORE_PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.who}</p><p style="font-size:26px;font-weight:700;color:#fff;margin:14px 0">${p[currency]}</p><p>${p.limit}</p><ul>${p.list.map(f => `<li>${f}</li>`).join('')}</ul><button class="btn line" data-store-choose="${i}">Choose this store</button></div>`).join('')}</div>
+  <h3 style="margin:34px 0 12px">Websites & custom platforms</h3><div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Most popular. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i + STORE_PACKAGES.length}">Choose</button></div>`).join('')}</div>
   <p style="margin-top:20px;max-width:80ch">${PRICE_NOTE}</p>
   <h2>Single services</h2><div class="g3">${EXTRAS.map(e => `<div><h3>${e[0]}</h3><p>${e[1]}</p><p style="color:#fff;font-weight:650">From ${currency === 'USD' ? e[2] : e[3]}</p></div>`).join('')}</div>
   <h2>Start a project</h2><p>WhatsApp +1 307 346 1753 or email ${EMAIL}. Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p>
@@ -33,7 +34,7 @@ function drawPlan() {
 }
 function drawPick() {
   const s = $('#f-pick'), old = s.selectedIndex;
-  s.innerHTML = PACKAGES.map(p => `<option>${p.tier}, from ${p[currency][0]}</option>`).join('') + EXTRAS.map(e => `<option>${e[0].replace('&', '&amp;')}, from ${currency === 'USD' ? e[2] : e[3]}</option>`).join('') + '<option>Something else</option>';
+  s.innerHTML = STORE_PACKAGES.map(p => `<option>${p.name}, from ${p[currency]}</option>`).join('') + PACKAGES.map(p => `<option>${p.tier}, from ${p[currency][0]}</option>`).join('') + EXTRAS.map(e => `<option>${e[0].replace('&', '&amp;')}, from ${currency === 'USD' ? e[2] : e[3]}</option>`).join('') + '<option>Something else</option>';
   s.selectedIndex = old < 0 ? 1 : old;
 }
 function drawMessage() {
@@ -86,6 +87,7 @@ document.addEventListener('click', e => {
   else if (d.look) look({ kind: 'work', i: +d.look });
   else if (d.cur) setCurrency(d.cur);
   else if (d.choose) choose(+d.choose);
+  else if (d.storeChoose) choose(+d.storeChoose);
   else if ('back' in d) look(null);
   else if ('close' in d) $('#plan').close();
   else if (b.id === 'openPlan') $('#plan').showModal();
