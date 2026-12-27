@@ -210,9 +210,9 @@ function TrustSection() {
 
 function FAQSection() {
   const questions = [
-    { q: "How long will my website or store take?", a: "It depends on the package, how ready your content is and how quickly you send feedback. We agree a delivery date in your written quotation before you pay anything." },
+    { q: "How long will my website or store take?", a: "A Starter Website or 3D Signature Store takes 3–5 days. A 3D Walk-In Studio takes 7–10 days. We confirm your delivery date in your written quotation before you pay anything." },
     { q: "How do I pay?", a: "In two halves. You pay 50% in advance to start the work, and the other 50% after you approve the finished site on your live preview link, before launch and handover." },
-    { q: "Can I ask for changes?", a: "Yes. You review the site on a live preview link and send your changes. The number of revision rounds is written in your quotation. New pages or features outside the agreed scope are quoted separately." },
+    { q: "Can I ask for changes?", a: "Yes. A Starter Website or 3D Signature Store includes 2 revisions, and a 3D Walk-In Studio includes 3. You review the site on a live preview link and send your changes. New pages or features outside the agreed scope are quoted separately." },
     { q: "Are domain, hosting and Shopify included in the price?", a: "No. Domain, hosting, and Shopify subscription are billed separately at actual cost (or assisted setup available)." },
     { q: "How does a project begin?", a: "Start by sharing your goals, preferred services and any useful references through the project inquiry form. We review the brief and discuss scope, budget and the appropriate next step." },
     { q: "Can I request a custom solution?", a: "Yes. If your requirements do not fit a listed package, choose Custom Project in the inquiry form and describe the workflow, integrations or features you need." },
