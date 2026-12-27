@@ -69,7 +69,7 @@ function fillDetail(f) {
   if (f.kind === 'work') { const w = WORK[f.i];
     $('#detail').innerHTML = `${x}<p class="kind">${w.kind}</p><h2>${w.name}</h2><p>${w.text}</p><ul>${w.tags.map(t => `<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn go" href="${SITE + w.url}" target="_blank" rel="noopener">Open the live demo</a></div><p style="font-size:14px">A Zeyvion Digital concept, not a client project.</p>`;
   } else { const p = PACKAGES[f.i];
-    $('#detail').innerHTML = `${x}<p class="kind">${p.hot ? 'Most popular' : p.who}</p><h2>${p.name}</h2>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-choose="${f.i}">Choose ${p.tier}</button></div><p style="font-size:14px">Starting estimate. Your quotation confirms the final price.</p>`; }
+    $('#detail').innerHTML = `${x}<p class="kind">${p.hot ? 'Most popular' : p.who}</p><h2>${p.name}</h2>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-choose="${f.i + STORE_PACKAGES.length}">Choose ${p.tier}</button></div><p style="font-size:14px">Starting estimate. Your quotation confirms the final price.</p>`; }
 }
 function look(f) {
   if (f) { fillDetail(f); $('#detail').scrollTop = 0; focusAt = scrollY; stopRide(); }
