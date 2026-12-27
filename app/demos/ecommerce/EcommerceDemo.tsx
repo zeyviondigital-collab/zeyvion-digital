@@ -40,7 +40,7 @@ export default function EcommerceDemo() {
   return (
     <main className="min-h-screen bg-[#f4f1eb] text-[#20231f]">
       <SiteHeader />
-      <p className="bg-[#252b25] px-4 py-2.5 text-center text-sm text-[#f1e8d8]">Concept store. Free sample delivery over USD 150.</p>
+      <p className="bg-[#252b25] px-4 py-2.5 text-center text-sm text-[#f1e8d8]">Concept storefront · A premium shopping experience concept</p>
       <header className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4 sm:px-8">
         <Link href="/portfolio" className="inline-flex min-h-11 items-center text-sm text-[#5b5d53] hover:text-black">← <span className="ml-1 hidden sm:inline">All concepts</span><span className="ml-1 sm:hidden">Back</span></Link>
         <p className="text-xl font-semibold tracking-[.2em]">ATELIER</p>
@@ -55,6 +55,22 @@ export default function EcommerceDemo() {
             <h1 className="text-5xl font-light leading-[1] tracking-[-.05em] sm:text-7xl lg:text-[84px]">A quieter kind of <em className="font-serif font-normal">beautiful.</em></h1>
             <p className="mt-7 max-w-sm text-base leading-7 text-white/85">Furniture, light and objects chosen to bring a little more intention to the everyday.</p>
             <div className="mt-9 flex flex-wrap gap-3"><a href="#collection" className="inline-flex min-h-12 items-center bg-[#e7ddca] px-7 text-sm font-semibold text-[#252b25] transition hover:bg-white">Shop the collection</a><button type="button" onClick={() => setOpen(products[6])} className="min-h-12 border border-white/60 px-6 text-sm font-semibold transition hover:bg-white hover:text-[#252b25]">See the Editor&apos;s pick</button></div>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute right-[5%] top-1/2 hidden w-[43%] -translate-y-1/2 md:block">
+            <div className="relative mx-auto aspect-[1.05/1] max-w-[560px]" style={{ perspective: "1400px" }}>
+              <div className="absolute right-[7%] top-[5%] h-[76%] w-[67%] overflow-hidden rounded-[1.6rem] border border-white/30 bg-[#d8d0c2] shadow-[0_35px_90px_rgba(0,0,0,0.45)]" style={{ transform: "rotateY(-17deg) rotateX(5deg) rotateZ(3deg)", transformStyle: "preserve-3d" }}>
+                <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=1000&q=85" alt="" className="h-full w-full object-cover" loading="lazy" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#151914]/85 to-transparent p-5 pt-16 text-white">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-white/70">Atelier collection</p>
+                  <p className="mt-1 text-xl font-medium">Sora leather sofa</p>
+                </div>
+              </div>
+              <div className="absolute bottom-[2%] left-[1%] w-[44%] overflow-hidden rounded-2xl border border-white/40 bg-[#f1eee7] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.38)]" style={{ transform: "rotateY(16deg) rotateX(8deg) rotateZ(-7deg)", transformStyle: "preserve-3d" }}>
+                <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=85" alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                <div className="flex items-center justify-between px-2 py-3 text-[#252b25]"><span className="text-xs font-semibold">Arc Pendant</span><span className="text-[10px] uppercase tracking-widest text-[#77786e]">01 / 08</span></div>
+              </div>
+              <div className="absolute right-0 top-[2%] rounded-full border border-white/30 bg-[#18251e]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f3eadb] shadow-xl backdrop-blur">Curated objects · 3D-inspired art direction</div>
+            </div>
           </div>
         </div>
       </section>
