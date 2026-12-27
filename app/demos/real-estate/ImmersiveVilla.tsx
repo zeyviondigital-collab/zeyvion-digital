@@ -7,7 +7,7 @@ const scenes = [
     id: "arrival",
     label: "The arrival",
     title: "A statement in stone.",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=82",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=82",
     position: "center 52%",
   },
   {
@@ -35,7 +35,7 @@ const scenes = [
     id: "exterior",
     label: "The estate",
     title: "Made for a life well lived.",
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=82",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=82",
     position: "center 55%",
   },
 ];
@@ -121,7 +121,7 @@ export default function ImmersiveVilla() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,transparent_15%,rgba(0,0,0,.24)_100%)]" />
       </div>
 
-      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-between px-5 pb-8 pt-12 sm:min-h-[820px] sm:px-9 sm:pb-10 sm:pt-16 lg:h-full lg:min-h-0 lg:px-16 lg:pb-12 lg:pt-14">
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-between px-5 pb-16 pt-12 sm:min-h-[820px] sm:px-9 sm:pb-20 sm:pt-16 lg:h-full lg:min-h-0 lg:px-16 lg:pb-20 lg:pt-14">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-[#d9c39a]" />
