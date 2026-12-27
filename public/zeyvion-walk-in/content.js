@@ -23,14 +23,14 @@ const WORK = [
   { img: 'brand', kind: 'Brand identity', name: 'A distinctive visual voice.', url: '/demos/brand-identity', text: "A hands-on playground for exploring a brand's visual language, colour, typography and logo direction.", tags: ['Identity', 'Art direction', 'Brand system'] },
 ];
 
-// USD and PKR are [launch price, usual price]
+// Keep these in step with app/Sections.tsx
 const PACKAGES = [
-  { tier: 'Launch', name: 'Launch Your Brand', who: 'For startups and small businesses', USD: ['$239', '$299'], PKR: ['Rs. 20,000', 'Rs. 25,000'], list: ['1–3 custom pages', 'Responsive website design', 'WhatsApp integration', 'Contact form', 'Basic SEO setup', 'Social media links', '1 revision round'] },
-  { tier: 'Business Growth', name: 'Grow Your Business', who: 'For growing businesses', hot: true, USD: ['$479', '$599'], PKR: ['Rs. 44,000', 'Rs. 55,000'], list: ['Up to 7 custom pages', 'Premium website design', 'Lead generation forms', 'SEO foundation', 'Google Analytics setup', 'Speed optimization', '2 revision rounds'] },
-  { tier: 'Professional', name: 'Build a Strong Brand', who: 'For established brands', USD: ['$799', '$999'], PKR: ['Rs. 76,000', 'Rs. 95,000'], list: ['Up to 12 custom pages', 'Premium UI/UX design', 'Blog and service pages', 'Advanced on-page SEO', 'Analytics and Search Console', 'Performance optimization', '30 days support'] },
-  { tier: 'E-Commerce', name: 'Sell Online', who: 'For online stores', USD: ['$1,199', '$1,499'], PKR: ['Rs. 120,000', 'Rs. 150,000'], list: ['Online store setup', 'Up to 50 products', 'Shopping cart and checkout', { USD: 'Payment gateway setup', PKR: 'COD / available gateway setup' }, 'Order management', 'Shipping configuration', '30 days support'] },
-  { tier: 'Custom Application', name: 'Build Your Own Platform', who: 'For advanced business needs', USD: ['$1,999', '$2,499'], PKR: ['Rs. 200,000', 'Rs. 250,000'], list: ['Custom web application', 'Full-stack development', 'Database and API integration', 'Admin dashboard', 'User authentication', 'Custom business features', 'Project-based support'] },
+  { tier: 'Starter Website', name: 'Starter Business Website', who: 'For new and local businesses', USD: '$99', PKR: 'Rs. 25,000', list: ['5 pages', 'Mobile-first design', 'WhatsApp ready'] },
+  { tier: '3D Signature Store', name: '3D Signature Shopify / E-Commerce Store', who: 'For brands selling online', hot: true, USD: '$179', PKR: 'Rs. 45,000', list: ['Shopify or e-commerce store', 'Lightweight 3D-tilt product cards', 'Floating hero section', 'Fast mobile checkout'] },
+  { tier: '3D Walk-In Studio', name: '3D Walk-In Studio Experience', who: 'For brands that want to be remembered', USD: '$349', PKR: 'Rs. 85,000', list: ['Full scroll-through 3D showcase', 'Built like the studio you are in now'] },
 ];
+
+const BILLED_NOTE = 'Domain, hosting, and Shopify subscription billed separately at actual cost (or assisted setup available).';
 
 const EXTRAS = [
   ['Logo & Brand Identity', 'Professional logo, colors and brand identity.', '$149', 'Rs. 15,000'],
@@ -44,4 +44,4 @@ const EXTRAS = [
   ['Domain & Hosting Setup', 'One-time setup fee. Domain and hosting are billed by the provider.', '$49', 'Rs. 5,000'],
 ];
 
-const PRICE_NOTE = 'All prices are starting estimates, not a final invoice. Domain, hosting, renewals, paid tools, taxes and payment fees are separate unless your quotation includes them. No work starts without your approval.';
+const PRICE_NOTE = 'All prices are starting estimates, not a final invoice. Renewals, paid tools, taxes and payment fees are separate unless your quotation includes them. No work starts without your approval.';

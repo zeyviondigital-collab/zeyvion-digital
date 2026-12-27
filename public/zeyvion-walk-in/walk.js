@@ -16,7 +16,7 @@ const WORK_T = i => .30 + i * .075;
 /* ---------- page parts built from content.js ---------- */
 $('#cap-work').innerHTML = WORK.map((w, i) => `<section class="cap ${i % 2 ? '' : 'right'}" id="cap-w${i}"><p class="kind">${w.kind}</p><h2>${w.name}</h2><div class="row"><button class="btn line" data-look="${i}">Look closer</button></div></section>`).join('');
 $('#rail').innerHTML = STOPS.map(([n], i) => `<button data-stop="${i}" aria-label="${n}"><span>${n}</span><i></i></button>`).join('');
-const priceHTML = p => `<div class="price">${p[currency][0]}<s>${p[currency][1]}</s></div>`;
+const priceHTML = p => `<div class="price">${p[currency]}<small>starting at</small></div>`;
 
 function drawPlan() {
   $('#planIn').innerHTML = `<div class="top"><strong>Zeyvion Digital</strong><button class="btn line" data-close>Back to the walk</button></div>
@@ -24,8 +24,8 @@ function drawPlan() {
   <h2>Concepts you can open</h2><div class="shots">${WORK.map(w => `<a href="${SITE + w.url}" target="_blank" rel="noopener"><img src="assets/${w.img}.jpg" alt="${w.name} home screen" loading="lazy"><h3><u>${w.name}</u></h3><p>${w.text}</p></a>`).join('')}</div>
   <p style="margin-top:22px">These are original Zeyvion Digital demonstrations, not client projects.</p>
   <h2>Packages</h2><div class="swap" role="group" aria-label="Pricing currency" style="margin-bottom:20px"><button data-cur="PKR">PKR</button><button data-cur="USD">USD</button></div>
-  <div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Most popular. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i}">Choose</button></div>`).join('')}</div>
-  <p style="margin-top:20px;max-width:80ch">${PRICE_NOTE}</p>
+  <div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Recommended. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i}">Choose</button></div>`).join('')}</div>
+  <p class="billed">${BILLED_NOTE}</p><p style="max-width:80ch">${PRICE_NOTE}</p>
   <h2>Single services</h2><div class="g3">${EXTRAS.map(e => `<div><h3>${e[0]}</h3><p>${e[1]}</p><p style="color:#fff;font-weight:650">From ${currency === 'USD' ? e[2] : e[3]}</p></div>`).join('')}</div>
   <h2>Start a project</h2><p>WhatsApp +1 307 346 1753 or email ${EMAIL}. Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="btn go" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Open WhatsApp</a><a class="btn line" href="mailto:${EMAIL}">Email us</a></div>
@@ -33,7 +33,7 @@ function drawPlan() {
 }
 function drawPick() {
   const s = $('#f-pick'), old = s.selectedIndex;
-  s.innerHTML = PACKAGES.map(p => `<option>${p.tier}, from ${p[currency][0]}</option>`).join('') + EXTRAS.map(e => `<option>${e[0].replace('&', '&amp;')}, from ${currency === 'USD' ? e[2] : e[3]}</option>`).join('') + '<option>Something else</option>';
+  s.innerHTML = PACKAGES.map(p => `<option>${p.tier}, from ${p[currency]}</option>`).join('') + EXTRAS.map(e => `<option>${e[0].replace('&', '&amp;')}, from ${currency === 'USD' ? e[2] : e[3]}</option>`).join('') + '<option>Something else</option>';
   s.selectedIndex = old < 0 ? 1 : old;
 }
 function drawMessage() {
@@ -68,7 +68,7 @@ function fillDetail(f) {
   if (f.kind === 'work') { const w = WORK[f.i];
     $('#detail').innerHTML = `${x}<p class="kind">${w.kind}</p><h2>${w.name}</h2><p>${w.text}</p><ul>${w.tags.map(t => `<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn go" href="${SITE + w.url}" target="_blank" rel="noopener">Open the live demo</a></div><p style="font-size:14px">A Zeyvion Digital concept, not a client project.</p>`;
   } else { const p = PACKAGES[f.i];
-    $('#detail').innerHTML = `${x}<p class="kind">${p.hot ? 'Most popular' : p.who}</p><h2>${p.name}</h2>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-choose="${f.i}">Choose ${p.tier}</button></div><p style="font-size:14px">Starting estimate. Your quotation confirms the final price.</p>`; }
+    $('#detail').innerHTML = `${x}<p class="kind">${p.hot ? 'Recommended' : p.who}</p><h2>${p.name}</h2>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-choose="${f.i}">Choose ${p.tier}</button></div><p style="font-size:14px">${BILLED_NOTE}</p>`; }
 }
 function look(f) {
   if (f) { fillDetail(f); $('#detail').scrollTop = 0; focusAt = scrollY; stopRide(); }
@@ -204,14 +204,15 @@ function build() {
   /* package panels */
   const slabTex = p => (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, p.hot ? '#0f5472' : '#131c40'); gr.addColorStop(1, p.hot ? '#0b1d45' : '#0a0f26'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.textBaseline = 'alphabetic'; g.fillStyle = '#8fe9ff'; g.font = `600 36px ${FONT}`; g.fillText(p.hot ? 'Most popular' : p.tier, 52, 92);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#8fe9ff'; g.font = `600 36px ${FONT}`; g.fillText(p.hot ? 'Recommended' : 'Package', 52, 92);
     g.fillStyle = '#fff'; g.font = `650 60px ${FONT}`; g.letterSpacing = '-2px'; let line = '', y = 180; for (const word of p.name.split(' ')) { const next = line ? line + ' ' + word : word; if (g.measureText(next).width > w - 104) { g.fillText(line, 52, y); y += 66; line = word; } else line = next; } g.fillText(line, 52, y);
-    g.font = `750 ${currency === 'PKR' ? 82 : 116}px ${FONT}`; g.letterSpacing = '-4px'; g.fillText(p[currency][0], 48, 420); g.letterSpacing = '0px';
-    g.font = `500 34px ${FONT}`; g.fillStyle = '#a9b7d8'; g.fillText('starting at, was ' + p[currency][1], 52, 478);
-    g.font = `500 37px ${FONT}`; p.list.forEach((f, k) => { const yy = 580 + k * 80; g.fillStyle = '#ffffff24'; g.fillRect(52, yy - 52, w - 104, 2); g.fillStyle = '#e6edff'; g.fillText(item(f), 52, yy, w - 104); });
+    g.font = `750 ${currency === 'PKR' ? 82 : 116}px ${FONT}`; g.letterSpacing = '-4px'; g.fillText(p[currency], 48, 470); g.letterSpacing = '0px';
+    g.font = `500 34px ${FONT}`; g.fillStyle = '#a9b7d8'; g.fillText('starting at', 52, 528);
+    g.font = `500 38px ${FONT}`; p.list.forEach((f, k) => { const yy = 670 + k * 106; g.fillStyle = '#ffffff24'; g.fillRect(52, yy - 66, w - 104, 2); g.fillStyle = '#e6edff'; g.fillText(item(f), 52, yy, w - 104); });
   };
+  const SPREAD = 3.5, EDGE = SPREAD * (PACKAGES.length - 1) / 2; // gap between panels, and how far out the last one hangs
   const SLAB = PACKAGES.map((p, i) => {
-    const k = i - 2, g = new T.Group(); g.position.set(k * 2.72, 0, -63.5 + k * k * .14); g.rotation.y = -k * .17; world.add(g);
+    const k = i - (PACKAGES.length - 1) / 2, g = new T.Group(); g.position.set(k * SPREAD, 0, -63.5 + k * k * .14); g.rotation.y = -k * .17; world.add(g);
     const c = p.hot ? CYAN : tint(-66); glow(5.6, 7.4, 0, 2.35, -.3, c, p.hot ? .95 : .5, 0, g);
     add(box(2.56, 4.36, .1), flat(p.hot ? 0x9ff0ff : 0x5666c4), 0, 2.42, -.06, 0, g);
     const tex = paint(720, 1240, slabTex(p)), face = add(plane(2.48, 4.28), flat(0xffffff, { map: tex, fog: false }), 0, 2.42, .01, 0, g);
@@ -254,7 +255,7 @@ function build() {
     [.67, 0, 1.9, -51, 0, 2.2, -62], [.72, 0, 1.95, -53.3, 0, 1.7, -63.5], [.80, 0, 1.95, -53.7, 0, 1.7, -63.6], [.89, 0, 1.8, -64.5, 0, 2.4, -78], [.96, 0, 1.75, -69.6, 0, 2.6, -80], [1, 0, 1.75, -70, 0, 2.6, -80]];
   const slim = [[0, 0, 1.7, 23, 0, 2.6, 0], [.06, 0, 1.7, 15, 0, 2.6, 0], [.13, 0, 1.7, 3, 0, 2.2, -10], [.185, 0, 1.7, 0, 0, 2, -14], [.235, 0, 1.7, -8, 0, 2, -20],
     ...SCREEN.map((s, i) => [WORK_T(i), -s.s * .9, 1.85, s.z + 7.4, s.s * 3.1, 1.5, s.z]),
-    [.66, -2, 1.9, -53, -4.5, 1.7, -62], [.69, -5, 1.9, -56, -5.6, 1.7, -62], [.80, 5, 1.9, -56, 5.6, 1.7, -62], [.845, 0, 1.9, -57.5, 0, 2, -66], [.90, 0, 1.8, -65, 0, 2.4, -78], [.96, 0, 1.75, -67, 0, 2.6, -80], [1, 0, 1.75, -67.4, 0, 2.6, -80]];
+    [.66, -EDGE * .4, 1.9, -53, -EDGE * .8, 1.7, -62], [.69, -EDGE * .9, 1.9, -56, -EDGE, 1.7, -62], [.80, EDGE * .9, 1.9, -56, EDGE, 1.7, -62], [.845, 0, 1.9, -57.5, 0, 2, -66], [.90, 0, 1.8, -65, 0, 2.4, -78], [.96, 0, 1.75, -67, 0, 2.6, -80], [1, 0, 1.75, -67.4, 0, 2.6, -80]];
   const curve = keys => { const n = keys.length, X = keys.map(k => k[0]);
     const slopes = [1, 2, 3, 4, 5, 6].map(c => { const d = [], m = Array(n).fill(0); for (let i = 0; i < n - 1; i++) d[i] = (keys[i + 1][c] - keys[i][c]) / (X[i + 1] - X[i]); for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]); return m; });
     return t => { let i = 0; while (i < n - 2 && t > X[i + 1]) i++; const h = X[i + 1] - X[i], u = clamp((t - X[i]) / h), u2 = u * u, u3 = u2 * u; return slopes.map((m, c) => (2 * u3 - 3 * u2 + 1) * keys[i][c + 1] + (u3 - 2 * u2 + u) * h * m[i] + (3 * u2 - 2 * u3) * keys[i + 1][c + 1] + (u3 - u2) * h * m[i + 1]); }; };

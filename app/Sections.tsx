@@ -11,189 +11,47 @@ type PackageItem = {
   subtitle: string;
   title: string;
   description: string;
-  originalPrice: number;
-  salePrice: number;
+  pkr: number;
+  usd: number;
   features: string[];
-  popular?: boolean;
+  recommended?: boolean;
+  example?: { label: string; href: string };
 };
 
-const pakistanPackages: PackageItem[] = [
+// Keep these in step with public/zeyvion-walk-in/content.js
+const packages: PackageItem[] = [
   {
-    name: "Launch",
-    subtitle: "For startups & small businesses",
-    title: "Launch Your Brand",
-    description: "A professional starting point for your online presence.",
-    originalPrice: 25000,
-    salePrice: 20000,
-    features: [
-      "1–3 Custom Pages",
-      "Responsive Website Design",
-      "WhatsApp Integration",
-      "Contact Form",
-      "Basic SEO Setup",
-      "Social Media Links",
-      "1 Revision Round",
-    ],
+    name: "Starter Website",
+    subtitle: "For new and local businesses",
+    title: "Starter Business Website",
+    description: "A clean website that makes it easy for customers to message you on WhatsApp.",
+    pkr: 25000,
+    usd: 99,
+    features: ["5 pages", "Mobile-first design", "WhatsApp ready"],
   },
   {
-    name: "Business Growth",
-    subtitle: "For growing businesses",
-    title: "Grow Your Business",
-    description: "A polished website designed to attract and convert customers.",
-    originalPrice: 55000,
-    salePrice: 44000,
-    features: [
-      "Up to 7 Custom Pages",
-      "Premium Website Design",
-      "Lead Generation Forms",
-      "SEO Foundation",
-      "Google Analytics Setup",
-      "Speed Optimization",
-      "2 Revision Rounds",
-    ],
-    popular: true,
+    name: "3D Signature Store",
+    subtitle: "For brands selling online",
+    title: "3D Signature Shopify / E-Commerce Store",
+    description: "An online store with depth and movement that stays quick on a phone.",
+    pkr: 45000,
+    usd: 179,
+    features: ["Shopify or e-commerce store", "Lightweight 3D-tilt product cards", "Floating hero section", "Fast mobile checkout"],
+    recommended: true,
   },
   {
-    name: "Professional",
-    subtitle: "For established brands",
-    title: "Build a Strong Brand",
-    description: "A complete digital experience with advanced business features.",
-    originalPrice: 95000,
-    salePrice: 76000,
-    features: [
-      "Up to 12 Custom Pages",
-      "Premium UI/UX Design",
-      "Blog & Service Pages",
-      "Advanced On-Page SEO",
-      "Analytics & Search Console",
-      "Performance Optimization",
-      "30 Days Support",
-    ],
-  },
-  {
-    name: "E-Commerce",
-    subtitle: "For online stores",
-    title: "Sell Online",
-    description: "Launch an online store with essential shopping functionality.",
-    originalPrice: 150000,
-    salePrice: 120000,
-    features: [
-      "Online Store Setup",
-      "Up to 50 Products",
-      "Shopping Cart & Checkout",
-      "COD / Available Gateway Setup",
-      "Order Management",
-      "Shipping Configuration",
-      "30 Days Support",
-    ],
-  },
-  {
-    name: "Custom Application",
-    subtitle: "For advanced business needs",
-    title: "Build Your Own Platform",
-    description: "Custom software and web applications built around your workflow.",
-    originalPrice: 250000,
-    salePrice: 200000,
-    features: [
-      "Custom Web Application",
-      "Full-Stack Development",
-      "Database & API Integration",
-      "Admin Dashboard",
-      "User Authentication",
-      "Custom Business Features",
-      "Project-Based Support",
-    ],
+    name: "3D Walk-In Studio",
+    subtitle: "For brands that want to be remembered",
+    title: "3D Walk-In Studio Experience",
+    description: "Visitors scroll to walk through your own 3D space.",
+    pkr: 85000,
+    usd: 349,
+    features: ["Full scroll-through 3D showcase", "Built like our own walk-in studio"],
+    example: { label: "See a live example", href: "/zeyvion-walk-in/index.html" },
   },
 ];
 
-const internationalPackages: PackageItem[] = [
-  {
-    name: "Launch",
-    subtitle: "For startups & small businesses",
-    title: "Launch Your Brand",
-    description: "A professional starting point for your online presence.",
-    originalPrice: 299,
-    salePrice: 239,
-    features: [
-      "1–3 Custom Pages",
-      "Responsive Website Design",
-      "WhatsApp Integration",
-      "Contact Form",
-      "Basic SEO Setup",
-      "Social Media Links",
-      "1 Revision Round",
-    ],
-  },
-  {
-    name: "Business Growth",
-    subtitle: "For growing businesses",
-    title: "Grow Your Business",
-    description: "A polished website designed to attract and convert customers.",
-    originalPrice: 599,
-    salePrice: 479,
-    features: [
-      "Up to 7 Custom Pages",
-      "Premium Website Design",
-      "Lead Generation Forms",
-      "SEO Foundation",
-      "Google Analytics Setup",
-      "Speed Optimization",
-      "2 Revision Rounds",
-    ],
-    popular: true,
-  },
-  {
-    name: "Professional",
-    subtitle: "For established brands",
-    title: "Build a Strong Brand",
-    description: "A complete digital experience with advanced business features.",
-    originalPrice: 999,
-    salePrice: 799,
-    features: [
-      "Up to 12 Custom Pages",
-      "Premium UI/UX Design",
-      "Blog & Service Pages",
-      "Advanced On-Page SEO",
-      "Analytics & Search Console",
-      "Performance Optimization",
-      "30 Days Support",
-    ],
-  },
-  {
-    name: "E-Commerce",
-    subtitle: "For online stores",
-    title: "Sell Online",
-    description: "Launch an online store with essential shopping functionality.",
-    originalPrice: 1499,
-    salePrice: 1199,
-    features: [
-      "Online Store Setup",
-      "Up to 50 Products",
-      "Shopping Cart & Checkout",
-      "Payment Gateway Setup",
-      "Order Management",
-      "Shipping Configuration",
-      "30 Days Support",
-    ],
-  },
-  {
-    name: "Custom Application",
-    subtitle: "For advanced business needs",
-    title: "Build Your Own Platform",
-    description: "Custom software and web applications built around your workflow.",
-    originalPrice: 2499,
-    salePrice: 1999,
-    features: [
-      "Custom Web Application",
-      "Full-Stack Development",
-      "Database & API Integration",
-      "Admin Dashboard",
-      "User Authentication",
-      "Custom Business Features",
-      "Project-Based Support",
-    ],
-  },
-];
+const PRICING_NOTE = "Domain, hosting, and Shopify subscription billed separately at actual cost (or assisted setup available).";
 
 type ExtraService = {
   name: string;
@@ -265,13 +123,19 @@ function formatPrice(value: number, currency: Currency) {
   return `$${value.toLocaleString("en-US")}`;
 }
 
+const packageValue = (item: PackageItem, currency: Currency) =>
+  `${item.name} - ${formatPrice(currency === "PKR" ? item.pkr : item.usd, currency)} (${currency})`;
+
+const serviceValue = (item: ExtraService, currency: Currency) =>
+  `${item.name} - ${formatPrice(currency === "PKR" ? item.pkr : item.usd, currency)} ${currency}`;
+
 export function PackagesAndContact() {
   const [currency, setCurrency] = useState<Currency>("USD");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const [pkg, setPkg] = useState("Business Growth - $479 (USD)");
+  const [pkg, setPkg] = useState(packageValue(packages[1], "USD"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
@@ -300,9 +164,6 @@ export function PackagesAndContact() {
     setMessage(`Concept of interest: ${concept.title} (${concept.category})\n\nI would like something similar for my business. `);
   }, []);
 
-  const packages =
-    currency === "PKR" ? pakistanPackages : internationalPackages;
-
   const pickPkg = (value: string) => {
     setPkg(value);
     document.getElementById("contact")?.scrollIntoView({
@@ -313,12 +174,11 @@ export function PackagesAndContact() {
   const changeCurrency = (value: Currency) => {
     setCurrency(value);
 
-    const defaultPackage =
-      value === "PKR"
-        ? "Business Growth - Rs. 44,000 (PKR)"
-        : "Business Growth - $479 (USD)";
-
-    setPkg(defaultPackage);
+    // Keep the same choice, shown in the new currency.
+    const samePackage = packages.find((item) => packageValue(item, currency) === pkg);
+    const sameService = extraServices.find((item) => serviceValue(item, currency) === pkg);
+    if (samePackage) setPkg(packageValue(samePackage, value));
+    if (sameService) setPkg(serviceValue(sameService, value));
     setBudget("Not decided yet");
   };
 
@@ -435,26 +295,23 @@ export function PackagesAndContact() {
               </button>
             </div>
 
-            <span className="rounded-full border border-green-400/20 bg-green-400/10 px-4 py-2 text-xs font-bold text-green-300">
-              20% Launch Offer on All Packages
-            </span>
           </div>
 
           {/* PACKAGE CARDS */}
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-xl grid-cols-1 gap-6 lg:max-w-none lg:grid-cols-3">
             {packages.map((p) => (
               <div
                 key={p.name}
                 className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-2 sm:p-8 ${
-                  p.popular
+                  p.recommended
                     ? "border-[#29D9FF]/60 bg-gradient-to-b from-[#29D9FF]/10 via-[#5146E8]/[0.06] to-[#090B18] shadow-[0_0_40px_rgba(34,211,238,0.10)]"
                     : "border-white/10 bg-white/[0.035] hover:border-[#29D9FF]/40"
                 }`}
               >
-                {p.popular && (
-                  <div className="mb-5 inline-flex rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#8B43FF] px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
-                    ★ Most Popular
+                {p.recommended && (
+                  <div className="mb-5 inline-flex self-start rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#8B43FF] px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
+                    Recommended
                   </div>
                 )}
 
@@ -476,19 +333,9 @@ export function PackagesAndContact() {
                   </p>
 
                   <div className="mt-7">
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm text-zinc-400 line-through">
-                        {formatPrice(p.originalPrice, currency)}
-                      </span>
-
-                      <span className="rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold text-red-300">
-                        20% OFF
-                      </span>
-                    </div>
-
-                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2">
                       <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
-                        {formatPrice(p.salePrice, currency)}
+                        {formatPrice(currency === "PKR" ? p.pkr : p.usd, currency)}
                       </span>
                       <span className="text-xs text-zinc-400">
                         starting at
@@ -512,18 +359,21 @@ export function PackagesAndContact() {
                         </li>
                       ))}
                     </ul>
+                    {p.example && (
+                      <a href={p.example.href} className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-[#29D9FF] underline underline-offset-4 hover:text-white">
+                        {p.example.label}
+                      </a>
+                    )}
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() =>
-                    pickPkg(
-                      `${p.name} - ${formatPrice(p.salePrice, currency)} (${currency})`
-                    )
+                    pickPkg(packageValue(p, currency))
                   }
                   className={`mt-9 w-full rounded-full py-4 text-sm font-bold transition ${
-                    p.popular
+                    p.recommended
                       ? "bg-gradient-to-r from-[#E7F7FF] to-[#5146E8] text-white shadow-lg shadow-[#5146E8]/20 hover:opacity-90"
                       : "border border-white/15 bg-white/[0.06] text-white hover:border-[#29D9FF]/50 hover:bg-white/10"
                   }`}
@@ -534,8 +384,12 @@ export function PackagesAndContact() {
             ))}
           </div>
 
-          <p className="mt-8 text-center text-xs leading-6 text-zinc-400">
-            All prices are starting estimates, not a final invoice. Before work begins, you receive a written scope and quotation. Domain, hosting, renewals, paid tools, taxes and payment fees are separate unless your quotation explicitly includes them. No work starts without your approval.
+          <p className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#29D9FF]/30 bg-[#29D9FF]/[0.07] px-5 py-4 text-center text-base font-semibold leading-7 text-white">
+            {PRICING_NOTE}
+          </p>
+
+          <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-6 text-zinc-400">
+            All prices are starting estimates, not a final invoice. Before work begins, you receive a written scope and quotation. Renewals, paid tools, taxes and payment fees are separate unless your quotation explicitly includes them. No work starts without your approval.
           </p>
 
           {/* EXTRA SERVICES */}
@@ -864,9 +718,9 @@ export function PackagesAndContact() {
                       {packages.map((p) => (
                         <option
                           key={p.name}
-                          value={`${p.name} - ${formatPrice(p.salePrice, currency)} (${currency})`}
+                          value={packageValue(p, currency)}
                         >
-                          {p.name} - {formatPrice(p.salePrice, currency)}
+                          {p.name} - {formatPrice(currency === "PKR" ? p.pkr : p.usd, currency)}
                         </option>
                       ))}
 
