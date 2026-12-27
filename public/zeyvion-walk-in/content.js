@@ -32,6 +32,12 @@ const PACKAGES = [
   { tier: 'Custom Application', name: 'Build Your Own Platform', who: 'For advanced business needs', USD: ['$1,999', '$2,499'], PKR: ['Rs. 200,000', 'Rs. 250,000'], list: ['Custom web application', 'Full-stack development', 'Database and API integration', 'Admin dashboard', 'User authentication', 'Custom business features', 'Project-based support'] },
 ];
 
+const STORE_PACKAGES = [
+  { name: 'Essential Store', who: 'A premium first store for a small catalogue', USD: '$199', PKR: 'Rs. 29,900', limit: 'Up to 20 products', list: ['Premium responsive storefront', 'Product pages and categories', 'Cart with WhatsApp / COD order flow', 'Basic shipping rules'] },
+  { name: 'Growth Store', who: 'More control as your catalogue grows', USD: '$349', PKR: 'Rs. 49,900', limit: 'Up to 50 products', hot: true, list: ['Everything in Essential', 'Collection filters and better discovery', 'Checkout and order setup', 'Basic analytics and SEO foundation'] },
+  { name: 'Signature Store', who: 'A richer experience for ambitious brands', USD: '$649', PKR: 'Rs. 89,900', limit: 'Up to 100 products', list: ['Everything in Growth', 'Premium product storytelling', 'Enhanced search and merchandising', 'Gateway integration where supported', '30 days post-launch support'] },
+];
+
 const EXTRAS = [
   ['Logo & Brand Identity', 'Professional logo, colors and brand identity.', '$149', 'Rs. 15,000'],
   ['Landing Page', 'A focused landing page for your product or campaign.', '$149', 'Rs. 15,000'],
