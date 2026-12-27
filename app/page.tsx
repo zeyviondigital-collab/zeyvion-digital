@@ -4,6 +4,8 @@ import { SiteHeader } from "./SiteHeader";
 import { HeroAndShowcase } from "./HeroAndShowcase";
 import { WorkAndServices } from "./WorkAndServices";
 import { PackagesAndContact } from "./Sections";
+import { HowItWorks } from "./HowItWorks";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 function StudioSection() {
   const values = [
@@ -196,7 +198,7 @@ function TrustSection() {
               <h3 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">See a concept experience in action.</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">Our showcase includes concept demonstrations created to illustrate design and functionality. They are examples of our approach, not claimed client projects or customer results.</p>
             </div>
-            <a href="/demos/real-estate" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-[#29D9FF] hover:bg-black/35">View concept demo <span className="ml-3">↗</span></a>
+            <a href="/demos/ecommerce" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-[#29D9FF] hover:bg-black/35">View concept demo <span className="ml-3">↗</span></a>
           </div>
         </div>
       </div>
@@ -208,11 +210,13 @@ function TrustSection() {
 
 function FAQSection() {
   const questions = [
+    { q: "How long will my website or store take?", a: "It depends on the package, how ready your content is and how quickly you send feedback. We agree a delivery date in your written quotation before you pay anything." },
+    { q: "How do I pay?", a: "In two halves. You pay 50% in advance to start the work, and the other 50% after you approve the finished site on your live preview link, before launch and handover." },
+    { q: "Can I ask for changes?", a: "Yes. You review the site on a live preview link and send your changes. The number of revision rounds is written in your quotation. New pages or features outside the agreed scope are quoted separately." },
+    { q: "Are domain, hosting and Shopify included in the price?", a: "No. Domain, hosting, and Shopify subscription are billed separately at actual cost (or assisted setup available)." },
     { q: "How does a project begin?", a: "Start by sharing your goals, preferred services and any useful references through the project inquiry form. We review the brief and discuss scope, budget and the appropriate next step." },
-    { q: "Are domain and hosting included in the package price?", a: "No. Domain registration, hosting and renewals are separate third-party costs. We can help with setup and configuration; the applicable one-time setup fee is shown in the pricing section." },
     { q: "Can I request a custom solution?", a: "Yes. If your requirements do not fit a listed package, choose Custom Project in the inquiry form and describe the workflow, integrations or features you need." },
     { q: "Will my website work on mobile and desktop?", a: "Responsive layouts are part of the website packages. The experience is planned for mobile, tablet and desktop screens, with functionality reviewed against the agreed scope." },
-    { q: "How long will my project take?", a: "Timing depends on the scope, content readiness, integrations and feedback cycles. A project-specific timeline is discussed with the scope and quotation before work begins." },
     { q: "Do you work with international businesses?", a: "Yes. The website presents pricing for Pakistan and international clients, and project enquiries can be submitted from anywhere." },
   ];
 
@@ -250,6 +254,8 @@ export default function HomePage() {
       <main>
         <HeroAndShowcase />
 
+        <HowItWorks />
+
         <StudioSection />
 
         <TrustSection />
@@ -265,7 +271,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#060708] px-5 py-10 sm:px-8">
+      <footer className="border-t border-white/10 bg-[#060708] px-5 pb-28 pt-10 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div>
             <Link href="/" className="text-2xl font-black text-white">
@@ -290,6 +296,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+      <WhatsAppButton />
     </div>
   );
 }

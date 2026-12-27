@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
+import { TiltCard } from "../../TiltCard";
 import { ConceptBar } from "../ConceptBar";
 import { BagDialog, type Line } from "./BagDialog";
 import { ProductDialog } from "./ProductDialog";
@@ -72,11 +73,11 @@ export default function EcommerceDemo() {
             const isSaved = saved.includes(item.id);
             return (
               <article key={item.id} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#e7e3da]">
+                <TiltCard className="relative aspect-[4/5] overflow-hidden bg-[#e7e3da] shadow-[0_18px_34px_-18px_rgba(32,35,31,.45)]">
                   <button type="button" onClick={() => setOpen(item)} aria-label={`View ${item.name}`} className="absolute inset-0"><img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /></button>
                   {item.tag && <span className="pointer-events-none absolute left-3 top-3 bg-[#f4f1eb]/95 px-2.5 py-1 text-xs">{item.tag}</span>}
                   <button type="button" aria-pressed={isSaved} aria-label={isSaved ? `Remove ${item.name} from saved` : `Save ${item.name}`} onClick={() => toggleSaved(item.id)} className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-[#f4f1eb]/95 text-xl hover:bg-white">{isSaved ? "♥" : "♡"}</button>
-                </div>
+                </TiltCard>
                 <div className="mt-4 gap-3 sm:flex sm:justify-between"><h3 className="font-medium tracking-tight">{item.name}</h3><span className="shrink-0 text-sm tabular-nums sm:pt-0.5">{usd(item.price)}</span></div>
                 <p className="mt-1 text-sm text-[#6b6c62]">{item.detail}</p>
                 <button type="button" onClick={() => add(item, item.finishes[0].name, 1)} aria-label={`Add ${item.name} to bag`} className="mt-3 min-h-11 w-full border border-[#252b25] text-sm font-medium transition hover:bg-[#252b25] hover:text-white">Add to bag</button>

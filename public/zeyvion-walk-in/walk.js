@@ -18,6 +18,8 @@ $('#cap-work').innerHTML = WORK.map((w, i) => `<section class="cap ${i % 2 ? '' 
 $('#rail').innerHTML = STOPS.map(([n], i) => `<button data-stop="${i}" aria-label="${n}"><span>${n}</span><i></i></button>`).join('');
 const priceHTML = p => `<div class="price">${p[currency]}<small>starting at</small></div>`;
 
+const extraHTML = e => `<div><h3>${e[0]}</h3><p>${e[1]}</p><p style="color:#fff;font-weight:650">From ${currency === 'USD' ? e[2] : e[3]}</p></div>`;
+
 function drawPlan() {
   $('#planIn').innerHTML = `<div class="top"><strong>Zeyvion Digital</strong><button class="btn line" data-close>Back to the walk</button></div>
   <h2>What we do</h2><div class="g3">${SERVICES.map(s => `<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
@@ -26,7 +28,8 @@ function drawPlan() {
   <h2>Packages</h2><div class="swap" role="group" aria-label="Pricing currency" style="margin-bottom:20px"><button data-cur="PKR">PKR</button><button data-cur="USD">USD</button></div>
   <div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Recommended. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i}">Choose</button></div>`).join('')}</div>
   <p class="billed">${BILLED_NOTE}</p><p style="max-width:80ch">${PRICE_NOTE}</p>
-  <h2>Single services</h2><div class="g3">${EXTRAS.map(e => `<div><h3>${e[0]}</h3><p>${e[1]}</p><p style="color:#fff;font-weight:650">From ${currency === 'USD' ? e[2] : e[3]}</p></div>`).join('')}</div>
+  <h2>Smaller website jobs</h2><p style="margin-bottom:18px">Each starts below the 5-page Starter Website.</p><div class="g3">${WEB_EXTRAS.map(extraHTML).join('')}</div>
+  <h2>Other services</h2><p style="margin-bottom:18px">Separate work, not part of the website packages.</p><div class="g3">${OTHER_EXTRAS.map(extraHTML).join('')}</div>
   <h2>Start a project</h2><p>WhatsApp +1 307 346 1753 or email ${EMAIL}. Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="btn go" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Open WhatsApp</a><a class="btn line" href="mailto:${EMAIL}">Email us</a></div>
   <footer><a href="/">Main site</a><a href="${SITE}/privacy-policy">Privacy</a><a href="${SITE}/terms-of-service">Terms</a><a href="${SITE}/refund-policy">Refunds</a><a href="${SITE}/#faqs">FAQs</a></footer>`;

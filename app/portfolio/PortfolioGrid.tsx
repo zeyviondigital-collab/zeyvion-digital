@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { categories, concepts, similarBuildHref } from "./concepts";
 import { ConceptMockup } from "./ConceptMockup";
+import { similarBuildMessage, whatsappHref } from "../whatsapp";
 
 export function PortfolioGrid() {
   const [active, setActive] = useState<(typeof categories)[number]>("All");
@@ -40,15 +41,18 @@ export function PortfolioGrid() {
                   <span className="rounded-full bg-[#29D9FF]/15 px-3 py-1 font-semibold text-[#9DEBFF]">Concept Demo</span>
                   <span className="text-white/60">{item.number} · {item.category}</span>
                 </div>
-                <h3 className={"mt-4 font-semibold tracking-tight " + (large ? "text-3xl sm:text-4xl" : "text-2xl")}>{item.title}</h3>
+                {item.highlight && <p className="mt-4 text-base font-semibold text-[#9DEBFF]">{item.highlight.label}</p>}
+                <h3 className={(item.highlight ? "mt-1.5 " : "mt-4 ") + "font-semibold tracking-tight " + (large ? "text-3xl sm:text-4xl" : "text-2xl")}>{item.title}</h3>
                 <dl className="mt-5 space-y-3 text-[15px] leading-6">
                   <div><dt className="font-semibold text-white/60">Problem</dt><dd className="text-white/85">{item.problem}</dd></div>
                   <div><dt className="font-semibold text-[#9DEBFF]">Solution</dt><dd className="text-white">{item.solution}</dd></div>
                 </dl>
+                {item.highlight && <p className="mt-5 text-[15px] leading-6 text-white/85">{item.highlight.text}</p>}
                 <p className="mt-5 text-sm text-white/55">{item.tags.join(" · ")}</p>
                 <div className={"mt-auto flex flex-wrap gap-3 pt-7 " + (large ? "lg:mt-0" : "")}>
                   <Link href={item.href} aria-label={`Open ${item.title} interactive concept`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#29D9FF] px-5 text-sm font-bold text-[#06101c] transition hover:bg-[#9DEBFF]">Open interactive concept</Link>
                   <Link href={similarBuildHref(item.slug)} aria-label={`Request a build similar to ${item.title}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white transition hover:border-[#29D9FF] hover:text-[#9DEBFF]">Request Similar Build</Link>
+                  <a href={whatsappHref(similarBuildMessage(item.title))} target="_blank" rel="noopener noreferrer" aria-label={`Ask about ${item.title} on WhatsApp`} className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-[#7ff0a8] underline underline-offset-4 transition hover:text-white">Ask on WhatsApp</a>
                 </div>
               </div>
             </article>

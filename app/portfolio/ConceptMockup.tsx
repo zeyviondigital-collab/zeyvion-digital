@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { TiltCard } from "../TiltCard";
 import type { Concept } from "./concepts";
 
 /** Desktop browser frame with a phone in front, both showing real screenshots of the demo. */
 export function ConceptMockup({ concept, large, priority }: { concept: Concept; large: boolean; priority?: boolean }) {
-  return (
-    <div className="relative flex h-full items-center px-[6%] pb-[9%] pt-[7%]" style={{ backgroundColor: concept.stage }}>
+  const frames = (
+    <>
       <div className="relative w-[91%]">
         <div className="overflow-hidden rounded-[10px] bg-[#16181d] shadow-[0_24px_50px_-12px_rgba(0,0,0,.55)] ring-1 ring-black/20">
           <div className="flex h-7 items-center gap-1.5 px-3" aria-hidden="true">
@@ -34,6 +35,13 @@ export function ConceptMockup({ concept, large, priority }: { concept: Concept; 
           className="block h-auto w-full rounded-[9px] sm:rounded-[12px]"
         />
       </div>
+    </>
+  );
+  const layout = "relative flex h-full items-center px-[6%] pb-[9%] pt-[7%]";
+
+  return (
+    <div className="h-full" style={{ backgroundColor: concept.stage }}>
+      {concept.highlight ? <TiltCard className={layout}>{frames}</TiltCard> : <div className={layout}>{frames}</div>}
     </div>
   );
 }

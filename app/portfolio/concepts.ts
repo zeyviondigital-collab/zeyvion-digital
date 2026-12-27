@@ -12,9 +12,27 @@ export type Concept = {
   tags: string[];
   /** Flat colour behind the device frames, taken from the concept's own palette. */
   stage: string;
+  /** Extra framing for the featured card. Must be true of the demo itself. */
+  highlight?: { label: string; text: string };
 };
 
 export const concepts: Concept[] = [
+  {
+    slug: "commerce-considered",
+    number: "02",
+    category: "E-Commerce",
+    title: "Commerce, considered.",
+    address: "atelier",
+    problem: "Crowded stores where shoppers lose the product before they reach the bag.",
+    solution: "A calm storefront with quick view, finish options and a checkout in one panel.",
+    href: "/demos/ecommerce",
+    tags: ["3D-tilt product cards", "Quick view", "Product options", "Sample checkout"],
+    highlight: {
+      label: "3D-feel, Shopify-ready design",
+      text: "Product cards tilt as you move or scroll. We can build this design as your own Shopify store. Atelier is a made-up shop, not a live client store.",
+    },
+    stage: "#d9d2c4",
+  },
   {
     slug: "modern-estate",
     number: "01",
@@ -26,18 +44,6 @@ export const concepts: Concept[] = [
     href: "/demos/real-estate",
     tags: ["Villa tour", "Live search", "Viewing request"],
     stage: "#2b2519",
-  },
-  {
-    slug: "commerce-considered",
-    number: "02",
-    category: "E-Commerce",
-    title: "Commerce, considered.",
-    address: "atelier",
-    problem: "Crowded stores where shoppers lose the product before they reach the bag.",
-    solution: "A calm storefront with quick view, finish options and a checkout in one panel.",
-    href: "/demos/ecommerce",
-    tags: ["Quick view", "Product options", "Sample checkout"],
-    stage: "#d9d2c4",
   },
   {
     slug: "clarity-in-every-metric",
@@ -77,7 +83,7 @@ export const concepts: Concept[] = [
   },
 ];
 
-export const categories: ("All" | ConceptCategory)[] = ["All", "Real Estate", "E-Commerce", "SaaS", "AI & Automation", "Brand Identity"];
+export const categories: ("All" | ConceptCategory)[] = ["All", "E-Commerce", "Real Estate", "SaaS", "AI & Automation", "Brand Identity"];
 
 /** Opens the homepage contact form with the concept name filled in. */
 export const similarBuildHref = (slug: string) => `/?concept=${slug}#contact`;

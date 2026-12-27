@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { similarBuildMessage, whatsappHref } from "../whatsapp";
 import { concepts, similarBuildHref } from "../portfolio/concepts";
 
 /** Closing strip shared by all five demos: honest label, plus the way to the contact form. */
@@ -16,6 +17,7 @@ export function ConceptBar({ slug }: { slug: string }) {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href={similarBuildHref(slug)} className="inline-flex min-h-12 items-center rounded-full bg-[#29D9FF] px-6 text-sm font-bold text-[#06101c] transition hover:bg-[#9DEBFF]">Request Similar Build</Link>
+          <a href={whatsappHref(similarBuildMessage(concept.title))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-[#25D366]/60 px-6 text-sm font-semibold text-[#7ff0a8] transition hover:border-[#25D366] hover:text-white">Ask on WhatsApp</a>
           <Link href="/portfolio" className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-sm font-semibold transition hover:border-[#29D9FF]">All concepts</Link>
         </div>
       </div>

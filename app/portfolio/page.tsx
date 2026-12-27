@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
+import { WhatsAppButton } from "../WhatsAppButton";
 import { PortfolioGrid } from "./PortfolioGrid";
 
 export const metadata = {
@@ -98,7 +99,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#050716] px-4 py-8 sm:px-6">
+      <footer className="border-t border-white/10 bg-[#050716] px-4 pb-28 pt-8 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-white/40">© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/45">
@@ -109,6 +110,7 @@ export default function PortfolioPage() {
           </nav>
         </div>
       </footer>
+      <WhatsAppButton />
     </main>
   );
 }

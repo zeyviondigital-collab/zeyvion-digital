@@ -59,26 +59,38 @@ type ExtraService = {
   pkr: number;
   usd: number;
   recurring?: string;
+  /** Smaller website jobs. Keep these below the Starter Website price. */
+  website?: boolean;
 };
 
 const extraServices: ExtraService[] = [
+  {
+    name: "Landing Page",
+    description: "One focused page for a product or campaign. Need 5 pages? Choose the Starter Website.",
+    pkr: 15000,
+    usd: 59,
+    website: true,
+  },
+  {
+    name: "Website Redesign",
+    description: "A fresh look for the website you already have. New pages or a full rebuild are quoted as a package.",
+    pkr: 20000,
+    usd: 79,
+    website: true,
+  },
+  {
+    name: "Website Maintenance",
+    description: "Updates, backups and routine website care.",
+    pkr: 5000,
+    usd: 49,
+    recurring: "/ month",
+    website: true,
+  },
   {
     name: "Logo & Brand Identity",
     description: "Professional logo, colors and brand identity.",
     pkr: 15000,
     usd: 149,
-  },
-  {
-    name: "Landing Page",
-    description: "A focused landing page for your product or campaign.",
-    pkr: 15000,
-    usd: 149,
-  },
-  {
-    name: "Website Redesign",
-    description: "Refresh your existing website with a modern look.",
-    pkr: 25000,
-    usd: 249,
   },
   {
     name: "AI & Business Automation",
@@ -101,13 +113,6 @@ const extraServices: ExtraService[] = [
     recurring: "/ month",
   },
   {
-    name: "Website Maintenance",
-    description: "Updates, backups and routine website care.",
-    pkr: 5000,
-    usd: 49,
-    recurring: "/ month",
-  },
-  {
     name: "Content Creation",
     description: "Creative content for websites and digital platforms.",
     pkr: 15000,
@@ -122,6 +127,11 @@ function formatPrice(value: number, currency: Currency) {
 
   return `$${value.toLocaleString("en-US")}`;
 }
+
+const serviceGroups = [
+  { title: "Smaller website jobs", note: "For when you don't need a full package. Each starts below the 5-page Starter Website.", items: extraServices.filter((item) => item.website), grid: "sm:grid-cols-2 lg:grid-cols-3" },
+  { title: "Other services", note: "Separate work, not part of the website packages.", items: extraServices.filter((item) => !item.website), grid: "sm:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-last-child(-n+2)]:col-span-3 sm:max-lg:[&>*:last-child]:col-span-2" },
+];
 
 const packageValue = (item: PackageItem, currency: Currency) =>
   `${item.name} - ${formatPrice(currency === "PKR" ? item.pkr : item.usd, currency)} (${currency})`;
@@ -423,8 +433,12 @@ export function PackagesAndContact() {
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {extraServices.map((service) => {
+            {serviceGroups.map((group) => (
+              <div key={group.title} className="mb-12 last:mb-0">
+                <h4 className="text-xl font-bold text-white">{group.title}</h4>
+                <p className="mb-5 mt-1 text-sm leading-6 text-zinc-400">{group.note}</p>
+                <div className={`grid gap-5 ${group.grid}`}>
+              {group.items.map((service) => {
                 const price =
                   currency === "PKR" ? service.pkr : service.usd;
 
@@ -433,9 +447,9 @@ export function PackagesAndContact() {
                     key={service.name}
                     className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-[#29D9FF]/40"
                   >
-                    <h4 className="text-lg font-bold text-white">
+                    <h5 className="text-lg font-bold text-white">
                       {service.name}
-                    </h4>
+                    </h5>
 
                     <p className="mt-3 min-h-[48px] text-sm leading-6 text-zinc-400">
                       {service.description}
@@ -469,7 +483,9 @@ export function PackagesAndContact() {
                   </div>
                 );
               })}
-            </div>
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* DOMAIN AND HOSTING */}
