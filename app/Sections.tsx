@@ -164,6 +164,19 @@ export function PackagesAndContact() {
     setMessage(`Concept of interest: ${concept.title} (${concept.category})\n\nI would like something similar for my business. `);
   }, []);
 
+  // Visitors whose device is set to Pakistan time start in PKR (same rule as the walk-in).
+  useEffect(() => {
+    try {
+      if (Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Karachi") return;
+    } catch {
+      return;
+    }
+    setCurrency("PKR");
+    setPkg((current) =>
+      current === packageValue(packages[1], "USD") ? packageValue(packages[1], "PKR") : current
+    );
+  }, []);
+
   const pickPkg = (value: string) => {
     setPkg(value);
     document.getElementById("contact")?.scrollIntoView({
