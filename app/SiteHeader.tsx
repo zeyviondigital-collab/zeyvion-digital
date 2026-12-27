@@ -43,10 +43,11 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
           {links.map((link) => (
             <Link key={link.href} href={sectionHref(link.href)} className="lux-nav-link">{link.label}</Link>
           ))}
+          <a href="/zeyvion-walk-in/index.html" className="lux-nav-link whitespace-nowrap">Visit the Studio</a>
           <a href={sectionHref("#contact")} className="lux-button lux-button-gold">Start a project <span aria-hidden="true">↗</span></a>
         </nav>
 
@@ -66,6 +67,9 @@ export function SiteHeader() {
                 <span>{link.label}</span><span className="text-[10px] tracking-widest text-[#29D9FF]">0{index + 1} ↗</span>
               </Link>
             ))}
+            <a href="/zeyvion-walk-in/index.html" className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
+              <span>Visit the Studio</span><span className="text-[10px] tracking-widest text-[#29D9FF]">07 ↗</span>
+            </a>
             <a href={sectionHref("#contact")} onClick={() => setOpen(false)} className="lux-button lux-button-gold mt-2 min-h-12 justify-center">Discuss your project <span aria-hidden="true">↗</span></a>
           </div>
         </nav>

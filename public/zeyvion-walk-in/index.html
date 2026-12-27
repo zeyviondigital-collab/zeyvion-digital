@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeyvion Digital walk-in studio</title>
+<meta name="claude:search" content="A walk-in website for a digital studio. Scrolling walks the visitor from a neon street front through glass doors, past five lit concept screens and a room of priced packages, to a desk where they start a project on WhatsApp or email. Dark navy with cyan and violet light. Also known as a 3D virtual tour landing page or immersive studio walkthrough.">
+<meta name="description" content="Walk into Zeyvion Digital: websites, online stores, automation and brand identity.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#04050f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230c1230'/%3E%3Cpath d='M14 16h20L14 33h20' fill='none' stroke='%232ad8ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#04050f;--panel:#0a0e20;--ink:#f3f7ff;--soft:#b3bfd8;--line:#26304f;--cyan:#2ad8ff;--violet:#7c4dff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+.go{background:linear-gradient(100deg,#c9f4ff,var(--cyan) 45%,#8a63ff);color:#04102a}
+.line{border:1px solid #4a587f;background:#060918b8}.line:hover{border-color:var(--cyan)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;background:var(--bg) url(assets/poster.jpg) center/cover no-repeat}
+#stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}
+#stage.on canvas{opacity:1}
+#road{height:1100vh}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,#04050fe8,#04050f8a 24%,#04050f00 48%)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,2.6vw,36px);background:linear-gradient(#04050fd9,#04050f00)}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.03em}
+.logo svg{width:40px;height:40px}.logo i{color:var(--cyan);font-style:normal}
+header .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:760px){header .main{display:none}}
+@media(max-width:560px){header .go{display:none}.logo{font-size:18px}.logo svg{width:36px;height:36px}}
+</style>
+<div id="stage" aria-hidden="true"></div>
+<div id="shade"></div>
+<header>
+  <a class="logo" href="#street" data-stop="0" aria-label="Zeyvion Digital, back to the street">
+    <svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="zg" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#e8fbff"/><stop offset=".45" stop-color="#2ad8ff"/><stop offset="1" stop-color="#8a7bff"/></linearGradient></defs><rect x="2" y="4" width="42" height="42" rx="12" fill="#0c1230" stroke="#1d5f80" stroke-width="1.2"/><path d="M14 17h18L14 33h18" stroke="url(#zg)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="5" r="4" fill="#2ad8ff"/></svg>
+    <span>ZEYVION<i>.</i></span></a>
+  <a class="btn line main" href="/">Main site</a>
+  <button class="btn line" id="openPlan">Skip the walk</button>
+  <button class="btn go" data-stop="4">Start a project</button>
+</header>
+
+<style>
+.cap{position:fixed;z-index:3;left:clamp(16px,4.4vw,64px);bottom:clamp(24px,6vh,60px);width:min(560px,calc(100vw - 32px));opacity:0;visibility:hidden}
+.cap.right{left:auto;right:clamp(90px,8vw,130px);width:min(400px,40vw)}
+.cap p{color:#d3dcf0;margin-top:14px;max-width:52ch;text-shadow:0 1px 12px #04050f}
+.cap h1{font-size:clamp(40px,5.3vw,76px);font-weight:600}
+.cap h2{font-size:clamp(30px,3.3vw,48px);font-weight:600}
+.cap .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.cap .kind{margin:0 0 8px;color:#8fe9ff;font-weight:600;font-size:15px}
+.few{display:none}
+#cap-packages{width:auto;right:clamp(90px,8vw,130px);display:flex;gap:18px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap;bottom:clamp(20px,3.5vh,36px)}
+#cap-packages h2{font-size:clamp(24px,2.3vw,34px)}#cap-packages p{font-size:14px;margin-top:8px;max-width:60ch}
+#cap-packages .row{margin:0}
+.swap{display:inline-flex;border:1px solid #4a587f;border-radius:99px;padding:3px;background:#060918d9}
+.swap button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:650;font-size:14px;color:var(--soft)}
+.swap [aria-pressed=true]{background:var(--cyan);color:#04102a}
+.chips{display:none}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ .cap,.cap.right{left:16px;right:60px;width:auto;bottom:22px}
+ .few{display:inline}.cap p{font-size:15px;margin-top:10px}.cap .row{margin-top:14px}
+ #cap-packages{right:60px;display:block}#cap-packages .row{margin-top:12px}
+}
+</style>
+<main id="road">
+  <section class="cap" id="cap-street"><h1>Digital, with a higher standard.</h1>
+    <p>We design and build fast, mobile-ready websites, online stores, business automation and distinctive brand identities.</p>
+    <div class="row"><button class="btn go" data-stop="1">Walk in</button><span>or scroll</span></div></section>
+  <section class="cap" id="cap-lobby"><h2>Everything digital. One creative partner.</h2>
+    <p>Nine services under one roof, planned around your customers, goals and budget.<span class="few"> Web development, AI automation, digital marketing, UI/UX, e-commerce, brand identity, software, content and consulting.</span></p>
+    <div class="row"><button class="btn line" data-stop="2">See the work</button></div></section>
+  <div id="cap-work"></div>
+  <section class="cap" id="cap-packages"><div><h2>The right plan for your next big move.</h2>
+    <p>Starting estimates with the 20% launch offer applied. Select a panel to see what it includes.</p></div>
+    <div class="row"><div class="swap" role="group" aria-label="Pricing currency"><button data-cur="PKR">PKR</button><button data-cur="USD">USD</button></div></div></section>
+</main>
+
+<style>
+#rail{position:fixed;z-index:4;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
+#rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;height:44px;font-size:14px;font-weight:600;color:#fff}
+#rail span{opacity:0;transition:opacity .2s;text-shadow:0 0 8px #000,0 0 3px #000}
+#rail i{width:10px;height:10px;margin:0 7px;border-radius:9px;border:1.5px solid #9fb0d6;background:#04050f;transition:height .25s,background .25s}
+#rail [aria-current] i{background:var(--cyan);border-color:var(--cyan);height:26px}
+#rail button:hover span,#rail button:focus-visible span,#rail [aria-current] span{opacity:1}
+@media(max-width:1240px){#rail [aria-current] span{opacity:0}}
+body.close #rail{opacity:0;visibility:hidden}
+@media(max-width:820px){#rail{right:4px}#rail span{display:none}}
+.side{position:fixed;z-index:6;right:clamp(16px,8.5vw,124px);top:50%;width:min(430px,calc(100vw - 32px));max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:auto;padding:28px;border-radius:22px;border:1px solid var(--line);background:#0a0e20;transform:translateY(-46%);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1),visibility .3s}
+.side:not(.on){pointer-events:none}
+.side.on{opacity:1;visibility:visible;transform:translateY(-50%)}
+.side h2{font-size:30px;font-weight:650;padding-right:44px}.side p{color:var(--soft);margin-top:12px}
+.side ul{margin:18px 0 0;padding:0;list-style:none}.side li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.side .kind{margin:0 0 8px;color:#8fe9ff;font-weight:600;font-size:15px}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:16px;font-size:38px;font-weight:700;letter-spacing:-.04em}.price s{font-size:17px;font-weight:500;letter-spacing:0;color:#93a0bf}
+.side .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;border:1px solid var(--line)}
+#desk label{display:block;margin-top:13px;font-size:14px;font-weight:600}
+#desk input,#desk select,#desk textarea{display:block;width:100%;margin-top:5px;padding:10px 13px;font-size:16px;font-weight:400;border-radius:11px;border:1px solid #3a4770;background:#060918}
+#desk textarea{height:76px;resize:vertical}#desk .row{margin-top:16px}#desk .btn{flex:1}
+#desk small{display:block;margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--soft)}#desk h2{padding:0}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ .side,.side.on{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;border-radius:22px 22px 0 0;max-height:58vh;max-height:58dvh;padding:22px 18px 26px}
+ .side{transform:translateY(30px)}.side h2{font-size:25px}#desk{max-height:66vh;max-height:66dvh}
+ body.sheet #rail{opacity:0;visibility:hidden}
+}
+@media(max-height:760px) and (min-width:821px){#desk p{display:none}#desk textarea{height:56px}.side{padding:22px 26px}}
+</style>
+<nav id="rail" aria-label="Stops on the walk"></nav>
+<aside class="side" id="detail" aria-live="polite"></aside>
+<section class="side" id="desk" aria-label="Start a project">
+  <h2>Your next big idea starts here.</h2>
+  <p>Tell us what you want to build. You get a written scope and quotation before any work begins.</p>
+  <label for="f-name">Your name<input id="f-name" autocomplete="name"></label>
+  <label for="f-pick">What you need<select id="f-pick"></select></label>
+  <label for="f-note">About the project<textarea id="f-note" placeholder="What it is for, and when you need it"></textarea></label>
+  <div class="row"><a class="btn go" id="wa" href="https://wa.me/13073461753" target="_blank" rel="noopener">Open in WhatsApp</a><a class="btn line" id="em" href="mailto:osama@zeyviondigital.com">Email it</a></div>
+  <small>Your message opens ready to send. Or write to us directly:<br>+1 307 346 1753 · osama@zeyviondigital.com<br>Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA</small>
+</section>
+
+<style>
+#plan{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#plan .in{max-width:1240px;margin:auto;padding:26px clamp(16px,3vw,36px) 60px}
+#plan .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;background:var(--bg)}
+#plan h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;margin:56px 0 24px}#plan .top+h2{margin-top:30px}
+#plan h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}#plan p{color:var(--soft);margin-top:7px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 34px}.g3>div{padding:18px 0;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 22px}.shots a{grid-column:span 2;text-decoration:none}.shots a:nth-child(-n+2){grid-column:span 3}
+.shots img{display:block;width:100%;aspect-ratio:1268/678;object-fit:cover;border-radius:14px;margin-bottom:14px;border:1px solid var(--line)}.shots a:hover img{border-color:var(--cyan)}
+.shots u{text-decoration-color:var(--cyan);text-underline-offset:4px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px}.pk>div{display:flex;flex-direction:column;padding:22px 20px;border-radius:18px;background:var(--panel)}.pk .hot{background:#0d3650}
+.pk ul{list-style:none;margin:16px 0 20px;padding:0;font-size:15px;color:#d3dcf0;flex:1}.pk li{padding:4px 0}.pk .price{font-size:30px;flex-wrap:wrap;gap:0 10px}
+#plan footer{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:700px){.shots a,.shots a:nth-child(-n+2){grid-column:1/-1}}
+</style>
+<dialog id="plan" aria-label="The whole site on one page"><div class="in" id="planIn"></div></dialog>
+<noscript><p style="position:fixed;z-index:9;top:80px;left:16px">This walk needs JavaScript. Visit <a href="https://www.zeyviondigital.com">zeyviondigital.com</a> or write to osama@zeyviondigital.com.</p></noscript>
+<script src="content.js"></script>
+<script type="module" src="walk.js"></script>
+</body>
+</html>

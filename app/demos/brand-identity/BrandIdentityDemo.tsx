@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
+import { ConceptBar } from "../ConceptBar";
 
 const palettes = [
   { name: "Obsidian", note: "Quiet confidence", colors: ["#111827", "#D6B77A", "#F5F1E8", "#667085"] },
@@ -70,6 +71,7 @@ export default function BrandIdentityDemo() {
         </aside>
       </div>
     </section>
-    <footer className="border-t border-white/10 px-4 py-7 text-center text-[10px] text-white/35"><Link href="/portfolio" className="hover:text-[#29D9FF]">Back to the concept collection ↗</Link></footer>
+   <ConceptBar slug="distinctive-visual-voice" />
+ <footer className="border-t border-white/10 px-4 py-7 text-center text-[10px] text-white/35"><Link href="/portfolio" className="hover:text-[#29D9FF]">Back to the concept collection ↗</Link></footer>
   </main>;
 }

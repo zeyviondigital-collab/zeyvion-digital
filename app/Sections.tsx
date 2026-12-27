@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { concepts } from "./portfolio/concepts";
 
 type Currency = "PKR" | "USD";
 
@@ -287,6 +288,16 @@ export function PackagesAndContact() {
     };
     window.addEventListener("zeyvion:service-selected", handleServiceSelected);
     return () => window.removeEventListener("zeyvion:service-selected", handleServiceSelected);
+  }, []);
+
+  // "Request Similar Build" links arrive as /?concept=<slug>#contact
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("concept");
+    const concept = concepts.find((item) => item.slug === slug);
+    if (!concept) return;
+    setPkg("Custom Project");
+    setSelectedService(`Similar build: ${concept.title}`);
+    setMessage(`Concept of interest: ${concept.title} (${concept.category})\n\nI would like something similar for my business. `);
   }, []);
 
   const packages =

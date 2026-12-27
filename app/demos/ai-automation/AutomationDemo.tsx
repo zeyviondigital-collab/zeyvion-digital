@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
+import { ConceptBar } from "../ConceptBar";
 
 const initialSteps=[{id:1,icon:"✉",name:"New enquiry received",detail:"Trigger · Website form",kind:"Trigger"},{id:2,icon:"✦",name:"Qualify the request",detail:"AI · Categorise intent and urgency",kind:"AI step"},{id:3,icon:"▤",name:"Create CRM record",detail:"Action · Save contact details",kind:"Action"},{id:4,icon:"↗",name:"Send acknowledgement",detail:"Action · Email response",kind:"Action"}];
 
@@ -35,6 +36,7 @@ export default function AutomationDemo(){
    </div>
    <p className="mt-7 text-center text-[9px] leading-5 text-white/30">This is an interface demonstration only. AI outputs, connected apps, notifications and workflow executions are not live or connected.</p>
   </section>
-  <footer className="border-t border-white/10 px-4 py-8 text-center text-xs text-white/35">Flowstate · A Zeyvion Digital concept experience · <Link href="/portfolio" className="text-[#9DEBFF]">Back to portfolio</Link></footer>
+ <ConceptBar slug="workflows-that-work-smarter" />
+ <footer className="border-t border-white/10 px-4 py-8 text-center text-xs text-white/35">Flowstate · A Zeyvion Digital concept experience · <Link href="/portfolio" className="text-[#9DEBFF]">Back to portfolio</Link></footer>
  </main>;
 }

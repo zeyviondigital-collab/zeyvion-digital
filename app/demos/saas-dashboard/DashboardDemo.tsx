@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
+import { ConceptBar } from "../ConceptBar";
 
 const bars = [38, 54, 46, 68, 58, 78, 63, 88, 72, 96, 80, 100];
 const activity = [{name:"Website redesign",type:"Project update",time:"8 min ago",status:"On track"},{name:"New lead received",type:"CRM activity",time:"24 min ago",status:"New"},{name:"Invoice #1048",type:"Finance",time:"1 hour ago",status:"Paid"},{name:"Campaign review",type:"Marketing",time:"3 hours ago",status:"Review"}];
@@ -27,5 +28,6 @@ export default function DashboardDemo() {
         </section>
       </div>
     </div>
-  </main>;
+  <ConceptBar slug="clarity-in-every-metric" />
+</main>;
 }

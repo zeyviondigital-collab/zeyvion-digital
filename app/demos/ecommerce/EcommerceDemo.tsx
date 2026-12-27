@@ -1,40 +1,98 @@
 "use client";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "../../SiteHeader";
-const products=[
-{id:1,name:"Arc Desk Lamp",category:"Lighting",price:189,detail:"Brushed aluminium · Warm LED",tag:"Bestseller",image:"https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1100&q=85"},
-{id:2,name:"Forma Lounge Chair",category:"Furniture",price:649,detail:"Sculpted oak · Natural linen",tag:"Signature",image:"https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1100&q=85"},
-{id:3,name:"Sora Ceramic Vase",category:"Objects",price:89,detail:"Hand-finished · Matte ceramic",tag:"Limited edit",image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=1100&q=85"},
-{id:4,name:"Line Side Table",category:"Furniture",price:329,detail:"Solid walnut · Satin finish",tag:"",image:"https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=1100&q=85"},
-{id:5,name:"Halo Pendant",category:"Lighting",price:249,detail:"Soft diffusion · Dimmable",tag:"New arrival",image:"https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&w=1100&q=85"},
-{id:6,name:"Tactile Tray",category:"Objects",price:59,detail:"Cast stone · Organic form",tag:"",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1100&q=85"},
-{id:7,name:"Morrow Lounge",category:"Furniture",price:789,detail:"Soft boucle · Sculptural profile",tag:"Editor's pick",image:"https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=1100&q=85"},
-{id:8,name:"Dune Table Light",category:"Lighting",price:159,detail:"Textured glass · Ambient glow",tag:"",image:"https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?auto=format&fit=crop&w=1100&q=85"}];
-const categories=["All","Furniture","Lighting","Objects"];
-export default function EcommerceDemo(){
-const [category,setCategory]=useState("All"),[cart,setCart]=useState<Record<number,number>>({}),[cartOpen,setCartOpen]=useState(false),[notice,setNotice]=useState(""),[sort,setSort]=useState("featured"),[query,setQuery]=useState(""),[saved,setSaved]=useState<number[]>([]);
-const visible=useMemo(()=>{const list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(query.toLowerCase())||p.detail.toLowerCase().includes(query.toLowerCase())));if(sort==="low")return [...list].sort((a,b)=>a.price-b.price);if(sort==="high")return [...list].sort((a,b)=>b.price-a.price);return list;},[category,query,sort]);
-const count=Object.values(cart).reduce((a,b)=>a+b,0),total=useMemo(()=>products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0),[cart]);
-const add=(id:number)=>{setCart(old=>({...old,[id]:(old[id]||0)+1}));setNotice("Added to your sample bag");};
-const toggleSaved=(id:number)=>setSaved(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id]);
-return <main className="min-h-screen overflow-hidden bg-[#f4f1eb] text-[#20231f]">
-<SiteHeader/>
-<div className="bg-[#252b25] px-4 py-2.5 text-center text-[9px] font-semibold uppercase tracking-[.2em] text-[#f1e8d8] sm:text-[10px]">Complimentary shipping on sample orders over USD 150 <span className="mx-2 text-[#c5a77b]">·</span> Thoughtfully selected, made to last</div>
-<header className="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-10"><Link href="/portfolio" className="text-[9px] uppercase tracking-[.18em] text-[#77786e]">← Zeyvion / Portfolio</Link><p className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold tracking-[.24em] sm:text-xl">ATELIER<span className="text-[#a88a5f]">.</span></p><button onClick={()=>setCartOpen(true)} className="flex items-center gap-2 rounded-full border border-[#d6d0c5] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[.14em] transition hover:bg-[#252b25] hover:text-white">Bag <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#252b25] px-1 text-[9px] text-white">{count}</span></button></header>
-<section className="mx-auto max-w-[1440px] px-4 pb-12 sm:px-8 sm:pb-20"><div className="relative min-h-[570px] overflow-hidden bg-[#c9c5b9] sm:min-h-[690px]">
-<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90" alt="Sunlit modern living room with sculptural furniture" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high"/>
-<div className="absolute inset-0 bg-gradient-to-r from-[#171b17]/75 via-[#171b17]/35 to-transparent"/>
-<div className="relative flex min-h-[570px] max-w-2xl flex-col justify-center px-7 py-16 text-white sm:min-h-[690px] sm:px-16 lg:px-20"><p className="text-[9px] font-semibold uppercase tracking-[.32em] text-[#e6d4b6] sm:text-[10px]">The art of considered living · Collection 01</p><h1 className="mt-7 max-w-xl text-5xl font-light leading-[.98] tracking-[-.055em] sm:text-7xl lg:text-[88px]">A quieter kind<br/>of <em className="font-serif font-normal text-[#e8d7ba]">beautiful.</em></h1><p className="mt-7 max-w-sm text-sm leading-7 text-white/75 sm:text-base">Objects, furniture and light chosen to bring a little more intention to the everyday.</p><div className="mt-9 flex flex-wrap items-center gap-5"><a href="#collection" className="inline-flex min-h-12 items-center bg-[#e7ddca] px-7 text-[10px] font-semibold uppercase tracking-[.18em] text-[#252b25] transition hover:bg-white">Discover the collection <span className="ml-4">↗</span></a><span className="text-[9px] uppercase tracking-[.2em] text-white/65">Designed for everyday rituals</span></div></div>
-<div className="absolute bottom-6 right-7 hidden text-right text-[9px] uppercase tracking-[.22em] text-white/65 sm:block">Spaces to slow down<br/>Est. MMXXVI</div></div>
-<div className="grid grid-cols-2 border-b border-[#d8d3c9] py-6 text-center sm:grid-cols-4">{["Thoughtful design","Enduring materials","Everyday function","Less, better things"].map(v=><p key={v} className="px-2 py-2 text-[8px] uppercase tracking-[.16em] text-[#77786e] sm:text-[9px]">{v}</p>)}</div></section>
-<section id="collection" className="mx-auto max-w-[1440px] px-4 pb-20 pt-8 sm:px-8 sm:pb-28">
-<div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end"><div><p className="text-[9px] font-semibold uppercase tracking-[.28em] text-[#9b8058]">The considered edit / 001</p><h2 className="mt-4 text-4xl font-light tracking-[-.045em] sm:text-6xl">Find your <em className="font-serif">everyday.</em></h2><p className="mt-4 max-w-md text-sm leading-6 text-[#77786e]">A curated collection of forms, textures and finishes. Each piece has a place and a purpose.</p></div><div className="flex flex-wrap gap-2">{categories.map(v=><button key={v} onClick={()=>setCategory(v)} className={"min-h-10 rounded-full border px-5 text-[9px] font-semibold uppercase tracking-[.13em] transition "+(category===v?"border-[#252b25] bg-[#252b25] text-white":"border-[#d6d0c5] text-[#77786e] hover:border-[#252b25] hover:text-[#252b25]")}>{v}</button>)}</div></div>
-<div className="mb-6 flex flex-col gap-3 border-y border-[#ded9cf] py-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-[9px] uppercase tracking-[.16em] text-[#77786e]">{visible.length} considered pieces <span className="mx-2">/</span>{category}</p><div className="flex flex-wrap gap-3"><input aria-label="Search collection" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the collection..." className="w-full border-b border-[#c9c3b8] bg-transparent px-1 py-2 text-xs outline-none placeholder:text-[#9a998f] focus:border-[#252b25] sm:w-52"/><select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)} className="border-b border-[#c9c3b8] bg-transparent px-2 py-2 text-[9px] uppercase tracking-[.12em] outline-none"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
-<div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visible.map(p=><article key={p.id} className="group"><div className="relative aspect-[4/5] overflow-hidden bg-[#e7e3da]"><img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]"/>{p.tag&&<span className="absolute left-4 top-4 bg-[#f4f1eb]/90 px-3 py-2 text-[8px] font-semibold uppercase tracking-[.14em] text-[#55574e]">{p.tag}</span>}<button onClick={()=>toggleSaved(p.id)} aria-label={saved.includes(p.id)?"Remove "+p.name+" from saved items":"Save "+p.name} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-[#f4f1eb]/90 text-lg transition hover:bg-white">{saved.includes(p.id)?"♥":"♡"}</button><button onClick={()=>add(p.id)} className="absolute bottom-4 left-4 right-4 min-h-11 translate-y-2 bg-[#252b25]/95 text-[9px] font-semibold uppercase tracking-[.18em] text-white opacity-0 transition duration-300 hover:bg-[#9b8058] group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">Add to bag <span className="ml-2">＋</span></button><button onClick={()=>add(p.id)} className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-[#252b25] text-white sm:hidden" aria-label={"Add "+p.name+" to bag"}>＋</button></div><div className="flex items-start justify-between gap-3 pt-4"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#9b8058]">{p.category}</p><h3 className="mt-2 text-base font-medium tracking-tight">{p.name}</h3><p className="mt-1 text-[11px] text-[#85857b]">{p.detail}</p></div><span className="pt-4 text-sm tabular-nums">USD {p.price}</span></div></article>)}</div>
-{visible.length===0&&<p className="py-20 text-center text-sm text-[#77786e]">No pieces found. Try another search.</p>}<p className="mt-12 text-center text-[9px] leading-6 text-[#929187]">Concept products and prices are illustrative. Product photography is used for visual demonstration only.</p></section>
-<section className="mx-4 mb-20 bg-[#e7e2d8] sm:mx-8"><div className="mx-auto grid max-w-[1440px] items-center gap-8 px-7 py-12 sm:grid-cols-2 sm:px-16 sm:py-16"><div><p className="text-[9px] uppercase tracking-[.25em] text-[#9b8058]">A note on good design</p><h2 className="mt-4 text-3xl font-light leading-tight tracking-[-.04em] sm:text-5xl">Keep what matters.<br/><em className="font-serif">Make room for life.</em></h2></div><p className="max-w-md text-sm leading-7 text-[#73746b]">We believe the best spaces are built slowly, with pieces that feel right, work beautifully and stay with you. This concept demonstrates how a premium store can make discovery feel calm, clear and effortless.</p></div></section>
-<footer className="border-t border-[#d8d3c9] px-5 py-10 text-center"><p className="text-sm font-semibold tracking-[.2em]">ATELIER.</p><p className="mt-3 text-[9px] uppercase tracking-[.16em] text-[#85857b]">A Zeyvion Digital commerce concept · Fictional storefront</p><Link href="/portfolio" className="mt-5 inline-block text-[10px] uppercase tracking-[.14em] text-[#8c7048] hover:text-[#252b25]">Back to portfolio ↗</Link></footer>
-{cartOpen&&<div className="fixed inset-0 z-[80] flex justify-end bg-[#151813]/55 backdrop-blur-sm" onClick={()=>setCartOpen(false)}><aside role="dialog" aria-modal="true" aria-label="Sample shopping bag" onClick={e=>e.stopPropagation()} className="h-full w-full max-w-md overflow-y-auto bg-[#f4f1eb] p-6 text-[#252b25] shadow-2xl sm:p-8"><div className="flex items-center justify-between border-b border-[#d8d3c9] pb-6"><div><p className="text-[9px] uppercase tracking-[.22em] text-[#9b8058]">Your selection</p><h2 className="mt-2 text-2xl font-light">Shopping bag ({count})</h2></div><button onClick={()=>setCartOpen(false)} aria-label="Close shopping bag" className="grid h-10 w-10 place-items-center rounded-full border border-[#d8d3c9] text-xl">×</button></div><div className="mt-7 space-y-5">{products.filter(p=>cart[p.id]).map(p=><div key={p.id} className="flex gap-4 border-b border-[#ded9cf] pb-5"><img src={p.image} alt="" className="h-20 w-16 object-cover"/><div className="min-w-0 flex-1"><p className="text-sm font-medium">{p.name}</p><p className="mt-1 text-xs text-[#85857b]">USD {p.price}</p><div className="mt-3 flex items-center gap-3"><button aria-label={"Remove one "+p.name} onClick={()=>setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}))} className="h-7 w-7 border border-[#d8d3c9]">−</button><span className="text-xs">{cart[p.id]}</span><button aria-label={"Add one "+p.name} onClick={()=>add(p.id)} className="h-7 w-7 border border-[#d8d3c9]">＋</button></div></div><span className="text-sm tabular-nums">USD {p.price*cart[p.id]}</span></div>)}</div>{count===0?<p className="mt-12 text-center text-sm text-[#85857b]">Your bag is waiting for something considered.</p>:<><div className="mt-8 flex justify-between border-t border-[#d8d3c9] pt-5"><span className="text-sm text-[#77786e]">Sample subtotal</span><strong>USD {total.toLocaleString()}</strong></div><button onClick={()=>setNotice("Demo checkout only — no payment or order has been created.")} className="mt-6 min-h-12 w-full bg-[#252b25] text-[10px] font-semibold uppercase tracking-[.18em] text-white hover:bg-[#9b8058]">Continue to demo checkout ↗</button></>}{notice&&<p role="status" className="mt-4 border border-[#9b8058]/30 bg-[#e7e2d8] p-3 text-xs leading-5 text-[#55574e]">{notice}</p>}<p className="mt-6 text-[10px] leading-5 text-[#929187]">This is an interactive concept. No payment details are collected and no order is submitted.</p></aside></div>}
-</main>;
+import { ConceptBar } from "../ConceptBar";
+import { BagDialog, type Line } from "./BagDialog";
+import { ProductDialog } from "./ProductDialog";
+import { products, usd, type Product } from "./products";
+
+const filters = ["All", "Furniture", "Lighting", "Objects", "Saved"] as const;
+
+export default function EcommerceDemo() {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("featured");
+  const [saved, setSaved] = useState<number[]>([]);
+  const [lines, setLines] = useState<Line[]>([]);
+  const [open, setOpen] = useState<Product | null>(null);
+  const [bagOpen, setBagOpen] = useState(false);
+
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+  const visible = useMemo(() => {
+    const text = query.toLowerCase().trim();
+    return products
+      .filter((item) => (filter === "All" || (filter === "Saved" ? saved.includes(item.id) : item.category === filter)) && `${item.name} ${item.detail}`.toLowerCase().includes(text))
+      .sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0));
+  }, [filter, query, saved, sort]);
+
+  const add = (product: Product, finish: string, quantity: number) => {
+    const key = `${product.id}-${finish}`;
+    setLines((old) => old.some((line) => line.key === key)
+      ? old.map((line) => (line.key === key ? { ...line, quantity: line.quantity + quantity } : line))
+      : [...old, { key, product, finish, quantity }]);
+    setBagOpen(true);
+  };
+  const change = (key: string, quantity: number) => setLines((old) => (quantity < 1 ? old.filter((line) => line.key !== key) : old.map((line) => (line.key === key ? { ...line, quantity } : line))));
+  const toggleSaved = (id: number) => setSaved((old) => (old.includes(id) ? old.filter((item) => item !== id) : [...old, id]));
+
+  return (
+    <main className="min-h-screen bg-[#f4f1eb] text-[#20231f]">
+      <SiteHeader />
+      <p className="bg-[#252b25] px-4 py-2.5 text-center text-sm text-[#f1e8d8]">Concept store. Free sample delivery over USD 150.</p>
+      <header className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4 sm:px-8">
+        <Link href="/portfolio" className="inline-flex min-h-11 items-center text-sm text-[#5b5d53] hover:text-black">← <span className="ml-1 hidden sm:inline">All concepts</span><span className="ml-1 sm:hidden">Back</span></Link>
+        <p className="text-xl font-semibold tracking-[.2em]">ATELIER</p>
+        <button type="button" onClick={() => setBagOpen(true)} className="inline-flex min-h-11 items-center gap-2 justify-self-end rounded-full border border-[#cfc8ba] px-4 text-sm font-medium transition hover:bg-[#252b25] hover:text-white">Bag <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#252b25] px-1 text-xs text-white">{count}</span></button>
+      </header>
+
+      <section className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-8 sm:pb-24">
+        <div className="relative min-h-[560px] overflow-hidden bg-[#8d887a] sm:min-h-[660px]">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85" alt="Sunlit living room with a leather sofa and indoor plants" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#171b17]/80 via-[#171b17]/40 to-transparent" />
+          <div className="relative flex min-h-[560px] max-w-2xl flex-col justify-center px-7 py-16 text-white sm:min-h-[660px] sm:px-16">
+            <h1 className="text-5xl font-light leading-[1] tracking-[-.05em] sm:text-7xl lg:text-[84px]">A quieter kind of <em className="font-serif font-normal">beautiful.</em></h1>
+            <p className="mt-7 max-w-sm text-base leading-7 text-white/85">Furniture, light and objects chosen to bring a little more intention to the everyday.</p>
+            <div className="mt-9 flex flex-wrap gap-3"><a href="#collection" className="inline-flex min-h-12 items-center bg-[#e7ddca] px-7 text-sm font-semibold text-[#252b25] transition hover:bg-white">Shop the collection</a><button type="button" onClick={() => setOpen(products[6])} className="min-h-12 border border-white/60 px-6 text-sm font-semibold transition hover:bg-white hover:text-[#252b25]">See the Editor&apos;s pick</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collection" className="mx-auto max-w-[1440px] scroll-mt-24 px-4 pb-24 sm:px-8">
+        <h2 className="text-4xl font-light tracking-[-.045em] sm:text-6xl">Find your <em className="font-serif">everyday.</em></h2>
+        <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div role="group" aria-label="Filter products" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">{filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className={"min-h-11 shrink-0 rounded-full border px-5 text-sm font-medium transition " + (filter === name ? "border-[#252b25] bg-[#252b25] text-white" : "border-[#cfc8ba] text-[#5b5d53] hover:border-[#252b25]")}>{name === "Saved" ? `Saved (${saved.length})` : name}</button>)}</div>
+          <div className="flex gap-3"><input aria-label="Search the collection" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="min-h-11 min-w-0 flex-1 border-b border-[#a9a394] bg-transparent text-base outline-none placeholder:text-[#77786e] focus:border-[#252b25] lg:w-44" /><select aria-label="Sort products" value={sort} onChange={(event) => setSort(event.target.value)} className="min-h-11 border-b border-[#a9a394] bg-transparent text-sm outline-none"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+        </div>
+        <p role="status" className="mt-5 text-sm text-[#6b6c62]">{visible.length === 1 ? "1 piece" : `${visible.length} pieces`}</p>
+
+        <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-5">
+          {visible.map((item) => {
+            const isSaved = saved.includes(item.id);
+            return (
+              <article key={item.id} className="group">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#e7e3da]">
+                  <button type="button" onClick={() => setOpen(item)} aria-label={`View ${item.name}`} className="absolute inset-0"><img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /></button>
+                  {item.tag && <span className="pointer-events-none absolute left-3 top-3 bg-[#f4f1eb]/95 px-2.5 py-1 text-xs">{item.tag}</span>}
+                  <button type="button" aria-pressed={isSaved} aria-label={isSaved ? `Remove ${item.name} from saved` : `Save ${item.name}`} onClick={() => toggleSaved(item.id)} className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-[#f4f1eb]/95 text-xl hover:bg-white">{isSaved ? "♥" : "♡"}</button>
+                </div>
+                <div className="mt-4 gap-3 sm:flex sm:justify-between"><h3 className="font-medium tracking-tight">{item.name}</h3><span className="shrink-0 text-sm tabular-nums sm:pt-0.5">{usd(item.price)}</span></div>
+                <p className="mt-1 text-sm text-[#6b6c62]">{item.detail}</p>
+                <button type="button" onClick={() => add(item, item.finishes[0].name, 1)} aria-label={`Add ${item.name} to bag`} className="mt-3 min-h-11 w-full border border-[#252b25] text-sm font-medium transition hover:bg-[#252b25] hover:text-white">Add to bag</button>
+              </article>
+            );
+          })}
+        </div>
+        {visible.length === 0 && <div className="py-16 text-center"><p className="text-lg">{filter === "Saved" && saved.length === 0 ? "Tap a heart to save a piece here." : "Nothing matches that search."}</p><button type="button" onClick={() => { setFilter("All"); setQuery(""); }} className="mt-4 min-h-11 border border-[#252b25] px-5 text-sm">Show everything</button></div>}
+      </section>
+
+      <section className="bg-[#dfd7c7] px-7 py-16 sm:px-16 sm:py-20"><div className="mx-auto grid max-w-[1310px] items-end gap-8 sm:grid-cols-2"><h2 className="text-3xl font-light leading-tight tracking-[-.04em] sm:text-5xl">Keep what matters.<br /><em className="font-serif">Make room for life.</em></h2><p className="max-w-md text-base leading-7 text-[#4f5148]">Good spaces are built slowly, with pieces that feel right, work well and stay with you.</p></div></section>
+      <ConceptBar slug="commerce-considered" />
+      <p className="px-5 py-6 text-center text-sm text-[#6b6c62]">Atelier is a fictional store. Products, prices and photography are for demonstration.</p>
+
+      {open && <ProductDialog key={open.id} product={open} onClose={() => setOpen((now) => (now?.id === open.id ? null : now))} onAdd={add} onOpen={setOpen} />}
+      {bagOpen && <BagDialog lines={lines} onClose={() => setBagOpen(false)} onChange={change} onComplete={() => setLines([])} />}
+    </main>
+  );
 }

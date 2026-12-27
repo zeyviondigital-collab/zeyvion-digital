@@ -7,7 +7,6 @@ const links = [
   { href: "#collection", label: "Collection" },
   { href: "#philosophy", label: "Philosophy" },
   { href: "#client-notes", label: "The standard" },
-  { href: "#experience", label: "Enquire" },
 ];
 
 export default function EstateHeader() {
@@ -23,12 +22,12 @@ export default function EstateHeader() {
             <span className="mt-0.5 block text-[8px] tracking-[0.38em] text-[#d8bd8a] sm:text-[9px]">ESTATES</span>
           </span>
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 text-xs font-medium text-[#d6d0c5] lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-[#d6d0c5] lg:flex">
           {links.map((link) => <a key={link.href} href={link.href} className="transition hover:text-[#e8d3a6]">{link.label}</a>)}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="/#contact" className="inline-flex min-h-10 items-center rounded-full border border-[#d8bd8a]/45 bg-[#d8bd8a]/[0.07] px-3.5 text-[8px] font-bold uppercase tracking-[0.12em] text-[#ead7b1] transition hover:border-[#e8d3a6] hover:bg-[#d8bd8a]/10 sm:px-5 sm:text-[10px] sm:tracking-[0.18em]">
-            Private enquiry <span aria-hidden="true" className="ml-1.5">↗</span>
+          <Link href="/?concept=modern-estate#contact" className="inline-flex min-h-10 items-center rounded-full border border-[#d8bd8a]/45 bg-[#d8bd8a]/[0.07] px-4 text-xs font-semibold text-[#ead7b1] transition hover:border-[#e8d3a6] hover:bg-[#d8bd8a]/10 sm:px-5 sm:text-sm">
+            Request Similar Build <span aria-hidden="true" className="ml-1.5">↗</span>
           </Link>
           <button type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#d8bd8a]/60 hover:text-[#e8d3a6] lg:hidden">
             <span className="text-lg leading-none" aria-hidden="true">{open ? "×" : "☰"}</span>
@@ -41,7 +40,7 @@ export default function EstateHeader() {
             {links.map((link) => (
               <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3.5 text-sm text-slate-200 transition hover:bg-white/[0.05] hover:text-[#e8d3a6]">{link.label}</a>
             ))}
-            <Link href="/#contact" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-[#d8bd8a] px-4 py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em] text-[#111827]">Start a conversation ↗</Link>
+            <Link href="/?concept=modern-estate#contact" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-[#d8bd8a] px-4 py-3.5 text-center text-sm font-bold text-[#111827]">Request Similar Build ↗</Link>
           </div>
         </nav>
       )}
