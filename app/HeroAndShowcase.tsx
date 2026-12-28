@@ -50,7 +50,6 @@ export function HeroAndShowcase() {
             </div>
           </div>
           <div className="lux-floating-note"><span className="lux-note-mark">✳</span><span><b>Designed with intent</b><small>Strategy · Design · Technology</small></span></div>
-          <div className="lux-visual-index"><span>01</span><i /> <span>THE STUDIO</span></div>
         </div>
       </div>
     </section>
