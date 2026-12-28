@@ -22,11 +22,11 @@ export default function PrivacyPolicy() {
         <p className="mt-12 text-[10px] font-semibold uppercase tracking-[.25em] text-[#29D9FF]">Legal & transparency</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Privacy Policy</h1>
         <p className="mt-4 text-xs text-white/60">Effective date: December 25, 2026</p>
-        <p className="mt-8 text-sm leading-7 text-white/65">Zeyviondigital LLC operates zeyviondigital.com. This policy explains how information submitted through this website is handled.</p>
+        <p className="mt-8 text-sm leading-7 text-white/65">Zeyvion Digital LLC operates zeyviondigital.com. This policy explains how information submitted through this website is handled.</p>
         <div className="mt-10 space-y-8">
           {sections.map((section, index) => <section key={section.title} className="border-t border-white/10 pt-6"><h2 className="text-lg font-semibold">{String(index + 1).padStart(2, "0")} / {section.title}</h2><p className="mt-3 text-sm leading-7 text-white/60">{section.body}</p></section>)}
         </div>
-        <section className="mt-10 rounded-2xl border border-[#29D9FF]/15 bg-[#0B1128] p-6"><h2 className="text-base font-semibold">Contact</h2><p className="mt-3 text-sm leading-7 text-white/60">Email: <a className="text-[#9DEBFF] hover:underline" href="mailto:osama@zeyviondigital.com">osama@zeyviondigital.com</a><br />Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p></section>
+        <section className="mt-10 rounded-2xl border border-[#29D9FF]/15 bg-[#0B1128] p-6"><h2 className="text-base font-semibold">Contact</h2><p className="mt-3 text-sm leading-7 text-white/60">Email: <a className="text-[#9DEBFF] hover:underline" href="mailto:osama@zeyviondigital.com">osama@zeyviondigital.com</a><br />Zeyvion Digital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p></section>
       </article>
     </main>
   );

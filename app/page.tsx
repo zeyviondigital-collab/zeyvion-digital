@@ -288,7 +288,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col items-center gap-3 text-sm text-zinc-400 sm:items-end">
-            <p>© {new Date().getFullYear()} Zeyviondigital LLC. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
             <nav aria-label="Legal and contact links" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
               <Link href="/privacy-policy" className="transition hover:text-[#29D9FF]">Privacy Policy</Link>
               <Link href="/terms-of-service" className="transition hover:text-[#29D9FF]">Terms of Service</Link>

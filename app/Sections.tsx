@@ -615,7 +615,7 @@ export function PackagesAndContact() {
                   Business Headquarters
                 </p>
                 <p className="mt-2 font-medium leading-relaxed text-white">
-                  Zeyviondigital LLC
+                  Zeyvion Digital LLC
                   <br />
                   30 N Gould St Ste R
                   <br />
