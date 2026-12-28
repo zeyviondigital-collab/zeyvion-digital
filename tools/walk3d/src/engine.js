@@ -135,7 +135,7 @@ export async function createWalk(cfg) {
 
   /* ---- walking ---- */
   const wide = curve(cfg.path), slim = curve(cfg.slim || cfg.path);
-  let W = 0, H = 0, tall = false, q = small ? 1.5 : 1.75, t = clamp(scrollY / road()), f = 0, focus = null, held = null, focusAt = 0, ride = null, last = 0, clock = 0, mode = 0, wantMode = 0, railNow = -1, slow = 0, idle = !still, yaw = 0, yawT = 0, pit = 0, pitT = 0, drag = null, seen = 0;
+  let W = 0, H = 0, tall = false, q = small ? 1.5 : 1.75, t = clamp(scrollY / road()), f = 0, focus = null, held = null, focusAt = 0, ride = null, last = 0, clock = 0, mode = 0, wantMode = 0, railNow = -1, idle = !still, yaw = 0, yawT = 0, pit = 0, pitT = 0, drag = null, seen = 0, sum = 0, warm = 0, tried = null, adapt = true;
   const size = () => {
     const keep = W ? t : null; W = innerWidth; H = innerHeight; tall = W < H * .9; const r = Math.min(devicePixelRatio || 1, q);
     renderer.setPixelRatio(r); renderer.setSize(W, H, false); const w = Math.round(W * r), h = Math.round(H * r); rt.setSize(w, h); rtM.setSize(w >> 1, h >> 1); U.uRes.value.set(w, h); post.uniforms.px.value.set(1 / w, 1 / h);
@@ -218,8 +218,12 @@ export async function createWalk(cfg) {
     const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
     if (ride) { const u = clamp((now - ride.t0) / ride.dur), e = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2; scrollTo({ top: ride.from + (ride.to - ride.from) * e, behavior: 'instant' }); if (u === 1) ride = null; }
     if (!window.__hold) { frame(now, dt);
-      // slower phones: first drop resolution, then the idle motion
-      if (++seen > 30 && raw < .5) { slow = slow * .95 + raw * .05; if (slow > .034 && seen > 90) { seen = 31; slow = .016; if (q > 1) { q = Math.max(1, q - .35); size(); } else if (q > .7) { q = .7; size(); } else idle = false; } } }
+      // Slower phones: lower the resolution, but only while that really makes it faster.
+      // Some browsers cap themselves at 30 frames a second; there it would only blur the picture.
+      if (adapt && raw < .5) { sum += raw; if (++seen === 60) { const avg = sum / 60; sum = seen = 0; warm++;
+        if (warm > 1) { if (tried && avg > tried.avg * .85) { q = tried.q; tried = null; adapt = false; size(); if (avg > .045) idle = false; }
+          else if (avg > .03 && q > .85) { tried = { q, avg }; q = Math.max(.85, q - .4); size(); warm = 0; }
+          else { tried = null; if (warm > 8) adapt = false; } } } } }
     requestAnimationFrame(tick);
   }
   $('#rail').innerHTML = cfg.stops.map(([n]) => `<button aria-label="${n}"><span>${n}</span><i></i></button>`).join('');
