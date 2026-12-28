@@ -16,8 +16,8 @@ const SERVICES = [
 ];
 
 const WORK = [
-  { img: 'shop', kind: 'E-commerce, 3D-feel', name: 'Commerce, considered.', url: '/demos/ecommerce', text: 'A calm storefront with product cards that tilt as you move, quick view and a sample checkout. The design can be built as a Shopify store.', tags: ['3D-tilt product cards', 'Shopify-ready design', 'Sample checkout'] },
-  { img: 'estate', kind: 'Real estate experience', name: 'The Modern Estate', url: '/demos/real-estate', text: 'A photo-led property site with a villa tour, live search and a viewing request on the same page.', tags: ['Villa tour', 'Live search', 'Viewing request'] },
+  { img: 'shop', kind: 'E-commerce, 3D-feel', name: 'Commerce, considered.', url: '/atelier-walk-in', text: 'A 3D boutique you walk through. Change the finish of a piece and add it to your bag. The full store can be built on Shopify.', tags: ['3D walk-in store', 'Live finishes', 'Sample checkout'] },
+  { img: 'estate', kind: 'Real estate experience', name: 'The Modern Estate', url: '/estate-walk-in', text: 'A 3D villa you walk through, from the pool to the sea terrace, by day or by evening.', tags: ['3D villa walk', 'Day and evening', 'Viewing request'] },
   { img: 'dashboard', kind: 'SaaS and dashboards', name: 'Clarity in every metric.', url: '/demos/saas-dashboard', text: 'A calm workspace concept bringing analytics, project activity and useful business signals into one interface.', tags: ['SaaS', 'Analytics', 'Dashboard UX'] },
   { img: 'automation', kind: 'AI and automation', name: 'Workflows that work smarter.', url: '/demos/ai-automation', text: 'An interactive concept showing how repeatable tasks and customer touchpoints can be mapped into a clearer process.', tags: ['AI workflows', 'Automation', 'Business systems'] },
   { img: 'brand', kind: 'Brand identity', name: 'A distinctive visual voice.', url: '/demos/brand-identity', text: "A hands-on playground for exploring a brand's visual language, colour, typography and logo direction.", tags: ['Identity', 'Art direction', 'Brand system'] },

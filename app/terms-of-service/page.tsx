@@ -22,10 +22,10 @@ export default function TermsOfService() {
         <Link href="/" className="text-xs font-semibold text-[#29D9FF] transition hover:text-white">← Back to Zeyvion Digital</Link>
         <p className="mt-12 text-[10px] font-semibold uppercase tracking-[.25em] text-[#29D9FF]">Legal & transparency</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Terms of Service</h1>
-        <p className="mt-4 text-xs text-white/40">Effective date: December 25, 2026</p>
+        <p className="mt-4 text-xs text-white/60">Effective date: December 25, 2026</p>
         <p className="mt-8 text-sm leading-7 text-white/65">By using this website or engaging Zeyviondigital LLC for services, you agree to these terms and any project-specific written agreement accepted by both parties. If a signed proposal conflicts with these general terms, the project-specific agreement will govern that project.</p>
         <div className="mt-10 space-y-8">{sections.map((section,index)=><section key={section.title} className="border-t border-white/10 pt-6"><h2 className="text-lg font-semibold">{String(index+1).padStart(2,"0")} / {section.title}</h2><p className="mt-3 text-sm leading-7 text-white/60">{section.body}</p></section>)}</div>
-        <p className="mt-10 text-xs leading-6 text-white/35">These website terms are general information and do not replace a project-specific contract or legal advice.</p>
+        <p className="mt-10 text-xs leading-6 text-white/60">These website terms are general information and do not replace a project-specific contract or legal advice.</p>
       </article>
     </main>
   );

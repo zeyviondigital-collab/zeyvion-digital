@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
         <Link href="/" className="text-xs font-semibold text-[#29D9FF] transition hover:text-white">← Back to Zeyvion Digital</Link>
         <p className="mt-12 text-[10px] font-semibold uppercase tracking-[.25em] text-[#29D9FF]">Legal & transparency</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Privacy Policy</h1>
-        <p className="mt-4 text-xs text-white/40">Effective date: December 25, 2026</p>
+        <p className="mt-4 text-xs text-white/60">Effective date: December 25, 2026</p>
         <p className="mt-8 text-sm leading-7 text-white/65">Zeyviondigital LLC operates zeyviondigital.com. This policy explains how information submitted through this website is handled.</p>
         <div className="mt-10 space-y-8">
           {sections.map((section, index) => <section key={section.title} className="border-t border-white/10 pt-6"><h2 className="text-lg font-semibold">{String(index + 1).padStart(2, "0")} / {section.title}</h2><p className="mt-3 text-sm leading-7 text-white/60">{section.body}</p></section>)}

@@ -39,7 +39,7 @@ export function SiteHeader() {
           </span>
           <span className="min-w-0">
             <span className="block whitespace-nowrap text-[18px] font-semibold tracking-[-0.045em] text-white sm:text-[21px]">ZEYVION<span className="text-[#29D9FF]">.</span></span>
-            <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.31em] text-white/45">Digital studio · LLC</span>
+            <span className="mt-0.5 block whitespace-nowrap text-[9px] font-semibold uppercase tracking-[.2em] text-white/60 sm:tracking-[.28em]">Digital studio · LLC</span>
           </span>
         </Link>
 

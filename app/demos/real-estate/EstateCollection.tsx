@@ -30,7 +30,7 @@ export default function EstateCollection() {
   return (
     <section id="collection" className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-24 sm:px-8">
       <div className="relative z-10 -mt-8 grid gap-5 bg-[#171612] p-5 shadow-[0_25px_70px_rgba(0,0,0,.45)] sm:grid-cols-2 sm:p-7 lg:grid-cols-4">
-        <label className="text-sm text-white/65">Location or name<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Dubai" className={field + " placeholder:text-white/40"} /></label>
+        <label className="text-sm text-white/65">Location or name<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Dubai" className={field + " placeholder:text-white/60"} /></label>
         <label className="text-sm text-white/65">Type<select value={type} onChange={(event) => setType(event.target.value)} className={field}><option value="Any">Any type</option><option>Villa</option><option>Apartment</option></select></label>
         <label className="text-sm text-white/65">Bedrooms<select value={beds} onChange={(event) => setBeds(Number(event.target.value))} className={field}><option value={0}>Any number</option><option value={3}>3 or more</option><option value={4}>4 or more</option><option value={5}>5 or more</option></select></label>
         <label className="text-sm text-white/65">Sort by<select value={sort} onChange={(event) => setSort(event.target.value)} className={field}><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>

@@ -138,9 +138,10 @@ export default function ImmersiveVilla() {
           <p className="mt-7 max-w-[430px] text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
             A considered collection of exceptional spaces, where architecture, natural textures and light come together.
           </p>
-          <a href="#collection" className="pointer-events-auto mt-8 inline-flex min-h-12 items-center gap-5 border border-[#e1c99d]/75 bg-[#d9c39a] px-7 py-4 text-sm font-semibold text-[#171613] shadow-[0_12px_45px_rgba(0,0,0,.25)] transition hover:bg-[#f0dfbd]">
-            Discover the collection <span aria-hidden="true">↗</span>
-          </a>
+          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
+            <a href="/estate-walk-in" className="inline-flex min-h-12 items-center bg-[#d9c39a] px-7 py-4 text-sm font-semibold text-[#171613] shadow-[0_12px_45px_rgba(0,0,0,.25)] transition hover:bg-[#f0dfbd]">Walk the villa in 3D</a>
+            <a href="#collection" className="inline-flex min-h-12 items-center border border-white/50 bg-black/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-black">Discover the collection</a>
+          </div>
         </div>
 
         <div className="pointer-events-auto flex flex-col justify-between gap-5 border-t border-white/25 pt-5 sm:flex-row sm:items-end">

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier, a 3D walk-in store by Zeyvion Digital</title>
+<meta name="description" content="Walk through a 3D boutique, change the finish of each piece and add it to your bag. An e-commerce concept by Zeyvion Digital.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0f0c09">
+<meta property="og:title" content="Atelier, a 3D walk-in store by Zeyvion Digital"><meta property="og:description" content="Walk through a 3D boutique, change the finish of each piece and add it to your bag. An e-commerce concept by Zeyvion Digital."><meta property="og:image" content="https://www.zeyviondigital.com/atelier-walk-in/poster.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230c1230'/%3E%3Cpath d='M14 16h20L14 33h20' fill='none' stroke='%232ad8ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/atelier-walk-in/poster.jpg">
+<link rel="stylesheet" href="/walk3d/walk.css">
+<style>#stage{background-image:url(/atelier-walk-in/poster.jpg)}#road{height:1000vh}</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div><div id="shade"></div><div id="load"><div id="bar"></div></div>
+<header><a class="logo" href="#" data-go="0">ATELIER<small>3D store concept by Zeyvion Digital</small></a><a class="btn line back" href="/portfolio" aria-label="All concepts"><span>All concepts</span></a><button class="btn line" id="bagBtn">Bag <span id="count">0</span></button><a class="btn go wide" href="/?concept=commerce-considered#contact">Get a store like this</a></header>
+<main id="road"><section class="cap" data-at="-1,-.5,.05,.085"><h1>Step inside.</h1><p>A 3D boutique you can walk through. Pick up a piece, change its finish, add it to your bag.</p><div class="row"><button class="btn go" data-go=".2">Enter the store</button><span class="hint">or scroll to walk</span></div></section><section class="cap" data-at=".14,.17,.225,.25"><h2>A light in the doorway.</h2><p>The Ember Candle, poured wax in smoked glass. Tap a white dot to look closer.</p></section><section class="cap" data-at=".31,.34,.4,.43"><h2>Sit a while.</h2><p>The Sora sofa in soft tan leather, under the Arc pendant.</p></section><section class="cap" data-at=".46,.485,.53,.56"><h2>Quiet company.</h2><p>The Line side table and the Dune lamp, for reading and late work.</p></section><section class="cap" data-at=".62,.645,.69,.715"><h2>Made to be looked at.</h2><p>The Forma accent chair, with a soft buttoned back.</p></section><section class="cap" data-at=".735,.76,.8,.835"><h2>For long dinners.</h2><p>The Morrow dining chair, in olive, rust or cream.</p></section></main>
+<div id="dots"></div><nav id="rail" aria-label="Stops on the walk"></nav>
+<aside class="panel" id="detail" aria-live="polite"></aside><aside class="panel" id="bag" aria-label="Your bag"></aside>
+<div id="toast" role="status"></div>
+<section id="sorry"><h1>Step inside.</h1><p>This device cannot show the 3D store. The full shop works everywhere.</p><a class="btn go" href="/demos/ecommerce">Open the store</a></section>
+<script type="module" src="/atelier-walk-in/main.js"></script>
+</body>
+</html>

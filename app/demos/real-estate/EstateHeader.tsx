@@ -19,7 +19,7 @@ export default function EstateHeader() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#d8bd8a]/50 bg-[#d8bd8a]/[0.08] text-lg text-[#e8d3a6] sm:h-10 sm:w-10">Z</span>
           <span>
             <span className="block text-xs font-semibold tracking-[0.2em] text-white sm:text-sm">ZEYVION</span>
-            <span className="mt-0.5 block text-[8px] tracking-[0.38em] text-[#d8bd8a] sm:text-[9px]">ESTATES</span>
+            <span className="mt-0.5 block text-[10px] tracking-[0.38em] text-[#d8bd8a] sm:text-[11px]">ESTATES</span>
           </span>
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-[#d6d0c5] lg:flex">

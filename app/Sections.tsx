@@ -331,7 +331,7 @@ export function PackagesAndContact() {
                 }`}
               >
                 {p.recommended && (
-                  <div className="mb-5 inline-flex self-start rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#8B43FF] px-3 py-2 text-[9px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
+                  <div className="mb-5 inline-flex self-start rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#8B43FF] px-3 py-2 text-[11px] font-black uppercase tracking-wider text-[#050711] sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[10px]">
                     Recommended
                   </div>
                 )}

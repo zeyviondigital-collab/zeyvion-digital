@@ -3,46 +3,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ServiceInquiryLink } from "./ServiceInquiryLink";
 
-const projects = [
+const walks = [
   {
-    number: "01",
-    title: "Website Development",
-    category: "WEB DESIGN & DEVELOPMENT",
-    description:
-      "Modern, responsive and high-performance websites designed to turn visitors into customers.",
-    image: "/website-project.png",
-    gradient: "from-[#8B43FF]/30 via-[#29D9FF]/10 to-transparent",
-    glow: "group-hover:shadow-[#29D9FF]/20",
+    href: "/atelier-walk-in",
+    image: "/atelier-walk-in/poster.jpg",
+    kind: "E-commerce",
+    title: "Walk into the store",
+    text: "A 3D boutique. Step inside, change the finish of a sofa and add it to your bag.",
   },
   {
-    number: "02",
-    title: "AI & Business Automation",
-    category: "ARTIFICIAL INTELLIGENCE",
-    description:
-      "Smart AI assistants, automated workflows and intelligent business solutions.",
-    image: "/ai-automation.png",
-    gradient: "from-[#8B43FF]/35 via-[#5146E8]/10 to-transparent",
-    glow: "group-hover:shadow-[#5146E8]/20",
-  },
-  {
-    number: "03",
-    title: "E-Commerce Solutions",
-    category: "ONLINE STORES",
-    description:
-      "Professional online stores, product experiences and e-commerce systems.",
-    image: "/ecommerce.png",
-    gradient: "from-[#29D9FF]/25 via-[#8B43FF]/10 to-transparent",
-    glow: "group-hover:shadow-[#8B43FF]/20",
-  },
-  {
-    number: "04",
-    title: "Branding & Graphic Design",
-    category: "CREATIVE DESIGN",
-    description:
-      "Memorable brand identities, logos and marketing creatives for growing businesses.",
-    image: "/branding.png",
-    gradient: "from-[#5146E8]/30 via-[#5146E8]/10 to-transparent",
-    glow: "group-hover:shadow-[#5146E8]/20",
+    href: "/estate-walk-in",
+    image: "/estate-walk-in/poster.jpg",
+    kind: "Real estate",
+    title: "Walk through the villa",
+    text: "From the pool to the sea terrace, by day or by evening, without leaving your phone.",
   },
 ];
 
@@ -160,60 +134,20 @@ export function WorkAndServices() {
             </div>
           </div>
 
-          {/* Project Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
-            {projects.map((project) => (
-              <div
-                key={project.number}
-                className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.gradient} bg-[#0B1128] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
-              >
-                <div className="relative aspect-video overflow-hidden bg-[#080B20]">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    quality={75}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-                    className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-700"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050716]/60 to-transparent to-30%" />
+          {/* The two 3D walk-ins */}
+          <div className="grid gap-5 sm:gap-7 md:grid-cols-2">
+            {walks.map((walk) => (
+              <a key={walk.href} href={walk.href} className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0B1128] transition duration-500 hover:border-[#29D9FF]/60">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image src={walk.image} alt="" fill quality={75} sizes="(max-width: 767px) 100vw, 640px" className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
                 </div>
-
-                <div className="relative p-7 sm:p-10 pt-5">
-                  <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-[#29D9FF]/10 blur-[70px] group-hover:bg-[#5146E8]/20 transition duration-500" />
-
-                  <div className="relative">
-                    <div className="flex items-center justify-between gap-4">
-                      <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
-                        {project.category}
-                      </p>
-                      <span className="text-xs font-bold tracking-[0.2em] text-[#29D9FF]">{project.number}</span>
-                    </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-[#B8E9FF] transition">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="relative mt-8 pt-5 border-t border-white/10 flex justify-between items-center">
-                    <span className="text-xs text-slate-400">
-                      ZEYVION DIGITAL
-                    </span>
-
-                    <ServiceInquiryLink
-                      serviceName={project.title}
-                      className="text-sm text-[#29D9FF] hover:text-white transition"
-                    >
-                      Discuss this capability →
-                    </ServiceInquiryLink>
-                  </div>
+                <div className="flex flex-1 flex-col items-start p-6 sm:p-8">
+                  <p className="text-sm font-semibold text-[#9DEBFF]">{walk.kind} · 3D concept</p>
+                  <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">{walk.title}</h3>
+                  <p className="mb-6 mt-2 max-w-md text-sm leading-6 text-slate-300 sm:text-base">{walk.text}</p>
+                  <span className="mt-auto inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] px-6 text-sm font-bold text-[#06101c]">Walk in →</span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
 

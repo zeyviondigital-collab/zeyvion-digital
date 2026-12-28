@@ -9,6 +9,8 @@ export type Concept = {
   problem: string;
   solution: string;
   href: string;
+  /** The 3D walk-in version, where there is one. */
+  walk?: string;
   tags: string[];
   /** Flat colour behind the device frames, taken from the concept's own palette. */
   stage: string;
@@ -19,30 +21,36 @@ export type Concept = {
 export const concepts: Concept[] = [
   {
     slug: "commerce-considered",
-    number: "02",
+    number: "01",
     category: "E-Commerce",
     title: "Commerce, considered.",
     address: "atelier",
     problem: "Crowded stores where shoppers lose the product before they reach the bag.",
-    solution: "A calm storefront with quick view, finish options and a checkout in one panel.",
+    solution: "A 3D boutique you walk through, with live finishes and a bag, plus a calm full store behind it.",
     href: "/demos/ecommerce",
-    tags: ["3D-tilt product cards", "Quick view", "Product options", "Sample checkout"],
+    walk: "/atelier-walk-in",
+    tags: ["3D walk-in store", "Live finishes", "Bag", "Sample checkout"],
     highlight: {
-      label: "3D-feel, Shopify-ready design",
-      text: "Product cards tilt as you move or scroll. We can build this design as your own Shopify store. Atelier is a made-up shop, not a live client store.",
+      label: "3D walk-in store",
+      text: "Scroll to walk from the street to the counter. The full store behind it can be built on Shopify. Atelier is a made-up shop, not a live client store.",
     },
     stage: "#d9d2c4",
   },
   {
     slug: "modern-estate",
-    number: "01",
+    number: "02",
     category: "Real Estate",
     title: "The Modern Estate",
     address: "zeyvion estates",
     problem: "Property listings that look alike and give buyers no feel for the home.",
-    solution: "A photo-led villa tour, live search and a viewing request on the same page.",
+    solution: "A 3D villa you walk through by day or evening, with live search and viewing requests behind it.",
     href: "/demos/real-estate",
-    tags: ["Villa tour", "Live search", "Viewing request"],
+    walk: "/estate-walk-in",
+    tags: ["3D villa walk", "Day and evening", "Live search", "Viewing request"],
+    highlight: {
+      label: "3D villa walk-through",
+      text: "Scroll from the pool to the sea terrace and switch the light from evening to day. The Azure Residence is a made-up home, not a live listing.",
+    },
     stage: "#2b2519",
   },
   {

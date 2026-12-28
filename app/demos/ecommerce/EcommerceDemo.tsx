@@ -55,7 +55,7 @@ export default function EcommerceDemo() {
           <div className="relative flex min-h-[560px] max-w-2xl flex-col justify-center px-7 py-16 text-white sm:min-h-[660px] sm:px-16">
             <h1 className="text-5xl font-light leading-[1] tracking-[-.05em] sm:text-7xl lg:text-[84px]">A quieter kind of <em className="font-serif font-normal">beautiful.</em></h1>
             <p className="mt-7 max-w-sm text-base leading-7 text-white/85">Furniture, light and objects chosen to bring a little more intention to the everyday.</p>
-            <div className="mt-9 flex flex-wrap gap-3"><a href="#collection" className="inline-flex min-h-12 items-center bg-[#e7ddca] px-7 text-sm font-semibold text-[#252b25] transition hover:bg-white">Shop the collection</a><button type="button" onClick={() => setOpen(products[6])} className="min-h-12 border border-white/60 px-6 text-sm font-semibold transition hover:bg-white hover:text-[#252b25]">See the Editor&apos;s pick</button></div>
+            <div className="mt-9 flex flex-wrap gap-3"><a href="/atelier-walk-in" className="inline-flex min-h-12 items-center bg-[#e7ddca] px-7 text-sm font-semibold text-[#252b25] transition hover:bg-white">Walk in, in 3D</a><a href="#collection" className="inline-flex min-h-12 items-center border border-white/60 px-6 text-sm font-semibold transition hover:bg-white hover:text-[#252b25]">Shop the collection</a><button type="button" onClick={() => setOpen(products[6])} className="min-h-12 border border-white/60 px-6 text-sm font-semibold transition hover:bg-white hover:text-[#252b25]">See the Editor&apos;s pick</button></div>
           </div>
         </div>
       </section>

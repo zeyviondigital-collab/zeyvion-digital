@@ -235,7 +235,7 @@ function FAQSection() {
           {questions.map((item, index) => (
             <details key={item.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-medium text-white sm:text-base [&::-webkit-details-marker]:hidden">
-                <span className="flex items-start gap-4"><span className="pt-0.5 text-[9px] font-semibold tracking-[.18em] text-[#29D9FF]">0{index + 1}</span>{item.q}</span>
+                <span className="flex items-start gap-4"><span className="pt-0.5 text-[11px] font-semibold tracking-[.18em] text-[#29D9FF]">0{index + 1}</span>{item.q}</span>
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-lg font-light text-[#29D9FF] transition group-open:rotate-45 group-open:border-[#29D9FF]/50">+</span>
               </summary>
               <p className="max-w-2xl pb-2 pl-9 pt-4 text-sm leading-7 text-white/75">{item.a}</p>
