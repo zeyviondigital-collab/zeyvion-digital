@@ -27,7 +27,7 @@ const WORK = [
 const PACKAGES = [
   { tier: 'Starter Website', name: 'Starter Business Website', who: 'For new and local businesses', USD: '$99', PKR: 'Rs. 25,000', list: ['5 pages', 'Mobile-first design', 'WhatsApp ready'] },
   { tier: '3D Signature Store', name: '3D Signature Shopify / E-Commerce Store', who: 'For brands selling online', hot: true, USD: '$179', PKR: 'Rs. 45,000', list: ['Shopify or e-commerce store', 'Lightweight 3D-tilt product cards', 'Floating hero section', 'Fast mobile checkout'] },
-  { tier: '3D Walk-In Studio', name: '3D Walk-In Studio Experience', who: 'For brands that want to be remembered', USD: '$349', PKR: 'Rs. 85,000', list: ['Full scroll-through 3D showcase', 'Built like the studio you are in now'] },
+  { tier: '3D Walk-In Studio', name: '3D Walk-In Studio Experience', who: 'For brands that want to be remembered', USD: '$349', PKR: 'Rs. 85,000', list: ['Full scroll-through 3D showcase', 'Built like the studio you are in now', 'Works on phone, tablet and desktop', '3 revisions included'] },
 ];
 
 const BILLED_NOTE = 'Domain, hosting, and Shopify subscription billed separately at actual cost (or assisted setup available).';

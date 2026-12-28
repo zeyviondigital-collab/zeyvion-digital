@@ -14,8 +14,8 @@ export function OfferStrip() {
   };
 
   return (
-    <aside aria-label="First-time visitor offer" className="offer-strip border-b border-[#29D9FF]/30 bg-[#14235a] text-white">
-      <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 py-2.5 pl-4 pr-4 sm:pl-6 md:grid-cols-[1fr_auto] md:gap-x-6 md:gap-y-0 md:pr-16 lg:pl-8">
+    <aside aria-label="First-time visitor offer" className="offer-strip border-b px-5 sm:px-8 lg:px-12 border-[#29D9FF]/30 bg-[#14235a] text-white">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 py-2.5 md:grid-cols-[1fr_auto] md:gap-x-6 md:gap-y-0 md:pr-14">
         <p className="col-span-2 pr-10 text-[15px] font-semibold leading-6 md:col-span-1 md:pr-0">
           First-time visitor offer: <span className="offer-pkr">Rs. 5,000</span><span className="offer-usd">$20</span> off the 3D Signature Store. Code <span className="whitespace-nowrap rounded bg-white/15 px-1.5 py-0.5 font-bold tracking-wide">{OFFER_CODE}</span>
         </p>

@@ -10,7 +10,6 @@ const projects = [
     category: "WEB DESIGN & DEVELOPMENT",
     description:
       "Modern, responsive and high-performance websites designed to turn visitors into customers.",
-    icon: "🌐",
     image: "/website-project.png",
     gradient: "from-[#8B43FF]/30 via-[#29D9FF]/10 to-transparent",
     glow: "group-hover:shadow-[#29D9FF]/20",
@@ -21,7 +20,6 @@ const projects = [
     category: "ARTIFICIAL INTELLIGENCE",
     description:
       "Smart AI assistants, automated workflows and intelligent business solutions.",
-    icon: "🤖",
     image: "/ai-automation.png",
     gradient: "from-[#8B43FF]/35 via-[#5146E8]/10 to-transparent",
     glow: "group-hover:shadow-[#5146E8]/20",
@@ -32,7 +30,6 @@ const projects = [
     category: "ONLINE STORES",
     description:
       "Professional online stores, product experiences and e-commerce systems.",
-    icon: "🛍️",
     image: "/ecommerce.png",
     gradient: "from-[#29D9FF]/25 via-[#8B43FF]/10 to-transparent",
     glow: "group-hover:shadow-[#8B43FF]/20",
@@ -43,7 +40,6 @@ const projects = [
     category: "CREATIVE DESIGN",
     description:
       "Memorable brand identities, logos and marketing creatives for growing businesses.",
-    icon: "🎨",
     image: "/branding.png",
     gradient: "from-[#5146E8]/30 via-[#5146E8]/10 to-transparent",
     glow: "group-hover:shadow-[#5146E8]/20",
@@ -55,64 +51,55 @@ const services = [
     num: "01",
     title: "Custom Web Development",
     desc: "Business websites, landing pages and modern web applications.",
-    icon: "🌐",
     image: "/custom-web-development.png",
   },
   {
     num: "02",
     title: "AI Automation",
     desc: "AI-powered workflows, chatbots and productivity solutions.",
-    icon: "⚡",
     image: "/ai-automation-service.png",
   },
   {
     num: "03",
     title: "Digital Marketing",
     desc: "SEO, content strategy and performance-focused campaigns.",
-    icon: "📈",
     image: "/digital-marketing.png",
   },
   {
     num: "04",
     title: "UI/UX Design",
     desc: "Beautiful interfaces and user-friendly digital experiences.",
-    icon: "✨",
     image: "/ui-ux-design.png",
   },
   {
     num: "05",
     title: "E-Commerce Development",
     desc: "Online stores and e-commerce experiences for brands.",
-    icon: "🛒",
     image: "/ecommerce.png",
   },
   {
     num: "06",
     title: "Brand Identity Design",
     desc: "Logos, visual identities and complete brand systems.",
-    icon: "🎯",
     image: "/branding-design-service.png",
   },
   {
     num: "07",
     title: "Software Solutions",
     desc: "Custom dashboards, web applications and business tools.",
-    icon: "💻",
     image: "/software-solutions.png",
   },
   {
     num: "08",
     title: "Content Creation",
     desc: "Professional social media creatives and digital content.",
-    icon: "🎬",
     image: "/content-creation.png",
   },
   {
     num: "09",
     title: "Digital Consulting",
     desc: "Digital strategy and technology guidance for businesses.",
-    icon: "💡",
-    image: "/work-showcase.png",
+    image: "/digital-consulting.jpg",
   },
 ];
 
@@ -121,12 +108,12 @@ export function WorkAndServices() {
     <>
       <section
         id="work"
-        className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 overflow-hidden"
+        className="relative px-5 py-20 sm:px-8 sm:py-28 lg:px-12 overflow-hidden"
       >
         <div className="absolute top-10 right-0 w-96 h-96 bg-[#5146E8]/20 blur-[140px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#29D9FF]/15 blur-[130px] rounded-full pointer-events-none" />
 
-        <div className="relative">
+        <div className="relative mx-auto max-w-7xl">
           <p className="text-xs uppercase tracking-[0.3em] text-[#29D9FF] mb-3">
             What We Create
           </p>
@@ -145,17 +132,32 @@ export function WorkAndServices() {
             </p>
           </div>
 
-          {/* Optimized Showcase Image */}
-          <div className="relative mb-10 overflow-hidden rounded-3xl border border-[#5146E8]/30 shadow-2xl shadow-[#5146E8]/20">
-            <Image
-              src="/work-showcase.png"
-              alt="Zeyvion Digital creative project showcase"
-              width={1600}
-              height={900}
-              quality={75}
-              sizes="(max-width: 768px) 100vw, 1200px"
-              className="block w-full h-auto object-cover"
-            />
+          {/* Showcase banner: the words are real text, the picture is only decoration */}
+          <div className="relative mb-10 overflow-hidden rounded-3xl border border-[#5146E8]/30 bg-[#04051a] shadow-2xl shadow-[#5146E8]/20 lg:aspect-video">
+            <div className="relative aspect-[1.15] w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+              <Image
+                src="/work-showcase-visual.jpg"
+                alt="Website, AI automation, e-commerce and branding concepts by Zeyvion Digital"
+                fill
+                quality={75}
+                sizes="(max-width: 1023px) 180vw, 1280px"
+                className="object-cover object-right"
+              />
+            </div>
+            <div className="relative p-7 sm:p-10 lg:flex lg:h-full lg:w-[41%] lg:flex-col lg:justify-center lg:py-0 lg:pl-14 lg:pr-0">
+              <h3 className="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl xl:text-5xl">
+                Turning Ideas Into Powerful{" "}
+                <span className="block bg-gradient-to-r from-[#B06BFF] to-[#29D9FF] bg-clip-text pb-[0.15em] text-transparent">
+                  Digital Experiences.
+                </span>
+              </h3>
+              <p className="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:text-base">
+                From stunning websites to intelligent systems, we craft solutions that help businesses grow, innovate and lead in the digital world.
+              </p>
+              <Link href="/portfolio" className="mt-7 inline-flex min-h-12 items-center self-start rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] px-7 text-sm font-bold text-[#06101c] transition hover:scale-105">
+                Explore our concepts →
+              </Link>
+            </div>
           </div>
 
           {/* Project Cards */}
@@ -165,34 +167,29 @@ export function WorkAndServices() {
                 key={project.number}
                 className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.gradient} bg-[#0B1128] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-2xl ${project.glow} transition-all duration-500`}
               >
-                <div className="relative h-56 sm:h-64 overflow-hidden bg-[#080B20]">
+                <div className="relative aspect-video overflow-hidden bg-[#080B20]">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     quality={75}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-                    className="object-contain object-center group-hover:scale-[1.025] transition-transform duration-700"
+                    className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-700"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050716] via-[#050716]/15 to-transparent" />
-
-                  <span className="absolute top-4 left-4 text-xs tracking-[0.2em] text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
-                    CAPABILITY / {project.number}
-                  </span>
-
-                  <span className="absolute bottom-4 right-5 text-4xl drop-shadow-lg">
-                    {project.icon}
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050716]/60 to-transparent to-30%" />
                 </div>
 
                 <div className="relative p-7 sm:p-10 pt-5">
                   <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-[#29D9FF]/10 blur-[70px] group-hover:bg-[#5146E8]/20 transition duration-500" />
 
                   <div className="relative">
-                    <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
-                      {project.category}
-                    </p>
+                    <div className="flex items-center justify-between gap-4">
+                      <p className="text-[10px] sm:text-xs tracking-[0.25em] text-slate-400">
+                        {project.category}
+                      </p>
+                      <span className="text-xs font-bold tracking-[0.2em] text-[#29D9FF]">{project.number}</span>
+                    </div>
 
                     <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3 group-hover:text-[#B8E9FF] transition">
                       {project.title}
@@ -231,12 +228,12 @@ export function WorkAndServices() {
       {/* Services Section */}
       <section
         id="services"
-        className="relative border-y border-[#5146E8]/20 bg-gradient-to-b from-[#0B1128] via-[#080D20] to-[#0B1128] py-20 sm:py-28 overflow-hidden"
+        className="relative border-y border-[#5146E8]/20 bg-gradient-to-b from-[#0B1128] via-[#080D20] to-[#0B1128] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 overflow-hidden"
       >
         <div className="absolute left-0 top-1/3 w-96 h-96 bg-[#8B43FF]/20 blur-[140px] rounded-full pointer-events-none" />
         <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#5146E8]/20 blur-[140px] rounded-full pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="relative max-w-7xl mx-auto">
           <p className="text-xs uppercase tracking-[0.3em] text-[#29D9FF] mb-3">
             Our Expertise
           </p>
@@ -261,30 +258,23 @@ export function WorkAndServices() {
                 serviceName={service.title}
                 className="group relative overflow-hidden rounded-2xl border border-[#5146E8]/20 bg-gradient-to-br from-[#111B3A] to-[#080B20] hover:border-[#29D9FF]/60 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-all duration-300"
               >
-                <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080B20]">
+                <div className="relative aspect-video overflow-hidden bg-[#080B20]">
                   <Image
                     src={service.image}
                     alt={service.title}
                     fill
                     quality={75}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain object-center p-3 group-hover:scale-[1.025] transition-transform duration-700"
+                    className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-700"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050716] via-[#050716]/15 to-transparent" />
-
-                  <span className="absolute top-4 left-4 text-xs font-mono text-white bg-black/50 backdrop-blur-md border border-white/20 px-3 py-2 rounded-full">
-                    / {service.num}
-                  </span>
-
-                  <span className="absolute bottom-4 right-4 text-3xl drop-shadow-lg">
-                    {service.icon}
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050716]/60 to-transparent to-30%" />
                 </div>
 
-                <div className="relative p-7 pt-2">
-                  <h3 className="text-xl font-semibold text-white group-hover:text-[#29D9FF] transition">
+                <div className="relative p-7 pt-6">
+                  <h3 className="flex items-start justify-between gap-4 text-xl font-semibold text-white group-hover:text-[#29D9FF] transition">
                     {service.title}
+                    <span className="pt-1 text-xs font-bold tracking-[0.2em] text-[#29D9FF]">{service.num}</span>
                   </h3>
 
                   <p className="text-sm text-slate-300 mt-3 leading-relaxed">
@@ -316,7 +306,7 @@ export function WorkAndServices() {
 
             <ServiceInquiryLink
               serviceName="Custom digital project"
-              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] text-[#17140f] text-sm font-bold hover:scale-105 hover:shadow-[0_12px_34px_rgba(41,160,255,0.2)] transition"
+              className="px-7 py-4 rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] text-[#06101c] text-sm font-bold hover:scale-105 hover:shadow-[0_12px_34px_rgba(41,160,255,0.2)] transition"
             >
               Discuss Your Project →
             </ServiceInquiryLink>

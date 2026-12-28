@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "#about-studio-section", label: "Studio" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "#work", label: "Work" },
+  { href: "#about-studio-section", label: "About" },
   { href: "#services", label: "Services" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "#pricing", label: "Packages" },
   { href: "#faqs", label: "FAQs" },
 ];
@@ -20,7 +19,8 @@ export function SiteHeader() {
 
   return (
     <header className="lux-header sticky top-0 z-50">
-      <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:min-h-[82px] sm:px-6 lg:px-8">
+      <div className="px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 py-3 sm:min-h-[82px]">
         <Link href="/" onClick={() => setOpen(false)} className="group flex min-w-0 items-center gap-3" aria-label="Zeyvion Digital home">
           <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[15px] border border-[#29D9FF]/35 bg-[linear-gradient(145deg,rgba(41,217,255,.13),rgba(91,74,255,.16)_58%,rgba(255,255,255,.035))] shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_8px_30px_rgba(30,102,255,.18)] transition duration-500 group-hover:-translate-y-0.5 group-hover:border-[#E7F7FF]/75 group-hover:shadow-[0_0_28px_rgba(41,217,255,.22)]" aria-hidden="true">
             <svg viewBox="0 0 48 48" className="h-8 w-8 overflow-visible" fill="none">
@@ -47,7 +47,7 @@ export function SiteHeader() {
           {links.map((link) => (
             <Link key={link.href} href={sectionHref(link.href)} className="lux-nav-link">{link.label}</Link>
           ))}
-          <a href="/zeyvion-walk-in/index.html" className="lux-nav-link whitespace-nowrap">Visit the Studio</a>
+          <a href="/zeyvion-walk-in/index.html" className="lux-nav-link whitespace-nowrap">3D Walk-In</a>
           <a href={sectionHref("#contact")} className="lux-button lux-button-gold">Start a project <span aria-hidden="true">↗</span></a>
         </nav>
 
@@ -57,6 +57,7 @@ export function SiteHeader() {
             <span className="text-xl leading-none" aria-hidden="true">{open ? "×" : "☰"}</span>
           </button>
         </div>
+      </div>
       </div>
 
       {open && (
@@ -68,7 +69,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <a href="/zeyvion-walk-in/index.html" className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-white/80 transition hover:bg-white/[0.06] hover:text-[#E7F7FF]">
-              <span>Visit the Studio</span><span className="text-[10px] tracking-widest text-[#29D9FF]">07 ↗</span>
+              <span>3D Walk-In</span><span className="text-[10px] tracking-widest text-[#29D9FF]">06 ↗</span>
             </a>
             <a href={sectionHref("#contact")} onClick={() => setOpen(false)} className="lux-button lux-button-gold mt-2 min-h-12 justify-center">Discuss your project <span aria-hidden="true">↗</span></a>
           </div>

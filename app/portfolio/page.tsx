@@ -101,7 +101,7 @@ export default function PortfolioPage() {
 
       <footer className="border-t border-white/10 bg-[#050716] px-4 pb-28 pt-8 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-white/40">© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
+          <p className="text-xs text-white/40">© {new Date().getFullYear()} Zeyviondigital LLC. All rights reserved.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/45">
             <Link href="/privacy-policy" className="transition hover:text-[#29D9FF]">Privacy</Link>
             <Link href="/terms-of-service" className="transition hover:text-[#29D9FF]">Terms</Link>

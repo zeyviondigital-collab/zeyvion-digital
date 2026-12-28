@@ -46,7 +46,7 @@ const packages: PackageItem[] = [
     description: "Visitors scroll to walk through your own 3D space.",
     pkr: 85000,
     usd: 349,
-    features: ["Full scroll-through 3D showcase", "Built like our own walk-in studio"],
+    features: ["Full scroll-through 3D showcase", "Built like our own walk-in studio", "Works on phone, tablet and desktop", "3 revisions included"],
     example: { label: "See a live example", href: "/zeyvion-walk-in/index.html" },
   },
 ];
@@ -145,7 +145,7 @@ export function PackagesAndContact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const [pkg, setPkg] = useState(packageValue(packages[1], "USD"));
+  const [pkg, setPkg] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
@@ -182,9 +182,6 @@ export function PackagesAndContact() {
       return;
     }
     setCurrency("PKR");
-    setPkg((current) =>
-      current === packageValue(packages[1], "USD") ? packageValue(packages[1], "PKR") : current
-    );
   }, []);
 
   const pickPkg = (value: string) => {
@@ -263,7 +260,7 @@ export function PackagesAndContact() {
 
       <section
         id="pricing"
-        className="relative overflow-hidden bg-[#080D20] px-4 py-24 sm:px-6 sm:py-32"
+        className="relative overflow-hidden bg-[#080D20] px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
       >
         <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#5146E8]/10 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-[#29D9FF]/10 blur-[140px]" />
@@ -276,7 +273,7 @@ export function PackagesAndContact() {
 
             <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
               The Right Plan for
-              <span className="block bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#5146E8] bg-clip-text text-transparent">
+              <span className="block pb-[0.15em] bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#5146E8] bg-clip-text text-transparent">
                 Your Next Big Move.
               </span>
             </h2>
@@ -299,7 +296,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("PKR")}
                 className={`w-full rounded-xl px-4 py-3 text-xs font-bold transition sm:w-auto sm:rounded-full sm:px-6 sm:text-sm ${
                   currency === "PKR"
-                    ? "bg-gradient-to-r from-[#E7F7FF] to-[#8B43FF] text-[#050711] shadow-lg"
+                    ? "bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] text-[#06101c] shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -311,7 +308,7 @@ export function PackagesAndContact() {
                 onClick={() => changeCurrency("USD")}
                 className={`rounded-full px-6 py-3 text-sm font-bold transition ${
                   currency === "USD"
-                    ? "bg-gradient-to-r from-[#E7F7FF] to-[#5146E8] text-white shadow-lg"
+                    ? "bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] text-[#06101c] shadow-lg"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -398,7 +395,7 @@ export function PackagesAndContact() {
                   }
                   className={`mt-9 w-full rounded-full py-4 text-sm font-bold transition ${
                     p.recommended
-                      ? "bg-gradient-to-r from-[#E7F7FF] to-[#5146E8] text-white shadow-lg shadow-[#5146E8]/20 hover:opacity-90"
+                      ? "bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] text-[#06101c] shadow-lg shadow-[#29D9FF]/20 hover:opacity-90"
                       : "border border-white/15 bg-white/[0.06] text-white hover:border-[#29D9FF]/50 hover:bg-white/10"
                   }`}
                 >
@@ -412,7 +409,7 @@ export function PackagesAndContact() {
             {PRICING_NOTE}
           </p>
 
-          <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-6 text-zinc-400">
+          <p className="mx-auto mt-5 max-w-4xl text-center text-sm leading-6 text-zinc-300">
             All prices are starting estimates, not a final invoice. Before work begins, you receive a written scope and quotation. Renewals, paid tools, taxes and payment fees are separate unless your quotation explicitly includes them. No work starts without your approval.
           </p>
 
@@ -446,7 +443,7 @@ export function PackagesAndContact() {
                 return (
                   <div
                     key={service.name}
-                    className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-[#29D9FF]/40"
+                    className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:-translate-y-1 hover:border-[#29D9FF]/40"
                   >
                     <h5 className="text-lg font-bold text-white">
                       {service.name}
@@ -456,18 +453,18 @@ export function PackagesAndContact() {
                       {service.description}
                     </p>
 
-                    <div className="mt-6">
+                    <div className="mt-auto pt-6">
                       <p className="text-xs text-zinc-400">
                         Starting at
                       </p>
                       <p className="mt-1 text-2xl font-black text-[#29D9FF]">
                         {formatPrice(price, currency)}
+                        {service.recurring && (
+                          <span className="ml-2 text-xs font-normal text-zinc-400">
+                            {service.recurring}
+                          </span>
+                        )}
                       </p>
-                      {service.recurring && (
-                        <span className="text-xs text-zinc-400">
-                          {service.recurring}
-                        </span>
-                      )}
                     </div>
 
                     <button
@@ -541,7 +538,7 @@ export function PackagesAndContact() {
               </div>
             </div>
 
-            <p className="mt-7 text-xs leading-6 text-zinc-400">
+            <p className="mt-7 text-sm leading-6 text-zinc-300">
               Third-party subscriptions, premium themes, plugins, paid APIs,
               email services, taxes and payment gateway fees are not included
               unless specifically stated in your quotation.
@@ -554,12 +551,12 @@ export function PackagesAndContact() {
 
       <section
         id="contact"
-        className="relative overflow-hidden border-t border-white/10 bg-[#080D20] py-24 sm:py-32"
+        className="relative overflow-hidden border-t border-white/10 bg-[#080D20] px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
       >
         <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-[#5146E8]/10 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-[#29D9FF]/[0.07] blur-[140px]" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 md:grid-cols-2 lg:gap-24">
+        <div className="relative mx-auto grid max-w-7xl gap-14 md:grid-cols-2 lg:gap-24">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#29D9FF]">
               Let's Work Together
@@ -567,7 +564,7 @@ export function PackagesAndContact() {
 
             <h2 className="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl">
               Your Next Big
-              <span className="block bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#5146E8] bg-clip-text text-transparent">
+              <span className="block pb-[0.15em] bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#5146E8] bg-clip-text text-transparent">
                 Idea Starts Here.
               </span>
             </h2>
@@ -745,6 +742,7 @@ export function PackagesAndContact() {
                       onChange={(e) => setPkg(e.target.value)}
                       className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none focus:border-[#29D9FF]"
                     >
+                      <option value="">Not decided yet</option>
                       {packages.map((p) => (
                         <option
                           key={p.name}
@@ -834,14 +832,14 @@ export function PackagesAndContact() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-full bg-gradient-to-r from-[#E7F7FF] to-[#5146E8] py-4 text-sm font-bold text-white transition hover:scale-[1.02] hover:shadow-xl hover:shadow-[#5146E8]/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+                    className="w-full rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] py-4 text-sm font-bold text-[#06101c] transition hover:scale-[1.02] hover:shadow-xl hover:shadow-[#5146E8]/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
                   >
                     {submitting
                       ? "Submitting Your Inquiry..."
                       : "Submit Project Inquiry →"}
                   </button>
 
-                  <p className="text-center text-[11px] leading-5 text-zinc-400">
+                  <p className="text-center text-xs leading-5 text-zinc-300">
                     Your details are sent to our project enquiry system for review. We do not ask for payment card details here. We aim to respond within 24 business hours. You can also email osama@zeyviondigital.com.
                   </p>
                 </form>

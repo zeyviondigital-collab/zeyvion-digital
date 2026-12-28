@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function HeroAndShowcase() {
   return (
-    <section id="studio" className="lux-hero relative isolate mx-auto w-full max-w-[1600px] overflow-hidden px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-10 lg:pt-28">
+    <section id="studio" className="lux-hero relative isolate mx-auto w-full max-w-[1600px] overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:px-12 lg:pt-28">
       <div className="lux-orb lux-orb-one" aria-hidden="true" />
       <div className="lux-orb lux-orb-two" aria-hidden="true" />
       <div className="lux-hero-grid" aria-hidden="true" />
@@ -39,8 +39,8 @@ export function HeroAndShowcase() {
           <div className="lux-visual-backdrop" aria-hidden="true" />
           <div className="lux-visual-frame">
             <div className="relative aspect-[.92] overflow-hidden sm:aspect-[1.04]">
-              <Image src="/hero.png.jpg" alt="A visual impression of the Zeyvion Digital creative studio" fill priority quality={85} sizes="(max-width: 1024px) 100vw, 48vw" className="object-contain object-center" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080a0c]/90 via-[#080a0c]/10 to-[#080a0c]/10" />
+              <Image src="/hero-visual.jpg" alt="A visual impression of the Zeyvion Digital creative studio" fill priority quality={85} sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover object-top" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050716] from-10% via-[#050716]/40 via-45% to-[#050716]/10" />
               <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(91,74,255,.16),transparent_38%,rgba(3,8,28,.24))]" />
               <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7"><span className="h-px w-7 bg-[#E7F7FF]" /><span className="text-[8px] font-semibold uppercase tracking-[.25em] text-white/80">The Zeyvion perspective</span></div>
               <div className="absolute bottom-6 left-5 right-5 sm:bottom-9 sm:left-8 sm:right-8">
@@ -49,7 +49,7 @@ export function HeroAndShowcase() {
               </div>
             </div>
           </div>
-          <div className="lux-floating-note hidden sm:block"><span className="lux-note-mark">✳</span><span><b>Designed with intent</b><small>Strategy · Design · Technology</small></span></div>
+          <div className="lux-floating-note"><span className="lux-note-mark">✳</span><span><b>Designed with intent</b><small>Strategy · Design · Technology</small></span></div>
           <div className="lux-visual-index"><span>01</span><i /> <span>THE STUDIO</span></div>
         </div>
       </div>

@@ -49,7 +49,7 @@ function StudioSection() {
 
           <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             We Build Digital
-            <span className="block bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] bg-clip-text text-transparent">
+            <span className="block pb-[0.15em] bg-gradient-to-r from-[#D8FFF1] via-[#29D9FF] to-[#5146E8] bg-clip-text text-transparent">
               Experiences That Matter.
             </span>
           </h2>
@@ -97,7 +97,7 @@ function StudioSection() {
           </p>
           <a
             href="#contact"
-            className="mt-8 inline-flex rounded-full bg-gradient-to-r from-[#29D9FF] to-[#5146E8] px-8 py-4 font-bold text-white shadow-lg shadow-[#5146E8]/20 transition hover:scale-105"
+            className="mt-8 inline-flex rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] px-8 py-4 font-bold text-[#06101c] shadow-lg shadow-[#5146E8]/20 transition hover:scale-105"
           >
             Start a Project
           </a>
@@ -134,7 +134,7 @@ function TrustSection() {
             </span>
             <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
               A better digital partner starts with
-              <span className="mt-2 block bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#8B43FF] bg-clip-text text-transparent">a clearer process.</span>
+              <span className="mt-2 block pb-[0.1em] bg-gradient-to-r from-[#29D9FF] via-[#8B43FF] to-[#8B43FF] bg-clip-text text-transparent">a clearer process.</span>
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
@@ -163,7 +163,7 @@ function TrustSection() {
                     <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-lg text-[#29D9FF] transition duration-500 group-open:rotate-45 group-open:border-[#29D9FF]/50 group-open:bg-[#29D9FF]/10">+</span>
                   </div>
                   <h3 className="mt-8 text-xl font-semibold text-white">{step.title}</h3>
-                  <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 transition-colors group-open:text-[#29D9FF]">Select to explore</span>
+                  <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 transition-colors group-open:text-[#29D9FF]"><span className="group-open:hidden">Select to explore</span><span className="hidden group-open:inline">Select to close</span></span>
                 </summary>
                 <div className="px-6 pb-7 sm:px-7">
                   <div className="mb-4 h-px w-full bg-gradient-to-r from-[#29D9FF]/40 to-transparent" />
@@ -222,13 +222,13 @@ function FAQSection() {
   ];
 
   return (
-    <section id="faqs" className="relative overflow-hidden border-y border-white/10 bg-[#0e0f10] px-5 py-20 sm:px-8 sm:py-24">
+    <section id="faqs" className="relative overflow-hidden border-y border-white/10 bg-[#050716] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
       <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#29D9FF]/[0.06] blur-[130px]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#29D9FF]">A little more clarity</p>
           <h2 className="mt-5 text-4xl font-light leading-tight tracking-[-.04em] text-white sm:text-5xl">Good decisions<br /><span className="font-semibold text-[#29D9FF]">start with answers.</span></h2>
-          <p className="mt-6 max-w-sm text-sm leading-8 text-white/55">A few useful details about working with Zeyvion Digital, pricing and what happens before a project begins.</p>
+          <p className="mt-6 max-w-sm text-sm leading-8 text-white/75">A few useful details about working with Zeyvion Digital, pricing and what happens before a project begins.</p>
           <a href="#contact" className="lux-button lux-button-gold mt-8">Ask us about your project <span aria-hidden="true">↗</span></a>
         </div>
         <div className="divide-y divide-white/10 border-y border-white/10">
@@ -238,7 +238,7 @@ function FAQSection() {
                 <span className="flex items-start gap-4"><span className="pt-0.5 text-[9px] font-semibold tracking-[.18em] text-[#29D9FF]">0{index + 1}</span>{item.q}</span>
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-lg font-light text-[#29D9FF] transition group-open:rotate-45 group-open:border-[#29D9FF]/50">+</span>
               </summary>
-              <p className="max-w-2xl pb-2 pl-9 pt-4 text-sm leading-7 text-white/55">{item.a}</p>
+              <p className="max-w-2xl pb-2 pl-9 pt-4 text-sm leading-7 text-white/75">{item.a}</p>
             </details>
           ))}
         </div>
@@ -273,7 +273,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#060708] px-5 pb-28 pt-10 sm:px-8">
+      <footer className="border-t border-white/10 bg-[#050716] px-5 pb-28 pt-10 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div>
             <Link href="/" className="text-2xl font-black text-white">
@@ -288,7 +288,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col items-center gap-3 text-sm text-zinc-400 sm:items-end">
-            <p>© {new Date().getFullYear()} Zeyvion Digital LLC. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Zeyviondigital LLC. All rights reserved.</p>
             <nav aria-label="Legal and contact links" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
               <Link href="/privacy-policy" className="transition hover:text-[#29D9FF]">Privacy Policy</Link>
               <Link href="/terms-of-service" className="transition hover:text-[#29D9FF]">Terms of Service</Link>

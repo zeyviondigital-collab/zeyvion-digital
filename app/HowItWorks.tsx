@@ -8,7 +8,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works" className="border-y border-white/10 bg-[#0B1128] px-5 py-10 sm:px-8 sm:py-12">
+    <section aria-labelledby="how-it-works" className="border-y border-white/10 bg-[#0B1128] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <h2 id="how-it-works" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">How it works</h2>
