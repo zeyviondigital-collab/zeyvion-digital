@@ -26,7 +26,7 @@ const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Zeyvion Digital",
-  legalName: "Zeyvion Digital LLC",
+  legalName: "Zeyviondigital LLC",
   url: "https://www.zeyviondigital.com",
   email: "osama@zeyviondigital.com",
   address: { "@type": "PostalAddress", streetAddress: "30 N Gould St Ste R", addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" },
@@ -163,7 +163,7 @@ export default function UsPage() {
               <h2 className="us-h2">Book a free consultation</h2>
               <p className="mt-4 max-w-md text-lg leading-8 text-slate-200">Tell us what you need. We&apos;ll reply with next steps, and you decide from there.</p>
               <address className="mt-8 text-base not-italic leading-8 text-slate-300">
-                <b className="font-semibold text-white">Zeyvion Digital LLC</b><br />
+                <b className="font-semibold text-white">Zeyviondigital LLC</b><br />
                 <a className="text-[#9DEBFF] underline underline-offset-4" href="mailto:osama@zeyviondigital.com">osama@zeyviondigital.com</a><br />
                 WhatsApp: <a className="text-[#9DEBFF] underline underline-offset-4" href="https://wa.me/13073461753" target="_blank" rel="noopener noreferrer">+1 (307) 346-1753</a><br />
                 Registered address: 30 N Gould St Ste R, Sheridan, WY 82801

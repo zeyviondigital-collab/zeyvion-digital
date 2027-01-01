@@ -154,7 +154,7 @@ export function UsSolutions() {
               </ol>
               <WhatsAppLink message={GENERAL_MESSAGE} className="mt-8 !px-7">Message us on WhatsApp</WhatsAppLink>
               <address className="mt-8 border-t border-white/10 pt-6 text-base not-italic leading-7 text-slate-300">
-                <b className="font-semibold text-white">Zeyvion Digital LLC</b><br />30 N Gould St Ste R, Sheridan, WY 82801<br />
+                <b className="font-semibold text-white">Zeyviondigital LLC</b><br />30 N Gould St Ste R, Sheridan, WY 82801<br />
                 <a className="text-[#9DEBFF] underline underline-offset-4" href="mailto:osama@zeyviondigital.com">osama@zeyviondigital.com</a>
               </address>
             </div>

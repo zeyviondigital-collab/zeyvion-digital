@@ -83,7 +83,7 @@ export const COSTS: [string, string][] = [
 
 export const FAQS: [string, string][] = [
   ["What happens in the free consultation?", "We talk through your goals, what you have now, and your budget. You leave with a recommended starting point. There is no charge and no obligation."],
-  ["Where are you located?", "Zeyvion Digital LLC has a registered address in Sheridan, Wyoming. Our team works remotely, including from outside the United States. We do not have a Dallas office. We meet by phone or video at a time that works in your time zone."],
+  ["Where are you located?", "Zeyviondigital LLC has a registered address in Sheridan, Wyoming. Our team works remotely, including from outside the United States. We do not have a Dallas office. We meet by phone or video at a time that works in your time zone."],
   ["Are the demos real client projects?", "No. They are working concepts for made-up businesses. They show how we design and build, not results we achieved for a client."],
   ["Can I ask for changes?", "Yes. The Starter Website and Signature Store include 2 revisions, and the Walk-In Studio includes 3. New pages or features outside the agreed scope are quoted separately."],
   ["Do you guarantee rankings, leads, or sales?", "No. Search engines, ad platforms, and your market decide those. We are responsible for the work described in your quote."],
