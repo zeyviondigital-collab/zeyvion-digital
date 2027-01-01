@@ -9,7 +9,7 @@ export const US_ZONES = [
   ["Pacific/Honolulu", "Hawaii"],
 ] as const;
 
-export const WINDOWS = ["9 to 11 AM", "11 AM to 1 PM", "1 to 3 PM", "3 to 5 PM"];
+export const WINDOWS = ["8 to 10 AM", "10 AM to noon", "Noon to 2 PM"];
 
 const clock = (zone: string, now: Date) => new Intl.DateTimeFormat("en-US", { timeZone: zone, dateStyle: "short", timeStyle: "short" }).format(now);
 

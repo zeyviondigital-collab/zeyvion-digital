@@ -24,7 +24,7 @@ const packages: PackageItem[] = [
     title: "Starter Business Website",
     description: "A clean website that makes it easy for customers to message you on WhatsApp.",
     pkr: 25000,
-    usd: 99,
+    usd: 499,
     features: ["5 pages", "Mobile-first design", "WhatsApp ready"],
   },
   {
@@ -33,7 +33,7 @@ const packages: PackageItem[] = [
     title: "3D Signature Shopify / E-Commerce Store",
     description: "An online store with depth and movement that stays quick on a phone.",
     pkr: 45000,
-    usd: 179,
+    usd: 999,
     features: ["Shopify or e-commerce store", "Lightweight 3D-tilt product cards", "Floating hero section", "Fast mobile checkout"],
     recommended: true,
   },
@@ -43,7 +43,7 @@ const packages: PackageItem[] = [
     title: "3D Walk-In Studio Experience",
     description: "Visitors scroll to walk through your own 3D space.",
     pkr: 85000,
-    usd: 349,
+    usd: 1799,
     features: ["Full scroll-through 3D showcase", "Built like our own walk-in studio", "Works on phone, tablet and desktop", "3 revisions included"],
     example: { label: "See a live example", href: "/zeyvion-walk-in/index.html" },
   },
@@ -57,7 +57,7 @@ type ExtraService = {
   pkr: number;
   usd: number;
   recurring?: string;
-  /** Smaller website jobs. Keep these below the Starter Website price. */
+  /** Website jobs that are not a full package. */
   website?: boolean;
 };
 
@@ -66,21 +66,21 @@ const extraServices: ExtraService[] = [
     name: "Landing Page",
     description: "One focused page for a product or campaign. Need 5 pages? Choose the Starter Website.",
     pkr: 15000,
-    usd: 59,
+    usd: 299,
     website: true,
   },
   {
     name: "Website Redesign",
     description: "A fresh look for the website you already have. New pages or a full rebuild are quoted as a package.",
     pkr: 20000,
-    usd: 79,
+    usd: 699,
     website: true,
   },
   {
     name: "Website Maintenance",
     description: "Updates, backups and routine website care.",
     pkr: 5000,
-    usd: 49,
+    usd: 79,
     recurring: "/ month",
     website: true,
   },
@@ -127,7 +127,7 @@ function formatPrice(value: number, currency: Currency) {
 }
 
 const serviceGroups = [
-  { title: "Smaller website jobs", note: "For when you don't need a full package. Each starts below the 5-page Starter Website.", items: extraServices.filter((item) => item.website), grid: "sm:grid-cols-2 lg:grid-cols-3" },
+  { title: "Other website work", note: "For when you don't need a full package.", items: extraServices.filter((item) => item.website), grid: "sm:grid-cols-2 lg:grid-cols-3" },
   { title: "Other services", note: "Separate work, not part of the website packages.", items: extraServices.filter((item) => !item.website), grid: "sm:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-last-child(-n+2)]:col-span-3 sm:max-lg:[&>*:last-child]:col-span-2" },
 ];
 

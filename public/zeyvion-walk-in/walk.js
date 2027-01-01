@@ -28,7 +28,7 @@ function drawPlan() {
   <h2>Packages</h2><div class="swap" role="group" aria-label="Pricing currency" style="margin-bottom:20px"><button data-cur="PKR">PKR</button><button data-cur="USD">USD</button></div>
   <div class="pk">${PACKAGES.map((p, i) => `<div class="${p.hot ? 'hot' : ''}"><h3>${p.name}</h3><p>${p.hot ? 'Recommended. ' : ''}${p.who}</p>${priceHTML(p)}<ul>${p.list.map(f => `<li>${item(f)}</li>`).join('')}</ul><button class="btn line" data-choose="${i}">Choose</button></div>`).join('')}</div>
   <p class="billed">${BILLED_NOTE}</p><p style="max-width:80ch">${PRICE_NOTE}</p>
-  <h2>Smaller website jobs</h2><p style="margin-bottom:18px">Each starts below the 5-page Starter Website.</p><div class="g3">${WEB_EXTRAS.map(extraHTML).join('')}</div>
+  <h2>Other website work</h2><p style="margin-bottom:18px">For when you don't need a full package.</p><div class="g3">${WEB_EXTRAS.map(extraHTML).join('')}</div>
   <h2>Other services</h2><p style="margin-bottom:18px">Separate work, not part of the website packages.</p><div class="g3">${OTHER_EXTRAS.map(extraHTML).join('')}</div>
   <h2>Start a project</h2><p>WhatsApp +1 307 346 1753 or email ${EMAIL}. Zeyviondigital LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="btn go" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Open WhatsApp</a><a class="btn line" href="mailto:${EMAIL}">Email us</a></div>

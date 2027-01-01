@@ -60,7 +60,7 @@ export default function UsPage() {
                 <a href="#contact" className="us-btn us-btn-primary !px-7">Book a Free Consultation</a>
                 <a href="#demos" className="us-btn us-btn-glass !px-7">Explore Live Demos</a>
               </div>
-              <p className="mt-6 text-[15px] leading-6 text-slate-300">Websites start at $99. You approve a written quote before work begins.</p>
+              <p className="mt-6 text-[15px] leading-6 text-slate-300">Websites start at $499. You approve a written quote before work begins.</p>
             </div>
             <div className="relative lg:pt-32">
               <SapphireGem className="pointer-events-none absolute left-1/2 top-[-34px] hidden w-[27rem] -translate-x-1/2 lg:block" />
@@ -136,6 +136,7 @@ export default function UsPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-8 text-base leading-7 text-slate-300">Need a store repair, a redesign, or a larger store? <a href="/us/ecommerce-solutions" className="text-[#9DEBFF] underline underline-offset-4">See store repair and e-commerce packages</a></p>
             <h3 className="mt-16 text-2xl font-semibold tracking-tight text-white sm:text-3xl">How costs, timing, and support work</h3>
             <dl className="mt-6 grid gap-x-12 lg:grid-cols-2">
               {COSTS.map(([term, text]) => <div key={term} className="border-t border-white/15 py-5"><dt className="font-semibold text-white">{term}</dt><dd className="mt-1 text-base leading-7 text-slate-300">{text}</dd></div>)}

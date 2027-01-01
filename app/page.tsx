@@ -176,7 +176,7 @@ function TrustSection() {
 
         <div className="mt-20 grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B43FF]">Built around your confidence</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#B794FF]">Built around your confidence</p>
             <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">The details that make working together easier.</h3>
             <p className="mt-5 text-sm leading-7 text-slate-300">A professional experience is more than a polished screen. It is clear expectations, thoughtful execution and a handover that explains what comes next.</p>
             <a href="#contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#D8FFF1] to-[#29D9FF] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#17140f] transition hover:bg-[#29D9FF]">Talk about your project <span className="ml-3">↗</span></a>
@@ -184,7 +184,7 @@ function TrustSection() {
           <div className="grid gap-3 sm:grid-cols-2">
             {principles.map((item, index) => (
               <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0B1128]/90 p-6">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-[#8B43FF]">0{index + 1} / PRINCIPLE</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[#B794FF]">0{index + 1} / PRINCIPLE</span>
                 <h4 className="mt-4 text-lg font-semibold text-white">{item.title}</h4>
                 <p className="mt-2 text-sm leading-7 text-slate-300">{item.description}</p>
               </div>

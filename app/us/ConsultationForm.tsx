@@ -6,7 +6,7 @@ import { concepts } from "../portfolio/concepts";
 import { guessZone, nextWeekdays, US_ZONES, WINDOWS } from "./schedule";
 import { PACKAGES, SERVICE_GROUPS } from "./services";
 
-const BUDGETS = ["Not sure yet", "Under $250", "$250 - $500", "$500 - $1,000", "$1,000 - $3,000", "$3,000 - $5,000", "$5,000+"];
+const BUDGETS = ["Not sure yet", "Under $500", "$500 - $1,000", "$1,000 - $3,000", "$3,000 - $5,000", "$5,000+"];
 const NOT_SURE = "Not sure yet";
 const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
 const BLANK = { name: "", company: "", email: "", phone: "", service: NOT_SURE, budget: NOT_SURE, message: "", day: "", time: "", website: "" };

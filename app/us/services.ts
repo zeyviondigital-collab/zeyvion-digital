@@ -8,9 +8,9 @@ export const SERVICE_GROUPS: { title: string; text: string; items: Service[] }[]
     title: "Win the customer",
     text: "The pages people see before they call, visit, or buy.",
     items: [
-      { name: "Professional websites", text: "A clear, mobile-first site that shows what you do and makes it easy to reach you.", price: "From $99" },
-      { name: "E-commerce and Shopify", text: "An online store with product pages, a cart, and checkout on Shopify or another platform.", price: "From $179" },
-      { name: "3D experiences", text: "Walk-through showrooms and 3D product displays, with a lighter version for older devices.", price: "From $349" },
+      { name: "Professional websites", text: "A clear, mobile-first site that shows what you do and makes it easy to reach you.", price: "From $499" },
+      { name: "E-commerce and Shopify", text: "An online store with product pages, a cart, and checkout on Shopify or another platform.", price: "From $999" },
+      { name: "3D experiences", text: "Walk-through showrooms and 3D product displays, with a lighter version for older devices.", price: "From $1,799" },
       { name: "Branding", text: "Logo, colors, and type that stay consistent on your site, truck, and storefront.", price: "From $149" },
     ],
   },
@@ -54,18 +54,18 @@ export const AUDIENCES: { id: string; label: string; lead: string; picks: [strin
 
 export const PACKAGES = [
   {
-    name: "Starter Business Website", price: "$99", bestFor: "New and local businesses that need a professional site.",
-    includes: ["5 pages", "Mobile-first design", "Click-to-chat contact button", "2 revisions"], timeline: "3–5 days",
+    name: "Starter Business Website", price: "$499", bestFor: "New and local businesses that need a professional site.",
+    includes: ["5 pages", "Mobile-first design", "Contact form and click-to-chat button", "2 revisions"], timeline: "3–5 days",
     scope: "Extra pages, online payments, and copywriting are quoted separately.",
   },
   {
-    name: "3D Signature Store", price: "$179", bestFor: "Shops that want to sell online.", recommended: true,
-    includes: ["Shopify or other e-commerce store", "3D-tilt product cards", "Floating hero section", "Fast mobile checkout", "2 revisions"], timeline: "3–5 days",
-    scope: "The number of products we load is set in your written scope. Your Shopify plan is separate.",
+    name: "3D Signature Store", price: "$999", bestFor: "Shops that want to sell online.", recommended: true,
+    includes: ["Shopify or other e-commerce store", "Up to 25 products", "1 payment gateway", "3D-tilt product cards", "Floating hero section", "Fast mobile checkout", "2 revisions"], timeline: "3–5 days",
+    scope: "More products or gateways are quoted separately. Your Shopify plan is separate, and the payment provider decides on approval.",
   },
   {
-    name: "3D Walk-In Studio", price: "$349", bestFor: "Showrooms and brands that want a walk-through experience.",
-    includes: ["Full scroll-through 3D showcase", "Works on phone, tablet, and desktop", "3 revisions"], timeline: "7–10 days",
+    name: "3D Walk-In Studio", price: "$1,799", bestFor: "Showrooms and brands that want a walk-through experience.",
+    includes: ["Full scroll-through 3D showcase", "One scene from our standard kit", "Works on phone, tablet, and desktop", "3 revisions"], timeline: "7–10 days",
     scope: "Custom 3D models of your own products are quoted separately.", example: "/zeyvion-walk-in/index.html",
   },
 ];
@@ -77,7 +77,7 @@ export const COSTS: [string, string][] = [
   ["Timeline", "Delivery days count from the day we have both your first payment and your content. Your quote gives the delivery date."],
   ["Hosting and domain", "You pay the provider's own price for your domain and hosting. We can set them up for you from $49, one time."],
   ["Other third-party costs", "Shopify plans, paid apps and themes, ad spend, paid APIs, taxes, and payment processing fees are not included unless your quote says so."],
-  ["Support", "Your quote states the support included after launch. Ongoing updates, backups, and routine care start at $49 a month."],
+  ["Support", "Your quote states the support included after launch. Ongoing updates, backups, and routine care start at $79 a month."],
   ["Refunds", "Cancel at least 24 hours before work begins for a full refund, less any third-party costs you approved. Later refunds depend on the work completed."],
 ];
 

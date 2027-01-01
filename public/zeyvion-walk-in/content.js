@@ -25,18 +25,18 @@ const WORK = [
 
 // Keep these in step with app/Sections.tsx
 const PACKAGES = [
-  { tier: 'Starter Website', name: 'Starter Business Website', who: 'For new and local businesses', USD: '$99', PKR: 'Rs. 25,000', list: ['5 pages', 'Mobile-first design', 'WhatsApp ready'] },
-  { tier: '3D Signature Store', name: '3D Signature Shopify / E-Commerce Store', who: 'For brands selling online', hot: true, USD: '$179', PKR: 'Rs. 45,000', list: ['Shopify or e-commerce store', 'Lightweight 3D-tilt product cards', 'Floating hero section', 'Fast mobile checkout'] },
-  { tier: '3D Walk-In Studio', name: '3D Walk-In Studio Experience', who: 'For brands that want to be remembered', USD: '$349', PKR: 'Rs. 85,000', list: ['Full scroll-through 3D showcase', 'Built like the studio you are in now', 'Works on phone, tablet and desktop', '3 revisions included'] },
+  { tier: 'Starter Website', name: 'Starter Business Website', who: 'For new and local businesses', USD: '$499', PKR: 'Rs. 25,000', list: ['5 pages', 'Mobile-first design', 'WhatsApp ready'] },
+  { tier: '3D Signature Store', name: '3D Signature Shopify / E-Commerce Store', who: 'For brands selling online', hot: true, USD: '$999', PKR: 'Rs. 45,000', list: ['Shopify or e-commerce store', 'Lightweight 3D-tilt product cards', 'Floating hero section', 'Fast mobile checkout'] },
+  { tier: '3D Walk-In Studio', name: '3D Walk-In Studio Experience', who: 'For brands that want to be remembered', USD: '$1,799', PKR: 'Rs. 85,000', list: ['Full scroll-through 3D showcase', 'Built like the studio you are in now', 'Works on phone, tablet and desktop', '3 revisions included'] },
 ];
 
 const BILLED_NOTE = 'Domain, hosting, and Shopify subscription billed separately at actual cost (or assisted setup available).';
 
-// Smaller website jobs. Keep these below the Starter Website price.
+// Website jobs that are not a full package.
 const WEB_EXTRAS = [
-  ['Landing Page', 'One focused page for a product or campaign. Need 5 pages? Choose the Starter Website.', '$59', 'Rs. 15,000'],
-  ['Website Redesign', 'A fresh look for the website you already have. New pages or a full rebuild are quoted as a package.', '$79', 'Rs. 20,000'],
-  ['Website Maintenance', 'Updates, backups and routine website care.', '$49 / month', 'Rs. 5,000 / month'],
+  ['Landing Page', 'One focused page for a product or campaign. Need 5 pages? Choose the Starter Website.', '$299', 'Rs. 15,000'],
+  ['Website Redesign', 'A fresh look for the website you already have. New pages or a full rebuild are quoted as a package.', '$699', 'Rs. 20,000'],
+  ['Website Maintenance', 'Updates, backups and routine website care.', '$79 / month', 'Rs. 5,000 / month'],
 ];
 const OTHER_EXTRAS = [
   ['Logo & Brand Identity', 'Professional logo, colors and brand identity.', '$149', 'Rs. 15,000'],
