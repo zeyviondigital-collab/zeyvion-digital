@@ -73,7 +73,7 @@ export const PACKAGES = [
 export const COSTS: [string, string][] = [
   ["Your quote", "The prices here are starting prices. You get a written scope and a final quote, and no work starts until you approve it."],
   ["Payment schedule", "50% to start. The other 50% is due after you approve the finished site on a preview link, before launch and handover."],
-  ["Payment methods", "Your invoice lists the payment methods available for your project. We never ask for card details in a form, email, or chat."],
+  ["Payment methods", "You pay by bank transfer to our company account with Wise. The payment details are on your invoice. We never ask for card details in a form, email, or chat."],
   ["Timeline", "Delivery days count from the day we have both your first payment and your content. Your quote gives the delivery date."],
   ["Hosting and domain", "You pay the provider's own price for your domain and hosting. We can set them up for you from $49, one time."],
   ["Other third-party costs", "Shopify plans, paid apps and themes, ad spend, paid APIs, taxes, and payment processing fees are not included unless your quote says so."],
