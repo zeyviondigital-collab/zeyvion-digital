@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AD_MESSAGE, whatsappHref } from "./whatsapp";
+import { useUsVisit } from "./market";
+import { AD_MESSAGE, US_MESSAGE, whatsappHref } from "./whatsapp";
 
 /** Floating chat link. Steps aside while the enquiry form is on screen so it never covers a field. */
-export function WhatsAppButton({ message = AD_MESSAGE, compact = false }: { message?: string; /** Icon only on phones. */ compact?: boolean }) {
+export function WhatsAppButton({ message, compact = false }: { message?: string; /** Icon only on phones. */ compact?: boolean }) {
   const [hidden, setHidden] = useState(false);
+  const usVisit = useUsVisit();
 
   useEffect(() => {
     const form = document.querySelector("#contact form");
@@ -17,7 +19,7 @@ export function WhatsAppButton({ message = AD_MESSAGE, compact = false }: { mess
 
   return (
     <a
-      href={whatsappHref(message)}
+      href={whatsappHref(message ?? (usVisit ? US_MESSAGE : AD_MESSAGE))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

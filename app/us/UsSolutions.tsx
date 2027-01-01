@@ -23,7 +23,6 @@ export function UsSolutions() {
   const [group, setGroup] = useState<PlanGroup>("ecommerce");
   const [pkg, setPkg] = useState("");
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const campaign = useRef("");
   const plan = PLANS.find((item) => planValue(item) === pkg);
 
   // Ads can link straight to a package or tab: ?plan=store-recovery or ?tab=care
@@ -33,8 +32,6 @@ export function UsSolutions() {
     const tab = linked?.group ?? GROUPS.find((item) => item.id === query.get("tab"))?.id;
     if (tab) setGroup(tab);
     if (linked) setPkg(planValue(linked));
-    campaign.current = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
-      .filter((key) => query.get(key)).map((key) => `${key}=${query.get(key)!.replace(/\s+/g, " ").slice(0, 60)}`).join(", ");
   }, []);
 
   const choose = (item: Plan) => { setPkg(planValue(item)); scrollTo("contact"); };
@@ -56,7 +53,6 @@ export function UsSolutions() {
   const context = () => [
     ...(summary ?? [["Package", pkg || "Not decided yet"]]).map(([key, value]) => `${key}: ${value}`),
     "Page: /us/ecommerce-solutions",
-    ...(campaign.current ? [`Campaign: ${campaign.current}`] : []),
   ].join("\n");
 
   return (

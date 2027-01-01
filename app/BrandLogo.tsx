@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-export function BrandLogo({ onClick }: { onClick?: () => void }) {
+export function BrandLogo({ onClick, href = "/" }: { onClick?: () => void; href?: string }) {
   return (
-    <Link href="/" onClick={onClick} className="group flex min-w-0 items-center gap-3" aria-label="Zeyvion Digital home">
+    <Link href={href} onClick={onClick} className="group flex min-w-0 items-center gap-3" aria-label="ZEYVION. Digital studio · LLC, home">
       <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[15px] border border-[#29D9FF]/35 bg-[linear-gradient(145deg,rgba(41,217,255,.13),rgba(91,74,255,.16)_58%,rgba(255,255,255,.035))] shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_8px_30px_rgba(30,102,255,.18)] transition duration-500 group-hover:-translate-y-0.5 group-hover:border-[#E7F7FF]/75 group-hover:shadow-[0_0_28px_rgba(41,217,255,.22)]" aria-hidden="true">
         <svg viewBox="0 0 48 48" className="h-8 w-8 overflow-visible" fill="none">
           <defs>

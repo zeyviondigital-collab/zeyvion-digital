@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { similarBuildHref } from "../../portfolio/concepts";
+import { SimilarBuildLink } from "../../SimilarBuildLink";
 import { money, photo, type Residence } from "./residences";
 
 const RATE = 0.045;
@@ -84,7 +83,7 @@ export function ResidenceDialog({ residence, onClose }: { residence: Residence; 
             <div role="status" className="mt-8 border border-[#d9c39a]/50 p-5">
               <p className="text-lg">This is where a buyer would see their viewing confirmed.</p>
               <p className="mt-2 text-sm leading-6 text-white/70">You chose {days[day]} at {time}. This is a concept, so nothing was booked or sent.</p>
-              <Link href={similarBuildHref("modern-estate")} className="mt-4 inline-flex min-h-12 items-center bg-[#d9c39a] px-5 text-sm font-semibold text-[#171613] hover:bg-[#f0dfbd]">Request Similar Build</Link>
+              <SimilarBuildLink slug="modern-estate" className="mt-4 inline-flex min-h-12 items-center bg-[#d9c39a] px-5 text-sm font-semibold text-[#171613] hover:bg-[#f0dfbd]">Request Similar Build</SimilarBuildLink>
             </div>
           ) : (
             <div className="mt-8">

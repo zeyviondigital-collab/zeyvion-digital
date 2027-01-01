@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { captureAttribution, newSubmissionId, trackLead } from "./lead";
 import { concepts } from "./portfolio/concepts";
 
 export type Currency = "PKR" | "USD";
@@ -24,12 +25,16 @@ export function InquiryForm({ currency, onCurrencyChange, pkg, onPkgChange, opti
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
+  const submissionId = useRef("");
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Not decided yet");
   const [message, setMessage] = useState("");
   const [selectedService, setSelectedService] = useState("");
   const [website, setWebsite] = useState("");
+
+  useEffect(() => { captureAttribution(); }, []);
 
   useEffect(() => {
     const handleServiceSelected = (event: Event) => {
@@ -59,6 +64,7 @@ export function InquiryForm({ currency, onCurrencyChange, pkg, onPkgChange, opti
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    submissionId.current ||= newSubmissionId(); // kept for a retry, so a repeat can be recognized
     setSubmitting(true);
     setSubmitError("");
     setSubmitted(false);
@@ -77,6 +83,8 @@ export function InquiryForm({ currency, onCurrencyChange, pkg, onPkgChange, opti
           budget,
           message: context ? `${context()}\n\n${message}` : message,
           website,
+          submissionId: submissionId.current,
+          attribution: captureAttribution(),
         }),
       });
 
@@ -88,6 +96,8 @@ export function InquiryForm({ currency, onCurrencyChange, pkg, onPkgChange, opti
         );
       }
 
+      trackLead(result.leadId);
+      submissionId.current = "";
       setSubmitted(true);
       setName("");
       setEmail("");
@@ -118,7 +128,7 @@ export function InquiryForm({ currency, onCurrencyChange, pkg, onPkgChange, opti
 
             <p className="mt-4 text-sm leading-relaxed text-zinc-400">
               Thank you for contacting Zeyvion Digital. Your project
-              inquiry has been saved in our CRM. Our team can now
+              inquiry has been received. Our team can now
               review your details and get back to you.
             </p>
 

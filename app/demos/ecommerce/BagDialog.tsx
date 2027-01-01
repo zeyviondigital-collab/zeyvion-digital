@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { similarBuildHref } from "../../portfolio/concepts";
+import { SimilarBuildLink } from "../../SimilarBuildLink";
 import { usd, type Product } from "./products";
 
 export type Line = { key: string; product: Product; finish: string; quantity: number };
@@ -29,7 +28,7 @@ export function BagDialog({ lines, onClose, onChange, onComplete }: Props) {
           <div role="status" className="mt-8">
             <p className="text-base leading-7">A real customer would see their order for {usd(done)} confirmed here, with delivery updates by email.</p>
             <p className="mt-3 text-sm leading-6 text-[#5b5d53]">This is a concept demo. Nothing was ordered and no payment was taken.</p>
-            <Link href={similarBuildHref("commerce-considered")} className="mt-6 inline-flex min-h-12 items-center bg-[#252b25] px-6 text-sm font-semibold text-white hover:bg-[#7d6540]">Request Similar Build</Link>
+            <SimilarBuildLink slug="commerce-considered" className="mt-6 inline-flex min-h-12 items-center bg-[#252b25] px-6 text-sm font-semibold text-white hover:bg-[#7d6540]">Request Similar Build</SimilarBuildLink>
           </div>
         ) : lines.length === 0 ? (
           <div className="mt-10"><p>Your bag is empty.</p><button type="button" onClick={() => ref.current?.close()} className="mt-4 min-h-12 bg-[#252b25] px-6 text-sm font-semibold text-white">See the collection</button></div>

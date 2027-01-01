@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { categories, concepts, similarBuildHref } from "./concepts";
+import { SimilarBuildLink } from "../SimilarBuildLink";
+import { categories, concepts } from "./concepts";
 import { ConceptMockup } from "./ConceptMockup";
 import { similarBuildMessage, whatsappHref } from "../whatsapp";
 
@@ -52,7 +53,7 @@ export function PortfolioGrid() {
                 <div className={"mt-auto flex flex-wrap gap-3 pt-7 " + (large ? "lg:mt-0" : "")}>
                   {item.walk && <a href={item.walk} aria-label={`Walk into ${item.title} in 3D`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#29D9FF] px-6 text-sm font-bold text-[#06101c] transition hover:bg-[#9DEBFF]">Walk in, in 3D</a>}
                   <Link href={item.href} aria-label={`Open ${item.title} interactive concept`} className={"inline-flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold transition " + (item.walk ? "border border-white/30 text-white hover:border-[#29D9FF] hover:text-[#9DEBFF]" : "bg-[#29D9FF] text-[#06101c] hover:bg-[#9DEBFF]")}>{item.walk ? "Open the full site" : "Open interactive concept"}</Link>
-                  <Link href={similarBuildHref(item.slug)} aria-label={`Request a build similar to ${item.title}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white transition hover:border-[#29D9FF] hover:text-[#9DEBFF]">Request Similar Build</Link>
+                  <SimilarBuildLink slug={item.slug} label={`Request a build similar to ${item.title}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white transition hover:border-[#29D9FF] hover:text-[#9DEBFF]">Request Similar Build</SimilarBuildLink>
                   <a href={whatsappHref(similarBuildMessage(item.title))} target="_blank" rel="noopener noreferrer" aria-label={`Ask about ${item.title} on WhatsApp`} className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-[#7ff0a8] underline underline-offset-4 transition hover:text-white">Ask on WhatsApp</a>
                 </div>
               </div>
